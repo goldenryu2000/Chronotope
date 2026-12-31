@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { formatYear } from '../lib/year'
-import { PLATE_VIEWBOX, type HeroFrame } from '../read/heroFrames'
+import type { HeroFrame } from '../read/heroFrames'
+import { PLATE_VIEWBOX } from '../read/heroPlate'
 import type { Portrait } from '../read/landingPortraits'
 import { platePosition } from './select'
 import './WorldPlate.css'

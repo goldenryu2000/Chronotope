@@ -74,11 +74,11 @@ export function securityHeaders(options: HeaderOptions): { key: string; value: s
  *
  * Each of these fails silently in production otherwise: a relative artifact
  * base 404s every atlas, a missing tiles base draws no borders, and a missing
- * source URL breaks the GPL offer on /credits.
+ * source URL breaks the GPL offer on /credits. No database is asked for: pages
+ * are built from data/site.json.
  */
 export function productionEnvProblems(env: Record<string, string | undefined>): string[] {
   const problems: string[] = [];
-  if (!env.DATABASE_URL) problems.push("DATABASE_URL is not set");
   for (const name of ["NEXT_PUBLIC_ARTIFACT_BASE_URL", "NEXT_PUBLIC_TILES_BASE_URL", "NEXT_PUBLIC_SOURCE_URL"]) {
     if (!env[name]?.startsWith("https://")) problems.push(`${name} must be an https URL`);
   }

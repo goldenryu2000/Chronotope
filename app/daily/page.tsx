@@ -4,7 +4,7 @@ import { Suspense } from 'react'
 import Daily, { Waiting } from '@/src/daily/Daily'
 import { assetUrl } from '@/src/lib/assetUrl'
 import { openGraph } from '@/src/lib/site'
-import { dailyPuzzles } from '@/src/read/dailyPuzzles'
+import { dailyPuzzles } from '@/src/read/site'
 import ThemeToggle from '@/src/theme/ThemeToggle'
 import './daily.css'
 

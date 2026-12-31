@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { publishedAtlases } from '@/src/read/atlasIndex'
+import { publishedAtlases } from '@/src/read/site'
 import './legal.css'
 import './not-found.css'
 

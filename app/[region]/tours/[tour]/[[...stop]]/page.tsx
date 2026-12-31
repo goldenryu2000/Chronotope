@@ -1,24 +1,18 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { cache } from 'react'
-import { eq } from 'drizzle-orm'
 import { Atlas } from '@/src/atlas/Atlas'
 import { isSlug } from '@/src/data/schemas'
-import { db } from '@/src/db/client'
-import { tours } from '@/src/db/schema'
 import { openGraph } from '@/src/lib/site'
-import { currentArtifactUrl } from '@/src/read/currentArtifact'
-import { currentTourUrl, tourOpening } from '@/src/read/currentTour'
-import { tourPages } from '@/src/read/publishedPages'
-import { plateTree } from '@/src/read/regionKin'
-import { layersOnRegion } from '@/src/read/regionLayers'
-import { packsOnRegion } from '@/src/read/regionPacks'
+import {
+  currentArtifactUrl, currentTourUrl, layersOnRegion, packsOnRegion, plateTree, tourOpening, tourPages,
+  tourTitles,
+} from '@/src/read/site'
 import TourPlayer from '@/src/tours/TourPlayer'
 
 /**
  * Rendered at build, all of them, and never again until the next deploy. An
  * address the build did not list is a 404 that costs no query. See
- * `src/read/publishedPages.ts` for why production does not read Postgres.
+ * `src/read/site.ts` for why production does not read Postgres.
  */
 export const dynamicParams = false
 
@@ -41,19 +35,11 @@ function stopNumber(segments: string[] | undefined): number | null {
   return Number.isInteger(value) && value > 0 ? value : null
 }
 
-const loadTour = cache(async (slug: string) => {
-  if (!isSlug(slug)) return null
-  const [row] = await db
-    .select({ title: tours.title, subtitle: tours.subtitle, description: tours.description })
-    .from(tours).where(eq(tours.slug, slug)).limit(1)
-  return row ?? null
-})
-
 export async function generateMetadata(
   props: PageProps<'/[region]/tours/[tour]/[[...stop]]'>,
 ): Promise<Metadata> {
   const { region, tour } = await props.params
-  const row = await loadTour(tour)
+  const row = await tourTitles(tour)
   if (!row) return {}
   // Every stop is one tour, so they all name its first page as the original.
   const url = `/${region}/tours/${tour}`

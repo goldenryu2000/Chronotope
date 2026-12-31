@@ -1,4 +1,4 @@
-import { PLATE } from '../read/heroFrames'
+import { PLATE } from '../read/heroPlate'
 import type { Portrait } from '../read/landingPortraits'
 
 interface PinOptions {

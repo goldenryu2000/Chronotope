@@ -51,9 +51,8 @@ describe('storageFromEnv', () => {
     expect(() => storageFromEnv({ DATABASE_URL: NEON })).toThrow(/STORAGE=r2/)
   })
 
-  it('refuses to publish the Docker database into the production bucket', () => {
-    expect(() => storageFromEnv({ DATABASE_URL: LOCAL, STORAGE: 'r2', ...R2 }))
-      .toThrow(/local database/)
+  it('publishes this machine to the bucket, which is where the site is made', () => {
+    expect(storageFromEnv({ DATABASE_URL: LOCAL, STORAGE: 'r2', ...R2 }).put).toBeTypeOf('function')
   })
 
   it('names every missing R2 variable and prints no values', () => {

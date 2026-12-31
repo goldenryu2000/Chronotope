@@ -1,10 +1,9 @@
-import { tourIndexPages } from '@/src/read/publishedPages'
-import { searchIndex } from '@/src/read/searchIndex'
+import { searchIndex, tourIndexPages } from '@/src/read/site'
 
 /**
  * What search looks through on one region, written once at build.
  *
- * Static for the reason every page is (see `src/read/publishedPages.ts`):
+ * Static for the reason every page is (see `src/read/site.ts`):
  * nobody's keystrokes, and nobody's guessed address, may reach Postgres.
  *
  * It sits beside `[pack]`, where a static segment wins over a dynamic one. The

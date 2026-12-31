@@ -1,4 +1,4 @@
-import { dailyPuzzles } from '@/src/read/dailyPuzzles'
+import { dailyPuzzles } from '@/src/read/site'
 
 /**
  * One figure's puzzle, as a file.

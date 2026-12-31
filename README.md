@@ -50,6 +50,7 @@ npx tsx scripts/build-tiles.ts
 npx tsx scripts/import-layers.ts
 npx tsx scripts/seed-tours.ts
 npx tsx scripts/publish-all.ts
+npx tsx scripts/snapshot.ts
 npm run build && npm start
 ```
 
@@ -390,22 +391,17 @@ Two things worth knowing before writing one:
 
 ## The read path is not the write path
 
-Import and publish write to Postgres and then to storage. The *browser*
-never queries Postgres, and in production neither does the server: every page
-is rendered at build, from the database as it stood then, and served as a file.
-`src/read/publishedPages.ts` lists the addresses, and any other address is a
-404 decided without a query. An atlas page carries the URL of its pack's
-published artifact, and the browser fetches that one JSON file.
+Import and publish write to Postgres and then to storage. Nothing else reads
+Postgres. `scripts/snapshot.ts` asks it every question the pages have and
+writes the answers to `data/site.json`, which is committed; `src/read/site.ts`
+is the only thing under `app/` that reads content, and it reads that file.
+Every page is rendered from it at build, and an address it does not list is a
+404. An atlas page carries the URL of its pack's published artifact, and the
+browser fetches that one JSON file.
 
-Two consequences worth stating plainly:
-
-- **A publish needs a deploy.** Content imported or published after a build
-  does not reach any page until the next one. `make deploy-data` triggers it.
-  In `next dev` pages are rendered per request, so a refresh is enough.
-- **Entity pages bypass the artifact.** They read rows, not the published JSON,
-  so one can show something the published pack does not if the database has
-  moved on since the last `publish-all`. Unifying the two is M3 work, once
-  there is an authoring UI that can actually cause the divergence.
+So a clone builds the site with no database at all, and content is changed the
+way code is: `make publish`, look at the diff in `data/site.json`, commit.
+`npx tsx scripts/snapshot.ts --check` says whether the two have drifted.
 
 **Why server rendering, proven, not asserted:** the whole reason Next.js is
 in this stack rather than a plain SPA is that entity pages need to exist for
@@ -507,21 +503,17 @@ that no map of this region is neutral.
 
 ## Deploying
 
-Production is Vercel (Hobby) for pages, Neon (Free) for Postgres and PostGIS,
-and Cloudflare R2 for artifacts and tile archives on `assets.<domain>`.
+Production is Vercel (Hobby) for pages and Cloudflare R2 for artifacts and tile
+archives on `assets.<domain>`. There is no production database.
 
-- **Vercel only reads.** It connects to Neon's pooler as `chronotope_app`,
-  which can select and nothing else (`scripts/create-app-role.ts`). It holds no
-  R2 credential.
-- **Publishing happens from one machine.** `make deploy-data` migrates, imports,
-  builds and uploads tiles, publishes to R2 and triggers a redeploy, reading
-  `.env.deploy` through `ENV_FILE`. `make deploy-role` creates or rotates the
-  read-only role. `.env.example` lists every variable and where it lives.
-- **Pages are files.** Every page is rendered at build and nothing queries
-  Neon to serve a visitor, so the site stays up when the database is asleep,
-  over its quota or gone, and traffic cannot spend its compute. A publish shows
-  up on the deploy `make deploy-data` triggers. A build does need the database;
-  if it is unreachable the build fails and the previous deploy stays live.
+- **Pushing `main` is the deploy.** Vercel builds from the repository alone and
+  holds no credential. The site was once built from a hosted Postgres, and the
+  day its free hours ran out it could be neither visited nor deployed.
+- **New content goes up first.** `make deploy-data` imports and tiles on this
+  machine, uploads the files to R2, reading `.env.deploy` through `ENV_FILE`,
+  and writes `data/site.json`. Committing that file is what points the site at
+  them. Artifacts are named by content and never overwritten, so the old site
+  works until the new one is up, and a revert needs no upload.
 - **Headers.** `next.config.ts` sends a CSP and hardening headers on every
   response, and refuses to build on Vercel with a production variable missing.
 

@@ -1,20 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { eq } from 'drizzle-orm'
-import { cache } from 'react'
 import { isSlug } from '@/src/data/schemas'
-import { db } from '@/src/db/client'
-import { regions } from '@/src/db/schema'
 import { openGraph } from '@/src/lib/site'
-import { toursOnRegion } from '@/src/read/currentTour'
-import { tourIndexPages } from '@/src/read/publishedPages'
+import { regionTitle, tourIndexPages, toursOnRegion } from '@/src/read/site'
 import './tours.css'
 
 /**
  * Rendered at build, all of them, and never again until the next deploy. An
  * address the build did not list is a 404 that costs no query. See
- * `src/read/publishedPages.ts` for why production does not read Postgres.
+ * `src/read/site.ts` for why production does not read Postgres.
  */
 export const dynamicParams = false
 
@@ -22,18 +17,11 @@ export async function generateStaticParams() {
   return tourIndexPages()
 }
 
-const loadRegion = cache(async (slug: string) => {
-  if (!isSlug(slug)) return null
-  const [row] = await db.select({ title: regions.title }).from(regions)
-    .where(eq(regions.slug, slug)).limit(1)
-  return row ?? null
-})
-
 export async function generateMetadata(
   props: PageProps<'/[region]/tours'>,
 ): Promise<Metadata> {
   const { region } = await props.params
-  const row = await loadRegion(region)
+  const row = await regionTitle(region)
   if (!row) return {}
   const title = `Guided tours · ${row.title}`
   const description = `Walks through ${inProse(row.title)}, one stop at a time.`
@@ -60,7 +48,7 @@ function inProse(title: string): string {
 export default async function Page(props: PageProps<'/[region]/tours'>) {
   const { region } = await props.params
   if (!isSlug(region)) notFound()
-  const [row, tours] = await Promise.all([loadRegion(region), toursOnRegion(region)])
+  const [row, tours] = await Promise.all([regionTitle(region), toursOnRegion(region)])
   if (!row) notFound()
 
   return (

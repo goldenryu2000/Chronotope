@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { publishedAtlases, type AtlasIndexRegion } from '@/src/read/atlasIndex'
-import { publishedTours } from '@/src/read/currentTour'
-import { borderSpan, heroFrames } from '@/src/read/heroFrames'
-import { freePortraits, tourCovers, type Portrait } from '@/src/read/landingPortraits'
+import type { AtlasIndexRegion } from '@/src/read/atlasIndex'
+import type { Portrait } from '@/src/read/landingPortraits'
+import {
+  borderSpan, freePortraits, heroFrames, publishedAtlases, publishedTours, tourCovers,
+} from '@/src/read/site'
 import Dial from '@/src/daily/Dial'
 import WorldPlate from '@/src/landing/WorldPlate'
 import { othersCount, pinsForYear, portraitStrip, startPack } from '@/src/landing/select'
@@ -12,11 +13,7 @@ import ThemeToggle from '@/src/theme/ThemeToggle'
 import '@/src/theme/register.css'
 import './page.css'
 
-/**
- * Rendered at build and served as a file. `make deploy-data` ends by
- * triggering a deploy, which is what puts a new pack on this page; see
- * `src/read/publishedPages.ts` for why nothing reads Postgres per visit.
- */
+/** Rendered at build from the content snapshot; see `src/read/site.ts`. */
 export const dynamic = 'force-static'
 
 /** Only the canonical here. The title and share card come from the layout. */

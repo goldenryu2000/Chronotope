@@ -5,11 +5,13 @@ import { fileStorage, type Storage } from './storage'
 /**
  * Where `publish-all` writes, chosen by `STORAGE`.
  *
- * The database and the storage have to be the same environment. Publishing
- * Neon to local disk records version pointers to objects the site can never
- * fetch, and every atlas 404s. Publishing Docker into the bucket fills
- * production with artifacts nothing points at. Both are refused, because both
- * run without error and only show up later as a broken page.
+ * The database on this machine is the one the site is made from, so publishing
+ * it to the bucket is the ordinary case. It cannot change the site by itself:
+ * artifacts are named by their content and never overwritten, and what the
+ * pages point at is `data/site.json`, which changes by a commit.
+ *
+ * A remote database to local disk is still refused. It would record pointers
+ * to objects the site can never fetch.
  */
 export function storageFromEnv(env: Record<string, string | undefined>): Storage {
   const kind = env.STORAGE ?? 'file'
@@ -22,9 +24,6 @@ export function storageFromEnv(env: Record<string, string | undefined>): Storage
     return fileStorage()
   }
   if (kind === 'r2') {
-    if (local) {
-      throw new Error('STORAGE=r2 with a local database would publish development content to production.')
-    }
     const config = r2ConfigFromEnv(env)
     return r2Storage(r2Client(config), config.bucket)
   }

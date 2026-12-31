@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/src/lib/site'
-import { publishedAtlases, type AtlasIndexRegion } from '@/src/read/atlasIndex'
-import { publishedTours } from '@/src/read/currentTour'
-import { entityPages } from '@/src/read/entityPages'
+import type { AtlasIndexRegion } from '@/src/read/atlasIndex'
+import { entityPages, publishedAtlases, publishedTours } from '@/src/read/site'
 
 /** Written at build, from the same rows and at the same moment as the pages it lists. */
 export const dynamic = 'force-static'
@@ -46,10 +45,6 @@ async function pages(): Promise<MetadataRoute.Sitemap> {
   return paths.map((path) => ({ url: `${SITE_URL}${path}` }))
 }
 
-/**
- * No fallback when the database is away: the pages in the same build need it
- * too, so the build is already failing and the last deploy stays up.
- */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [{ url: `${SITE_URL}/` }, { url: `${SITE_URL}/daily` }, ...(await pages())]
 }

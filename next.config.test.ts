@@ -70,11 +70,7 @@ describe('next.config', () => {
 })
 
 describe('productionEnvProblems', () => {
-  // A made-up connection string, for its shape only. The pre-commit secret
-  // scan would otherwise refuse it.
   const complete = {
-    // secretlint-disable-next-line
-    DATABASE_URL: 'postgresql://chronotope_app:x@ep-a-pooler.ap-southeast-1.aws.neon.tech/neondb',
     NEXT_PUBLIC_ARTIFACT_BASE_URL: 'https://assets.example.com/artifacts',
     NEXT_PUBLIC_TILES_BASE_URL: 'https://assets.example.com',
     NEXT_PUBLIC_SOURCE_URL: 'https://github.com/someone/chronotope',
@@ -90,6 +86,6 @@ describe('productionEnvProblems', () => {
   })
 
   it('lists everything missing at once', () => {
-    expect(productionEnvProblems({})).toHaveLength(4)
+    expect(productionEnvProblems({})).toHaveLength(3)
   })
 })

@@ -104,6 +104,7 @@ cold:
 	npx tsx scripts/import-layers.ts
 	npx tsx scripts/seed-tours.ts
 	npx tsx scripts/publish-all.ts
+	npx tsx scripts/snapshot.ts
 	@echo
 	@echo 'Cold start done. Run "make dev".' 
 
@@ -128,9 +129,14 @@ import:
 tiles:
 	npx tsx scripts/build-tiles.ts $(REGION)
 
-## publish: render every region, pack and tour to a content-hashed artifact
+## publish: render every region, pack and tour, then write the snapshot pages read
 publish:
 	npx tsx scripts/publish-all.ts
+	npx tsx scripts/snapshot.ts
+
+## snapshot: write data/site.json, which is all a build reads, from the database
+snapshot:
+	npx tsx scripts/snapshot.ts
 
 ## psql: a shell on the development database
 psql:
@@ -171,33 +177,30 @@ all: check e2e
 
 # ---- production -------------------------------------------------------------
 #
-# Everything here runs from the owner's machine against Neon and R2, reading
-# credentials from $(DEPLOY_ENV) through ENV_FILE. Nothing here runs on Vercel,
-# and Vercel holds no credential that can write.
+# The site is made from the database on this machine. These put its files in R2,
+# reading that credential from $(DEPLOY_ENV) through ENV_FILE. What makes them
+# live is committing data/site.json and pushing: Vercel builds from it, and
+# needs no database and no credential.
 
 DEPLOY_ENV ?= .env.deploy
+# The database is .env.local's: loaded first, so $(DEPLOY_ENV) cannot name another.
+LIVE = STORAGE=r2 ENV_FILE=$(DEPLOY_ENV) npx tsx --env-file=.env.local
 
-## deploy-role: create or rotate the read-only role the site connects as
+## deploy-role: create or rotate a read-only role on a remote database
 deploy-role:
 	@test -f $(DEPLOY_ENV) || { echo "$(DEPLOY_ENV) is missing. See .env.example."; exit 1; }
 	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/create-app-role.ts
 
-## deploy-data: migrate, import, tile, upload, publish to production, then redeploy
+## deploy-data: import and tile here, upload to R2, write the snapshot to commit
 #
-# The same order as `cold`, for the same reasons, with the archive uploaded
-# before publishing so no artifact ever points at tiles the bucket lacks.
-deploy-data:
+# Files before pointers: the snapshot is written last, so nothing it names can
+# be missing from the bucket.
+deploy-data: import tiles
 	@test -f $(DEPLOY_ENV) || { echo "$(DEPLOY_ENV) is missing. See .env.example."; exit 1; }
-	ENV_FILE=$(DEPLOY_ENV) npx drizzle-kit migrate
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/import-legacy.ts --all
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/import-regions.ts
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/import-boundaries.ts
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/build-tiles.ts $(REGION)
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/upload-tiles.ts $(REGION)
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/import-layers.ts
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/seed-tours.ts
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/publish-all.ts
-	ENV_FILE=$(DEPLOY_ENV) npx tsx scripts/trigger-deploy.ts
+	$(LIVE) scripts/upload-tiles.ts $(REGION)
+	$(LIVE) scripts/publish-all.ts
+	npx tsx scripts/snapshot.ts
+	@echo 'Now commit data/site.json and push it. That is the deploy.'
 
 # ---- help -----------------------------------------------------------------
 
@@ -211,5 +214,5 @@ help:
 	@echo '  Variables: PORT=$(PORT) REGION=$(REGION) (empty REGION means every region)'
 
 .PHONY: dev serve up down stop stop-app restart status cold migrate import \
-        tiles publish psql logs check test e2e typecheck lint build all help \
+        tiles publish snapshot psql logs check test e2e typecheck lint build all help \
         deploy-role deploy-data
