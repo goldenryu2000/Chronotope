@@ -5,6 +5,7 @@ import { publishedAtlases, type AtlasIndexRegion } from '@/src/read/atlasIndex'
 import { publishedTours } from '@/src/read/currentTour'
 import { borderSpan, heroFrames } from '@/src/read/heroFrames'
 import { freePortraits, tourCovers, type Portrait } from '@/src/read/landingPortraits'
+import Dial from '@/src/daily/Dial'
 import WorldPlate from '@/src/landing/WorldPlate'
 import { othersCount, pinsForYear, portraitStrip, startPack } from '@/src/landing/select'
 import ThemeToggle from '@/src/theme/ThemeToggle'
@@ -32,10 +33,9 @@ export const metadata: Metadata = {
  * it is. Anything that ships has to leave this list in the same change and
  * arrive somewhere clickable, or the page describes a real feature as unbuilt.
  */
-type ComingIcon = 'region' | 'puzzle' | 'tour' | 'compare' | 'life' | 'atlases'
+type ComingIcon = 'region' | 'tour' | 'compare' | 'life' | 'atlases'
 
 const COMING: { title: string; hook: string; status: 'in-works' | 'planned'; icon: ComingIcon }[] = [
-  { title: 'Daily puzzle', hook: 'One figure, one map. Guess where and when they lived.', status: 'planned', icon: 'puzzle' },
   { title: 'Build your own tour', hook: 'Pick the stops, write the story, share the link.', status: 'planned', icon: 'tour' },
   { title: 'Compare two years', hook: 'Split the map and see 1914 beside 1920.', status: 'planned', icon: 'compare' },
   { title: 'Follow a life', hook: "Trace one person's journey across the map, city by city.", status: 'planned', icon: 'life' },
@@ -60,12 +60,6 @@ function ComingGlyph({ icon }: { icon: ComingIcon }) {
       <>
         <path d="M4 6.5 9.5 4l5 2.5L20 4v13.5L14.5 20l-5-2.5L4 20z" />
         <path d="M9.5 4v13.5M14.5 6.5V20" />
-      </>
-    ),
-    puzzle: (
-      <>
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4v.3M12 16.5v.01" />
       </>
     ),
     tour: (
@@ -266,6 +260,7 @@ export default async function Home() {
         <nav className="masthead__nav" aria-label="Sections">
           {atlases.length > 0 && <a href="#atlases">Atlases</a>}
           {hasTours && <a href="#tours">Guided tours</a>}
+          {first && <Link href="/daily">Daily puzzle</Link>}
           <ThemeToggle />
         </nav>
       </header>
@@ -409,6 +404,34 @@ export default async function Home() {
                 </ul>
               </div>
             ))}
+          </section>
+        )}
+
+        {first && (
+          <section className="section section--daily" id="daily" aria-labelledby="daily-title">
+            <div className="section__head">
+              <h2 className="section__title" id="daily-title">Play the daily puzzle</h2>
+              <p className="section__note">
+                One figure, one map. Say where and when they belong.
+              </p>
+            </div>
+
+            <Link className="card daily-card" href="/daily">
+              <span className="daily-card__how">
+                <span className="card__title">A picture, with the name withheld</span>
+                <span className="card__subtitle">
+                  Look closely, place a pin and set a year. The borders redraw to the year
+                  you choose, and each guess brings another clue. Everyone gets the same figure,
+                  and a new one arrives at midnight UTC.
+                </span>
+                <span className="pack__open">Play today’s puzzle</span>
+              </span>
+              {/* What a result looks like: how near five guesses came. */}
+              <span className="daily-card__dials" aria-hidden="true">
+                <span><b>Where</b>{([0, 1, 3, 4, 4] as const).map((near, i) => <Dial key={i} near={near} />)}</span>
+                <span><b>When</b>{([1, 2, 2, 3, 4] as const).map((near, i) => <Dial key={i} near={near} />)}</span>
+              </span>
+            </Link>
           </section>
         )}
 

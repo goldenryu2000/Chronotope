@@ -1,0 +1,25 @@
+/* Used by the puzzle and by its card on the landing page. */
+.dial {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--filled, 0%), transparent 0);
+}
+
+.dial[data-near='1'] {
+  --filled: 25%;
+}
+
+.dial[data-near='2'] {
+  --filled: 50%;
+}
+
+.dial[data-near='3'] {
+  --filled: 75%;
+}
+
+.dial[data-near='4'] {
+  --filled: 100%;
+}

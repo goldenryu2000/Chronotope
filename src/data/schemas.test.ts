@@ -98,6 +98,10 @@ describe('RegionDefinitionSchema', () => {
     expect(RegionDefinitionSchema.parse(rest).parent).toBeNull()
   })
 
+  it('refuses a region that would hide behind a page of the site', () => {
+    expect(() => RegionDefinitionSchema.parse({ ...base, id: 'daily' })).toThrow(/already a page/)
+  })
+
   it('refuses a region that is its own parent', () => {
     expect(() => RegionDefinitionSchema.parse({ ...base, parent: 'india' })).toThrow()
   })

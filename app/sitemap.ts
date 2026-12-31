@@ -51,5 +51,5 @@ async function pages(): Promise<MetadataRoute.Sitemap> {
  * too, so the build is already failing and the last deploy stays up.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  return [{ url: `${SITE_URL}/` }, ...(await pages())]
+  return [{ url: `${SITE_URL}/` }, { url: `${SITE_URL}/daily` }, ...(await pages())]
 }

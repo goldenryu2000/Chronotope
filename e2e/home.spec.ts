@@ -149,6 +149,14 @@ test('guided tours have left the roadmap and arrived somewhere clickable', async
   await expect(page.locator('.section--tours .card').first()).toBeVisible()
 })
 
+test('the daily puzzle has left the roadmap and arrived somewhere clickable', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.coming__item', { hasText: 'Daily puzzle' })).toHaveCount(0)
+  await page.locator('.section--daily .card').click()
+  await expect(page).toHaveURL('/daily')
+  await expect(page.locator('h1')).toHaveText('Daily puzzle')
+})
+
 test('the atlas offers a way into the tours, even with a panel open', async ({ page }) => {
   await page.goto('/world/philosophy')
   await expect(page.locator('.curtain')).toHaveAttribute('data-done', 'true', { timeout: 30_000 })

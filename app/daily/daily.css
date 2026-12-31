@@ -1,0 +1,769 @@
+/*
+ * The daily puzzle.
+ *
+ * On a wide screen the map is a plate that stays put on the right while the
+ * figure, the guesses and the other days scroll past on the left. On a narrow
+ * one it is a single column in the order it is played: look, pin, year, guess.
+ * Every colour is a theme token.
+ */
+
+.daily {
+  --gap: 1.25rem;
+  /* Accent text on paper, darkened toward the ink so small type keeps its contrast. */
+  --accent-text: color-mix(in srgb, var(--accent) 78%, var(--ink));
+
+  flex: 1;
+  width: 100%;
+  padding: 0 1rem 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.daily :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/*
+ * The site-wide note says phones are not supported. This page is made for
+ * them, so here it would be untrue, and it would cover the last few lines.
+ */
+html:has(.daily) {
+  --screen-note: 0px;
+}
+
+html:has(.daily) .screen-note {
+  display: none;
+}
+
+.daily__masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+}
+
+.daily__home {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+
+.daily__home:hover {
+  color: var(--accent-text);
+}
+
+.daily__title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.daily__waiting,
+.daily__rollover {
+  padding-block: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.daily__text-button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Heard, not seen. */
+.daily__spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.daily__game {
+  display: grid;
+  gap: var(--gap);
+  margin-top: 0.15rem;
+}
+
+.daily__number {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.daily__heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---- the figure ------------------------------------------------------ */
+
+.daily__figure {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+
+.daily__game[data-over='true'] .daily__figure {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The whole picture, never cropped: what is at its edge may be the clue. */
+.daily__picture img {
+  display: block;
+  max-width: 100%;
+  max-height: 12.5rem;
+  margin-inline: auto;
+}
+
+/* Held open until the picture lands, so the map does not jump under a finger. */
+.daily__picture:not(:has(img)) {
+  min-height: 12.5rem;
+}
+
+.daily__game[data-over='true'] .daily__picture img {
+  max-height: 16rem;
+  margin-inline: 0;
+}
+
+.daily__picture figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.daily__ask {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.daily__kind,
+.daily__rules,
+.daily__clue,
+.daily__verdict,
+.daily__left,
+.daily__standing,
+.daily__pin-readout {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.daily__question > * + * {
+  margin-top: 0.5rem;
+}
+
+.daily__clue {
+  color: var(--ink);
+}
+
+.daily__clue + .daily__clue {
+  margin-top: 0.4rem;
+}
+
+.daily__clue-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--accent-text);
+}
+
+/* A name, ruled out as a censor would. */
+.daily__blank {
+  display: inline-block;
+  position: relative;
+  width: 3.2em;
+  height: 0.85em;
+  background: var(--rule);
+  vertical-align: -0.08em;
+}
+
+/* ---- the map --------------------------------------------------------- */
+
+.daily__board {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.daily-map {
+  position: relative;
+  /* Short enough to lose Antarctica, and to keep the year on the same screen. */
+  height: clamp(15rem, 74vw, 24rem);
+  background: var(--map-sea);
+}
+
+.daily-map__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.daily-map[data-placing='true'] .maplibregl-canvas-container {
+  cursor: crosshair;
+}
+
+.daily-map .maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.daily-map .maplibregl-ctrl-group {
+  background: var(--surface-raised);
+}
+
+.daily-map .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: var(--map-ctrl-filter);
+}
+
+.daily-map .maplibregl-ctrl-attrib {
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+}
+
+.daily-map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+.daily-map .maplibregl-ctrl-attrib-button {
+  filter: var(--map-ctrl-filter);
+}
+
+.daily-map__error {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface-raised);
+  font-size: 0.85rem;
+}
+
+/*
+ * The pin. No `position` here: MapLibre's own class sets it, and this file
+ * loads later. See `.pin` in MapCanvas.css. The box is the finger's target
+ * and the mark is drawn inside it, its tip on the point.
+ */
+.daily-pin {
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: grab;
+}
+
+.daily-pin[data-settled='true'] {
+  cursor: default;
+}
+
+.daily-pin::before {
+  content: '';
+  position: absolute;
+  bottom: 0.3rem;
+  left: 50%;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: -0.7rem;
+  border: 2px solid var(--map-label-halo);
+  border-radius: 50% 50% 0 50%;
+  background: var(--map-guess);
+  transform: rotate(45deg);
+}
+
+.daily-pin[data-settled='true']::before {
+  background: var(--map-truth);
+}
+
+.daily-mark {
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1.5px solid var(--map-guess);
+  border-radius: 50%;
+  background: var(--map-label-halo);
+  color: var(--map-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* A mark is a note on the map, not a thing on it: a tap goes through to the place. */
+.daily-mark,
+.daily-truth {
+  pointer-events: none;
+}
+
+/* Points across the map, not over the globe. See `bearing` in score.ts. */
+.daily-mark[data-arrow='true']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin: -0.3rem 0 0 -0.35rem;
+  border: 0.35rem solid transparent;
+  border-top-width: 0;
+  border-bottom: 0.6rem solid var(--map-guess);
+  transform: rotate(var(--heading)) translateY(-1.15rem);
+}
+
+.daily-truth {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--map-pin-ring);
+  border-radius: 50%;
+  background: var(--map-truth);
+  z-index: 1;
+}
+
+/* ---- the dock -------------------------------------------------------- */
+
+.daily__dock {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.daily-year__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.daily-year .timeline__year,
+.daily-year .timeline__year-input {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* It opens a text field, and on a phone nothing else says so. */
+.daily-year button.timeline__year {
+  border-bottom-color: var(--ink-faint);
+}
+
+.daily-year__settled {
+  cursor: default;
+}
+
+.daily-year__era {
+  font-size: 0.82rem;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.daily-year__track {
+  position: relative;
+  height: 2.75rem;
+}
+
+/* Inset by half a thumb, so a mark on the rail lines up with the thumb on it. */
+.daily-year__rail {
+  position: absolute;
+  inset: calc(50% - 0.2rem) 0.75rem auto;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--paper-edge);
+  overflow: hidden;
+}
+
+.daily-year__tick {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--ink-faint);
+}
+
+.daily-year__out {
+  position: absolute;
+  inset-block: 0;
+  background: repeating-linear-gradient(
+    -45deg, var(--ink-faint) 0 2px, var(--paper-aged) 2px 5px
+  );
+}
+
+.daily-year__input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  cursor: pointer;
+}
+
+.daily-year__input:disabled {
+  cursor: default;
+}
+
+.daily-year__input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--surface-raised);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.daily-year__input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--surface-raised);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.daily-year__input:disabled::-webkit-slider-thumb {
+  background: var(--map-truth);
+}
+
+.daily-year__input:disabled::-moz-range-thumb {
+  background: var(--map-truth);
+}
+
+.daily-year__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -0.5rem;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.daily .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.daily .button--primary {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.daily .button--primary:hover:enabled,
+.daily a.button--primary:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+
+.daily .button--primary:disabled {
+  border-color: var(--rule);
+  background: var(--paper-aged);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.daily .button--secondary {
+  border-color: var(--rule);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.daily .button--secondary:hover {
+  border-color: var(--accent);
+}
+
+.daily__feedback:empty {
+  display: none;
+}
+
+.daily__feedback > * + * {
+  margin-top: 0.5rem;
+}
+
+.daily__verdict span {
+  display: block;
+  padding-left: 1.4em;
+}
+
+.daily__verdict .dial {
+  margin: 0 0.3em 0 -1.4em;
+  vertical-align: -0.08em;
+}
+
+.daily__verdict span[data-right='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.daily__ending {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.daily__result {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.daily__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.daily__share-text {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--rule);
+  background: var(--surface-raised);
+  font: inherit;
+  color: var(--ink);
+}
+
+/* ---- the ledger and the reveal --------------------------------------- */
+
+.daily__rounds {
+  list-style: none;
+}
+
+.daily__round {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.daily__round-year {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+/* The number on the map's mark, so the two can be matched. */
+.daily__round-number {
+  display: inline-block;
+  min-width: 1.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.daily__rounds + .daily__heading {
+  margin-top: 1rem;
+}
+
+.daily__reveal .entity__credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.daily__reveal .entity__credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.daily__name {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* Focused by script so the reader lands on it; it is not a control. */
+.daily .daily__name:focus {
+  outline: none;
+}
+
+.daily__dates {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.daily__place {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.daily__blurb {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+  line-height: 1.6;
+}
+
+.daily__open {
+  margin-block: 1rem 1.5rem;
+}
+
+.daily__world {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.daily__world > div + div {
+  margin-top: 0.75rem;
+}
+
+.daily__world dt {
+  color: var(--ink-soft);
+}
+
+.daily__world ul {
+  list-style: none;
+}
+
+.daily__world li {
+  padding-block: 0.15rem;
+}
+
+.daily__world a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.daily__days ul {
+  list-style: none;
+}
+
+.daily__days a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+.daily__days a:hover {
+  color: var(--accent-text);
+}
+
+.daily__status {
+  color: var(--ink-soft);
+}
+
+/* ---- wide ------------------------------------------------------------ */
+
+@media (width >= 56rem) {
+  .daily {
+    display: grid;
+    grid-template-columns: clamp(18.5rem, 28vw, 25rem) minmax(0, 1fr);
+    /* The last, empty row takes up the height the map has and the text does not. */
+    grid-template-rows: repeat(8, auto) 1fr;
+    column-gap: 2rem;
+    padding: 0 1.25rem 0 2rem;
+  }
+
+  .daily > * {
+    grid-column: 1;
+  }
+
+  /* Its children join the page's own columns, so the map can stand beside the
+     masthead as well as beside the figure. */
+  .daily__game {
+    display: contents;
+  }
+
+  .daily__game > * {
+    grid-column: 1;
+    margin-top: var(--gap);
+  }
+
+  .daily__game > .daily__figure {
+    margin-top: 0.15rem;
+  }
+
+  .daily__game > :last-child {
+    margin-bottom: 2.5rem;
+  }
+
+  .daily__game > .daily__board {
+    grid-column: 2;
+    grid-row: 1 / span 9;
+    align-self: start;
+    position: sticky;
+    top: 1.25rem;
+    height: calc(100dvh - 2.5rem);
+    margin-top: 1.25rem;
+  }
+
+  .daily-map {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .daily__figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .daily__picture img {
+    max-height: min(20rem, 40vh);
+    margin-inline: 0;
+  }
+
+  .daily__dock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(15.5rem, 24vw, 19rem));
+    column-gap: clamp(1.25rem, 2.5vw, 2rem);
+    align-items: start;
+    max-height: 60%;
+    overflow-y: auto;
+  }
+
+  /* The year on the left; what to do with it, and what came of it, on the right. */
+  .daily__dock > * {
+    grid-column: 2;
+  }
+
+  .daily__dock > .daily-year,
+  .daily__dock > .daily__pin-readout {
+    grid-column: 1;
+  }
+
+  .daily__dock > .daily__guess {
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .daily__dock > .daily__feedback {
+    grid-row: 2;
+  }
+
+  .daily__dock > .daily__ending {
+    grid-column: 1 / -1;
+  }
+}

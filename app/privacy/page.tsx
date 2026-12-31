@@ -18,7 +18,8 @@ export default function Privacy() {
 
         <p>Chronotope has no accounts, no cookies, no ads and no analytics.</p>
         <p>
-          Your choice of theme is saved in your own browser. It is never sent to us.
+          Your choice of theme and your guesses in the daily puzzle are saved in your own browser.
+          They are never sent to us.
         </p>
         <p>
           Pages are served by Vercel and map data by Cloudflare. Like any web host, they log

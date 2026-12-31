@@ -452,7 +452,8 @@ html:has(.home) {
   transition: transform 160ms ease;
 }
 
-.pack:hover .pack__open::after {
+.pack:hover .pack__open::after,
+.daily-card:hover .pack__open::after {
   transform: translateX(3px) rotate(45deg);
 }
 
@@ -491,6 +492,50 @@ html:has(.home) {
 
 .tour .card__title {
   font-size: 1.15rem;
+}
+
+/* ---- the daily puzzle ----------------------------------------------- */
+
+.daily-card {
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem clamp(1.5rem, 5vw, 4rem);
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.daily-card__how {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 40rem;
+}
+
+.daily-card__dials {
+  display: grid;
+  gap: 0.6rem;
+  flex: none;
+  font-size: 1.35rem;
+}
+
+.daily-card__dials > span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.daily-card__dials b {
+  width: 3.2rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+@media (width < 48rem) {
+  .daily-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* ---- not built yet -------------------------------------------------- */

@@ -35,7 +35,7 @@ test('the atlas draws its map without a CSP violation', async ({ page }) => {
   expect(violations).toEqual([])
 })
 
-for (const path of ['/', '/world/tours', '/world/philosophy/laozi']) {
+for (const path of ['/', '/daily', '/world/tours', '/world/philosophy/laozi']) {
   test(`${path} loads without a CSP violation`, async ({ page }) => {
     const violations = await collectViolations(page)
     await page.goto(path)
@@ -51,6 +51,8 @@ for (const path of [
   "/world/philosophy'--",
   '/world/tours/not%20a%20tour',
   '/world/tours/gods-grew-quiet/99',
+  '/daily/figure/0000000000',
+  '/daily/yesterday',
 ]) {
   test(`${path} is a 404, not a 500`, async ({ page }) => {
     const response = await page.goto(path)

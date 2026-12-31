@@ -260,6 +260,23 @@ cross-pack jump takes the road a cross-pack stop does.
 - **It stands down during a tour**, whose narration is about where its own stop
   put the map.
 
+## The daily puzzle
+
+`/daily` shows a depiction with the name withheld and asks where and when. Five
+guesses, a clue after each, and a reveal that opens the atlas at that year.
+
+- **The browser picks the day's figure.** The page is a file and cannot know
+  the date, so it ships the pool and `src/daily/schedule.ts` works out the UTC
+  day. Adding figures later moves a few days, not all of them; the trade-off is
+  written there. `/daily?day=2027-01-05` plays a past day.
+- **Who can come up** is decided in `src/daily/buildPuzzles.ts`: pictured, and
+  with a span no wider than half the timeline. `data/daily/held-back.json`
+  leaves out figures whose picture is lettered with their name or whose place
+  is not one place. Look at the picture when adding a figure.
+- **The name stays out of the clues.** `src/daily/redact.ts` blanks it, and
+  `src/read/dailyPuzzles.test.ts` checks every figure in the pool.
+- **Games are kept in localStorage** and sent nowhere.
+
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever

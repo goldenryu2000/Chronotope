@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { LAYER_SLOTS } from '../theme/layerSlots'
 import { LicenceSchema } from './licences'
+import { isReservedRegionSlug } from './reserved'
 
 /**
  * Zod 4 decides whether to compile parsers by calling `Function("")` once. It
@@ -201,6 +202,9 @@ export const RegionDefinitionSchema = z
   })
   .refine((r) => r.maxZoom >= r.minZoom, {
     message: 'maxZoom must not be below minZoom', path: ['maxZoom'],
+  })
+  .refine((r) => !isReservedRegionSlug(r.id), {
+    message: 'that slug is already a page of the site', path: ['id'],
   })
   .refine((r) => r.parent !== r.id, {
     message: 'a region cannot be its own parent', path: ['parent'],
