@@ -102,9 +102,11 @@ export class EntityMarkers {
     this.relayout()
   }
 
-  /** Collapse any expanded popover — used when the map background is clicked. */
-  collapse(): void {
+  /** Collapse any expanded popover — used when the map background is clicked. Says whether one was. */
+  collapse(): boolean {
+    const open = this.popoverMarker !== null
     this.dismissPopover()
+    return open
   }
 
   /** Closes the list and redraws, so its cluster stops looking open. */

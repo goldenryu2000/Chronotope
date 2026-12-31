@@ -1,11 +1,13 @@
 import { isSlug } from '../data/schemas'
+import { parsePoint, writePoint, type GroundPoint } from '../territory/point'
 
 /**
  * Where an atlas address says to stand: `?year=-350&entity=plato`.
  *
  * Only a year and a figure, and one of two things more. `?year=1914&beside=1920`
  * is a split map, 1914 on the left and 1920 on the right. `?entity=plato&stage=3`
- * is how far along their journey (`src/lives`). The pack and the region are the path, and the
+ * is how far along their journey (`src/lives`). In a figure's place there can be
+ * a point on the ground, `?at=48.21,16.37`, latitude first (`src/territory`). The pack and the region are the path, and the
  * camera is left to the plate: a link names a moment and who to open, not a
  * zoom that was only ever right on the screen it was copied from.
  */
@@ -16,6 +18,8 @@ export interface AtlasLink {
   entity?: string
   /** Which stage of that figure's journey, from 1. Nothing without the figure. */
   stage?: number
+  /** Whose history is open, when it is a place's and nobody's. */
+  at?: GroundPoint
 }
 
 /** A plain signed year, as the store keeps it. There is no year 0. */
@@ -49,6 +53,10 @@ export function readAtlasLink(search: string): AtlasLink {
   // One or the other: a map follows someone or stands in two years, never both.
   if (link.stage !== undefined) delete link.beside
 
+  // One panel, so one subject. Somebody named wins: it is the older address.
+  const at = parsePoint(params.get('at'))
+  if (at && !link.entity) link.at = at
+
   return link
 }
 
@@ -61,12 +69,14 @@ export function atlasHref(region: string, pack: string, link: AtlasLink = {}): s
 }
 
 /** Just the query, `?year=…&entity=…`, or nothing when there is nothing to say. */
-export function atlasQuery({ year, beside, entity, stage }: AtlasLink): string {
+export function atlasQuery({ year, beside, entity, stage, at }: AtlasLink): string {
   const params = new URLSearchParams()
   if (year !== undefined && Number.isInteger(year)) params.set('year', String(year))
   if (beside !== undefined && Number.isInteger(beside)) params.set('beside', String(beside))
   if (entity) params.set('entity', entity)
   if (entity && stage !== undefined) params.set('stage', String(stage))
-  const query = params.toString()
+  if (at && !entity) params.set('at', writePoint(at))
+  // A comma is legal in a query, and a point is easier to read with one.
+  const query = params.toString().replace('%2C', ',')
   return query ? `?${query}` : ''
 }

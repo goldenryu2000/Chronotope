@@ -26,6 +26,7 @@ const COLOUR_LITERAL = /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i
 const PAINTING_DIRS = [
   join(process.cwd(), 'src', 'map'),
   join(process.cwd(), 'src', 'timeline'),
+  join(process.cwd(), 'src', 'territory'),
 ]
 
 /**

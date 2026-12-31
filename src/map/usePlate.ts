@@ -1,6 +1,6 @@
 'use client'
 
-import type { MapGeoJSONFeature, MapLibreMap, Point } from 'maplibre-gl'
+import type { LngLat, MapGeoJSONFeature, MapLibreMap, Point } from 'maplibre-gl'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { FeatureCollection } from 'geojson'
 import type { Side } from '../compare/comparison'
@@ -9,12 +9,13 @@ import { LayerSchema } from '../data/schemas'
 import type { BBox } from '../lib/bbox'
 import type { RegionLayer } from '../read/regionLayers'
 import { useAtlas } from '../state/store'
+import { useGroundMark } from '../territory/useGroundMark'
 import type { ThemeId } from '../theme/themes'
 import { borderFilter, mappedYear, type BorderYears } from './borderFilter'
 import { EntityMarkers } from './entityMarkers'
 import { addLayerLine, layerLineId } from './layerPaint'
 import {
-  applyThemePaint, BORDER_LAYER_IDS, FILL_LAYER_ID, SOURCE_ID, SOURCE_LAYER,
+  applyThemePaint, BORDER_LAYER_IDS, drawsLand, FILL_LAYER_ID, SOURCE_ID, SOURCE_LAYER,
 } from './mapStyle'
 import { addNeatline, repaintNeatline } from './neatline'
 import type { Hovered } from './PlateNotes'
@@ -31,6 +32,16 @@ function isDrawn(layer: RegionLayer, year: number, lit: readonly string[]): bool
   return lit.includes(layer.slug) && year >= layer.valid.start && year <= layer.valid.end
 }
 
+/** A press on the map itself, and not on anything standing on it. */
+export interface BarePress {
+  lat: number
+  lng: number
+  /** Whether this map draws land there, in the year it is showing. */
+  land: boolean
+  /** Whether it put away a list of figures that was open. */
+  closedList: boolean
+}
+
 /** What a map needs to know about the split it is half of. */
 export interface PlateHalf {
   /** The half this map is seen in. Undefined when it has the screen to itself. */
@@ -39,6 +50,8 @@ export interface PlateHalf {
   idle?: boolean
   /** The reader pressed something on this map. */
   onTouch?: () => void
+  /** They pressed the bare map. See `src/territory`. */
+  onBare?: (press: BarePress) => void
   /** The other map, and the year on it. */
   counterpart?: { map: MapLibreMap; year: number } | null
 }
@@ -67,7 +80,7 @@ export function usePlate(
   ready: boolean,
   {
     theme, bounds, entities, layers, borderYears, year, host, half, idle = false, onTouch,
-    counterpart = null,
+    onBare, counterpart = null,
   }: Options,
 ): { hovered: Hovered | null; layerError: string | null } {
   const markers = useRef<EntityMarkers | null>(null)
@@ -89,11 +102,13 @@ export function usePlate(
   const yearRef = useRef(year)
   const halfRef = useRef(half)
   const onTouchRef = useRef(onTouch)
+  const onBareRef = useRef(onBare)
   const counterpartRef = useRef(counterpart)
   useEffect(() => {
     yearRef.current = year
     halfRef.current = half
     onTouchRef.current = onTouch
+    onBareRef.current = onBare
     counterpartRef.current = counterpart
   })
 
@@ -308,12 +323,15 @@ export function usePlate(
     markers.current = entityMarkers
 
     // Clicking bare map dismisses the panel; marker clicks stop propagation.
-    const onClick = (event: { originalEvent: MouseEvent }) => {
-      entityMarkers.collapse()
+    const onClick = (event: { originalEvent: MouseEvent; point: Point; lngLat: LngLat }) => {
+      const closedList = entityMarkers.collapse()
       // A split map's second plate lies inside the first one's container, so a
       // click on it arrives here too. It is that plate's to answer.
       if (event.originalEvent.target !== instance.getCanvas()) return
       onTouchRef.current?.()
+      onBareRef.current?.({
+        lat: event.lngLat.lat, lng: event.lngLat.lng, land: drawsLand(instance, event.point), closedList,
+      })
       select(null)
     }
     instance.on('click', onClick)
@@ -336,6 +354,8 @@ export function usePlate(
   useEffect(() => {
     markers.current?.update(activeAt(entities, year), year, selectedId)
   }, [entities, year, selectedId, ready, host])
+
+  useGroundMark(map, ready)
 
   return { hovered, layerError }
 }

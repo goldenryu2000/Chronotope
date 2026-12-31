@@ -314,6 +314,21 @@ opens it again.
 
 To add one, write the file and run `npx vitest run src/lives src/read/lives.test.ts`.
 
+## Who held this ground
+
+Pressing bare land lists who held that point on each of the 48 maps, and any entry moves the
+timeline there. `?at=48.21,16.37` is the address of one, latitude first. A keyboard asks about the
+middle of the map with Enter, and a figure's panel asks about where they stood. It lives in
+`src/territory/`.
+
+- **Read from the archive's closest tile**, whatever the zoom, so the answer is the same from any
+  distance and needs no new data. `readGround.ts` has the measurements.
+- **Dates are maps, not changes.** A holder is there "by 1000 CE, and still in 1700 CE". Unnamed
+  shapes and maps with nothing drawn are entries of their own, never filled in.
+- **A place and a figure take turns in the right column**, and Back undoes either. With a figure
+  open, a press on the map only closes them, as before. A tour or a followed life is not
+  interrupted.
+
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever

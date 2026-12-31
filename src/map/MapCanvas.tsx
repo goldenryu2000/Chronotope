@@ -8,7 +8,6 @@ import {
   NavigationControl,
 } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { Protocol } from 'pmtiles'
 import { useEffect, useRef, useState } from 'react'
 import type { ActiveEntity } from '../data/entitySpan'
 import { CAMERA_PAD, cameraBounds, hasEdges, type BBox, type Viewport } from '../lib/bbox'
@@ -21,11 +20,10 @@ import type { RegionLayer } from '../read/regionLayers'
 import type { ThemeId } from '../theme/themes'
 import { useAtlas } from '../state/store'
 import './MapCanvas.css'
+import { loadTile } from './archive'
 import { mappedYear, type BorderYears } from './borderFilter'
 import { buildStyle } from './mapStyle'
 import PlateNotes from './PlateNotes'
-import { sharedTiles } from './sharedTiles'
-import { retryOnce } from './tileRetry'
 import { useLifeRoute } from './useLifeRoute'
 import { usePlate, type PlateHalf } from './usePlate'
 
@@ -49,7 +47,7 @@ configureMaplibreWorker()
  * `addProtocol` is global to maplibre-gl, so registering it twice would leak a
  * second cache; module scope runs once per page.
  */
-addProtocol('pmtiles', sharedTiles(retryOnce(new Protocol().tile)))
+addProtocol('pmtiles', loadTile)
 
 /** How far inside the clear area a framed pin sits, so its label fits too. */
 const PIN_CLEARANCE = GAP * 2
@@ -160,7 +158,7 @@ interface Props extends PlateHalf {
 
 export default function MapCanvas({
   theme, camera, entities, tilesetUrl, borderYears, onReady, layers = [],
-  invitations = [], onEnterPlate, shownYear, onMap, half, idle, onTouch, counterpart,
+  invitations = [], onEnterPlate, shownYear, onMap, half, idle, onTouch, onBare, counterpart,
 }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<MapLibreMap | null>(null)
@@ -312,7 +310,7 @@ export default function MapCanvas({
 
   const { hovered, layerError } = usePlate(map, ready, {
     theme, bounds: camera.bounds, entities, layers, borderYears, year,
-    half, idle, onTouch, counterpart,
+    half, idle, onTouch, onBare, counterpart,
   })
 
   useLifeRoute(map, ready, theme)

@@ -1,4 +1,6 @@
-import type { ExpressionSpecification, Map as MapLibreMap, StyleSpecification } from 'maplibre-gl'
+import type {
+  ExpressionSpecification, Map as MapLibreMap, PointLike, StyleSpecification,
+} from 'maplibre-gl'
 import { token } from '../theme/themes'
 import { borderFilter } from './borderFilter'
 import { repaintLayerLines } from './layerPaint'
@@ -83,6 +85,11 @@ export function buildStyle(tilesetUrl: string, year: number): StyleSpecification
 
 /** Every border layer, in paint order. The year filter applies to all of them. */
 export const BORDER_LAYER_IDS = [FILL_LAYER_ID, LINE_LAYER_ID] as const
+
+/** Whether a map draws land at a point of the screen, in the year it is showing. */
+export function drawsLand(map: MapLibreMap, at: PointLike): boolean {
+  return map.queryRenderedFeatures(at, { layers: [FILL_LAYER_ID] }).length > 0
+}
 
 /** Parchment, or the accent colour where the pointer is. */
 function landColour(): ExpressionSpecification {

@@ -51,7 +51,7 @@ interface Props extends Omit<PlateHalf, 'half'> {
  * clipped or resized and leaving the split has nothing to put back.
  */
 export default function ComparePlate({
-  host, half, idle, onTouch, counterpart, year, theme, bounds, tilesetUrl, borderYears,
+  host, half, idle, onTouch, onBare, counterpart, year, theme, bounds, tilesetUrl, borderYears,
   entities, layers, shown, onShown, onFail,
 }: Props) {
   const container = useRef<HTMLDivElement>(null)
@@ -139,7 +139,7 @@ export default function ComparePlate({
   }, [host])
 
   const { hovered, layerError } = usePlate(map, ready, {
-    theme, bounds, entities, layers, borderYears, year, host, half, idle, onTouch, counterpart,
+    theme, bounds, entities, layers, borderYears, year, host, half, idle, onTouch, onBare, counterpart,
   })
 
   return (

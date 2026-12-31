@@ -1,0 +1,301 @@
+/*
+ * A place's history, in the right column where a figure's panel goes. Built as
+ * `.life` is: the shell and its heading hold still and the list scrolls.
+ */
+.ground {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface-raised);
+  box-shadow: 0 4px 28px rgb(0 0 0 / 16%);
+  font-family: var(--font-ui);
+}
+
+.ground:focus {
+  outline: none;
+}
+
+.ground__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1rem 1.2rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ground__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.ground__where {
+  margin: 0.2rem 0 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.ground__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: -0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.ground__close:hover {
+  color: var(--accent);
+}
+
+.ground__close svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.ground__scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.5rem 1.2rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.ground__list,
+.ground__near {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ground__row {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-left: 3px solid var(--rule);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+button.ground__row {
+  cursor: pointer;
+}
+
+button.ground__row:hover {
+  border-left-color: var(--accent-soft);
+}
+
+button.ground__row:hover .ground__holder {
+  color: var(--accent);
+}
+
+.ground__row[aria-current='true'] {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+/* The source is silent here, so the line down the side is broken too. */
+li[data-kind='unnamed'] .ground__row,
+li[data-kind='blank'] .ground__row {
+  border-left-style: dotted;
+}
+
+.ground__holder,
+.ground__dates,
+.ground__detail,
+.ground__now {
+  display: block;
+}
+
+.ground__holder {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+li[data-kind='unnamed'] .ground__holder,
+li[data-kind='blank'] .ground__holder {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.ground__dates,
+.ground__detail {
+  margin-top: 0.1rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.ground__now {
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.ground__heading {
+  margin: 1.1rem 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.ground__near li {
+  padding: 0.2rem 0;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.ground__near .ground__link {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.ground__note {
+  margin: 0.8rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ground__link {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentcolor;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ground__close:focus-visible,
+.ground__link:focus-visible,
+.ground-offer:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ground__row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* --- The way in, on a figure's panel ----------------------------------- */
+
+.ground-offer {
+  display: block;
+  margin-top: 0.9rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentcolor;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+/* --- On the map --------------------------------------------------------- */
+
+/*
+ * A cross, where a person is a disc and a stage of a life is a diamond. No
+ * `position` here, for the reason `.pin` in MapCanvas.css gives. It takes no
+ * presses: the pins and the land under it still do.
+ */
+.ground-mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Two strokes each: the halo map names stand on, and the pin's own colour. */
+.ground-mark::before,
+.ground-mark::after,
+.ground-aim::before,
+.ground-aim::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--map-pin);
+  box-shadow: 0 0 0 1.5px var(--map-label-halo);
+  transform: translate(-50%, -50%);
+}
+
+/* A box-shadow round one arm would cross the other, so the first is on top. */
+.ground-mark::after,
+.ground-aim::after {
+  width: 2px;
+  height: 100%;
+  box-shadow: 0 0 0 1.5px var(--map-label-halo);
+  clip-path: polygon(-2px -2px, 4px -2px, 4px calc(50% - 1px), -2px calc(50% - 1px), -2px calc(50% + 1px), 4px calc(50% + 1px), 4px calc(100% + 2px), -2px calc(100% + 2px));
+}
+
+/* Where Enter would ask, while the map has the keyboard. */
+.ground-aim {
+  position: absolute;
+  z-index: 4;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ground-aim__hint {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.ground-answer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width <= 34rem) {
+  .ground__head {
+    padding: 0.7rem 1rem 0.5rem;
+  }
+
+  .ground__scroll {
+    padding-inline: 1rem;
+  }
+}

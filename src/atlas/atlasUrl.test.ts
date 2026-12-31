@@ -32,6 +32,18 @@ describe('readAtlasLink', () => {
     }
   })
 
+  it('reads a point, rounded to about a kilometre', () => {
+    expect(readAtlasLink('?year=1450&at=48.21,16.37')).toEqual({ year: 1450, at: { lat: 48.21, lng: 16.37 } })
+    expect(readAtlasLink('?at=48.20849%2C16.37208')).toEqual({ at: { lat: 48.21, lng: 16.37 } })
+    expect(readAtlasLink('?year=1914&beside=1920&at=-13.5,-72'))
+      .toEqual({ year: 1914, beside: 1920, at: { lat: -13.5, lng: -72 } })
+  })
+
+  it('gives the one panel to somebody named over a point', () => {
+    expect(readAtlasLink('?entity=plato&at=48.21,16.37')).toEqual({ entity: 'plato' })
+    expect(readAtlasLink('?entity=<b>&at=48.21,16.37')).toEqual({ at: { lat: 48.21, lng: 16.37 } })
+  })
+
   it('reads nothing from an empty address', () => {
     expect(readAtlasLink('')).toEqual({})
   })
@@ -56,6 +68,13 @@ describe('atlasHref', () => {
   it('writes both years of a split map, the left one first', () => {
     expect(atlasHref('world', 'philosophy', { year: -1, beside: 1920, entity: 'plato' }))
       .toBe('/world/philosophy?year=-1&beside=1920&entity=plato')
+  })
+
+  it('writes a point legibly, and never beside a figure', () => {
+    expect(atlasHref('world', 'philosophy', { year: 1450, at: { lat: 48.21, lng: 16.37 } }))
+      .toBe('/world/philosophy?year=1450&at=48.21,16.37')
+    expect(atlasHref('world', 'philosophy', { entity: 'plato', at: { lat: 48.21, lng: 16.37 } }))
+      .toBe('/world/philosophy?entity=plato')
   })
 
   it('round-trips', () => {

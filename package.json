@@ -21,9 +21,11 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
     "drizzle-orm": "^0.45.2",
     "maplibre-gl": "^6.2.0",
     "next": "16.5.3",
+    "pbf": "^5.1.2",
     "pmtiles": "^4.5.0",
     "postgres": "^3.4.9",
     "react": "19.2.8",
@@ -33,7 +35,6 @@
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1133.0",
-    "@mapbox/vector-tile": "^3.0.0",
     "@playwright/test": "^1.62.1",
     "@secretlint/secretlint-rule-pattern": "^13.0.5",
     "@secretlint/secretlint-rule-preset-recommend": "^13.0.5",
@@ -54,7 +55,6 @@
     "husky": "^9.1.7",
     "jsdom": "^30.0.1",
     "lint-staged": "^17.5.1",
-    "pbf": "^5.1.2",
     "secretlint": "^13.0.5",
     "topojson-client": "^3.1.0",
     "tsx": "^4.23.11",

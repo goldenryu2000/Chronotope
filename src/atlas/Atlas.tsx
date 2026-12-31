@@ -11,7 +11,7 @@ import { otherSide } from '../compare/comparison'
 import SameBorders from '../compare/SameBorders'
 import { useCompare } from '../compare/useCompare'
 import '../compare/compare.css'
-import { activeAt, isActive, openingYear, withActiveSpan } from '../data/entitySpan'
+import { activeAt, isActive, midSpan, openingYear, withActiveSpan } from '../data/entitySpan'
 import { assetUrl } from '../lib/assetUrl'
 import { contains } from '../lib/bbox'
 import { PackSchema, RegionSchema, type AtlasView, type Pack, type Region } from '../data/schemas'
@@ -37,6 +37,13 @@ import SearchPanel from '../search/SearchPanel'
 import { useAtlas } from '../state/store'
 import { applyTheme, isThemeId, loadTheme, type ThemeId } from '../theme/themes'
 import ThemeToggle from '../theme/ThemeToggle'
+import { drawsLand } from '../map/mapStyle'
+import GroundAim from '../territory/GroundAim'
+import GroundOffer from '../territory/GroundOffer'
+import GroundPanel from '../territory/GroundPanel'
+import { groundPoint } from '../territory/point'
+import { useGround } from '../territory/store'
+import { useTerritory } from '../territory/useTerritory'
 import { resolveEras, resolveRange } from '../timeline/resolveEras'
 import { buildScale } from '../timeline/scale'
 import Timeline from '../timeline/Timeline'
@@ -310,6 +317,9 @@ export function Atlas({
         const journey = followingFrom(linked, active, lives)
         if (journey) useLives.getState().follow(journey)
       }
+      if (linked.at && contains(region.bbox, linked.at.lng, linked.at.lat)) {
+        useGround.getState().stand(linked.at)
+      }
       if (linked.beside !== undefined) {
         setComparison({ home: 'left', active: 'left', held: linked.beside })
       }
@@ -512,6 +522,33 @@ export function Atlas({
   )
   const panelYear = selected && !isActive(selected, year) ? heldYear : year
 
+  /**
+   * Where this region's border archive is served from.
+   *
+   * `tilesetKey` is the key `scripts/build-tiles.ts` records, `tiles/world.pmtiles`.
+   * Locally that file sits in `public/` and no base is set. In production
+   * `scripts/upload-tiles.ts` puts it in R2 under the same key, and
+   * `NEXT_PUBLIC_TILES_BASE_URL` names the bucket's domain. The variable is
+   * written out in full because Next inlines `NEXT_PUBLIC_` values only where
+   * it can see the literal name.
+   *
+   * A region with no archive published yet has no borders to draw, so the map
+   * is not built at all rather than built empty — an empty map and a broken
+   * map look identical, which is the distinction the dock already makes.
+   */
+  const tilesetUrl = region?.tilesetKey
+    ? assetUrl(process.env.NEXT_PUBLIC_TILES_BASE_URL, region.tilesetKey)
+    : null
+
+  // Who held a place. See src/territory. A tour offers no side trips, and a life
+  // is wandered around with presses on the map that must not end it.
+  const ground = useTerritory({
+    region, archiveUrl: tilesetUrl, range, map, figureOpen: selected !== null,
+    open: writesPackUrl && !children && !following,
+  })
+
+  const standing = selected && groundPoint(selected.lat, selected.lng)
+
   const offer = selected && lives.find((entry) => entry.pack === active && entry.entity === selected.id)
 
   /*
@@ -526,7 +563,7 @@ export function Atlas({
   const query = pack && packSlug === active
     ? atlasQuery({
         year: years?.left ?? year, beside: years?.right,
-        entity: following?.entity ?? selected?.id, stage: following?.stage,
+        entity: following?.entity ?? selected?.id, stage: following?.stage, at: ground.at ?? undefined,
       })
     : null
   const latestQuery = useRef(query)
@@ -568,24 +605,6 @@ export function Atlas({
 
   /** Whether the map is showing anyone at all, which the dock has to answer. */
   const anyoneHere = useMemo(() => activeAt(entities, year).length > 0, [entities, year])
-
-  /**
-   * Where this region's border archive is served from.
-   *
-   * `tilesetKey` is the key `scripts/build-tiles.ts` records, `tiles/world.pmtiles`.
-   * Locally that file sits in `public/` and no base is set. In production
-   * `scripts/upload-tiles.ts` puts it in R2 under the same key, and
-   * `NEXT_PUBLIC_TILES_BASE_URL` names the bucket's domain. The variable is
-   * written out in full because Next inlines `NEXT_PUBLIC_` values only where
-   * it can see the literal name.
-   *
-   * A region with no archive published yet has no borders to draw, so the map
-   * is not built at all rather than built empty — an empty map and a broken
-   * map look identical, which is the distinction the dock already makes.
-   */
-  const tilesetUrl = region?.tilesetKey
-    ? assetUrl(process.env.NEXT_PUBLIC_TILES_BASE_URL, region.tilesetKey)
-    : null
 
   const camera = useMemo<Camera | null>(
     () =>
@@ -670,6 +689,7 @@ export function Atlas({
           half={comparison && compare.beside ? comparison.home : undefined}
           idle={comparison ? comparison.active !== comparison.home : false}
           onTouch={() => comparison && compare.turn(comparison.home)}
+          onBare={ground.press}
           counterpart={comparison && compare.beside && years
             ? { map: compare.beside, year: years[otherSide(comparison.home)] } : null}
         />
@@ -683,6 +703,7 @@ export function Atlas({
           year={years[otherSide(comparison.home)]}
           idle={comparison.active === comparison.home}
           onTouch={() => compare.turn(otherSide(comparison.home))}
+          onBare={ground.press}
           counterpart={{ map, year: years[comparison.home] }}
           theme={theme}
           bounds={region.bbox}
@@ -699,6 +720,18 @@ export function Atlas({
         <CompareDivider
           host={map} home={comparison.home} active={comparison.active} years={years}
           onTurn={compare.turn}
+        />
+      )}
+
+      {map && ground.source && (
+        <GroundAim
+          map={map}
+          onAsk={(x, y) => {
+            // The half the timeline is moving is the one the cross stands on.
+            const plate = comparison && comparison.active !== comparison.home ? compare.beside : map
+            const { lat, lng } = map.unproject([x, y])
+            return plate !== null && drawsLand(plate, [x, y]) && ground.ask(groundPoint(lat, lng))
+          }}
         />
       )}
 
@@ -858,7 +891,32 @@ export function Atlas({
               setComparison(null)
               startLife(offer.entity)
             }} />}
+            {ground.source && standing && (
+              <GroundOffer
+                source={ground.source} at={standing} year={panelYear} onAsk={() => ground.ask(standing)}
+              />
+            )}
           </DetailPanel>
+        )}
+        {ground.source && ground.at && range && !selected && (
+          <GroundPanel
+            source={ground.source}
+            at={ground.at}
+            year={year}
+            beside={comparison ? {
+              year: heldYear, ...(comparison.active === 'left'
+                ? { moving: 'Left side', held: 'Right side' } : { moving: 'Right side', held: 'Left side' }),
+            } : null}
+            range={range}
+            entities={entities}
+            onYear={setYear}
+            onSelect={(entity) => {
+              if (!isActive(entity, year)) setYear(clamp(midSpan(entity), range.start, range.end))
+              select(entity.id)
+            }}
+            onClose={ground.close}
+            onSettled={ground.reveal}
+          />
         )}
       </div>
 

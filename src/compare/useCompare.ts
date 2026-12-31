@@ -6,6 +6,7 @@ import { atlasQuery, readAtlasLink } from '../atlas/atlasUrl'
 import type { Region } from '../data/schemas'
 import { formatYear } from '../lib/year'
 import { useAtlas } from '../state/store'
+import { useGround } from '../territory/store'
 import {
   nearestDifference, otherSide, sameBorders, turnTo, yearOn, type Side,
 } from './comparison'
@@ -84,13 +85,13 @@ export function useCompare({ region, range, map }: Options) {
     const home: Side = proposed >= state.year ? 'left' : 'right'
 
     // Settle the entry being left, then stand on a new one: Back undoes the split.
-    const entity = readAtlasLink(window.location.search).entity
+    const { entity, at } = readAtlasLink(window.location.search)
     const path = window.location.pathname
     window.history.replaceState(
-      window.history.state, '', path + atlasQuery({ year: state.year, entity }),
+      window.history.state, '', path + atlasQuery({ year: state.year, entity, at }),
     )
     window.history.pushState({ compare: true }, '', path + atlasQuery({
-      year: Math.min(state.year, proposed), beside: Math.max(state.year, proposed), entity,
+      year: Math.min(state.year, proposed), beside: Math.max(state.year, proposed), entity, at,
     }))
     pushed.current = true
 
@@ -107,7 +108,17 @@ export function useCompare({ region, range, map }: Options) {
     setAnnouncement('')
     // Off the entry that was added on the way in, so Back does not have to be
     // pressed twice to leave the atlas.
-    if (pushed.current && window.history.state?.compare) window.history.back()
+    if (pushed.current && window.history.state?.compare) {
+      // The entry behind may name a place closed since, or not the one open now.
+      // Leaving the split is not a wish to go back to it.
+      const { at } = useGround.getState()
+      window.addEventListener('popstate', () => {
+        const ground = useGround.getState()
+        if (at) ground.stand(at)
+        else ground.leave()
+      }, { once: true })
+      window.history.back()
+    }
     pushed.current = false
   }, [setComparison, clampYear])
 

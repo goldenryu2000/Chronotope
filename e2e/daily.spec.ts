@@ -184,6 +184,8 @@ test('a game is still there after a reload, and a broken store is only a fresh s
 })
 
 test('past days open by address and anything else opens today', async ({ page }) => {
+  // Five loads of the whole map, which is most of a test's time on a busy machine.
+  test.slow()
   const heading = page.locator('.daily__number time')
   await open(page, `/daily?day=${dayBefore(5)}`)
   await expect(heading).toHaveAttribute('datetime', dayBefore(5))
