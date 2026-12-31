@@ -158,8 +158,8 @@
  ],
  "tourCovers": {
   "argument-about-release": {
-   "name": "Madhva",
-   "src": "/images/philosophy/madhvacharya.jpg"
+   "name": "Indra",
+   "src": "/images/mythology/indra.jpg"
   },
   "aristotle-in-translation": {
    "name": "Aristotle",
@@ -194,17 +194,17 @@
   "creatures": {
    "title": "Creatures",
    "subtitle": "what people said was out there",
-   "artifactUrl": "{artifacts}/packs/creatures/14c21d046e1fc92d.json"
+   "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
   },
   "mythology": {
    "title": "Mythology",
    "subtitle": "who was worshipped, where, and when",
-   "artifactUrl": "{artifacts}/packs/mythology/8aad75cb56c9db42.json"
+   "artifactUrl": "{artifacts}/packs/mythology/1e810aa2881f3148.json"
   },
   "philosophy": {
    "title": "Philosophy",
    "subtitle": "where ideas were thought, and when",
-   "artifactUrl": "{artifacts}/packs/philosophy/f79f2097496ae3cd.json"
+   "artifactUrl": "{artifacts}/packs/philosophy/975d191fb23d5dc7.json"
   }
  },
  "regions": {
@@ -216,19 +216,19 @@
      "slug": "creatures",
      "title": "Creatures",
      "subtitle": "what people said was out there",
-     "artifactUrl": "{artifacts}/packs/creatures/14c21d046e1fc92d.json"
+     "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
     },
     {
      "slug": "mythology",
      "title": "Mythology",
      "subtitle": "who was worshipped, where, and when",
-     "artifactUrl": "{artifacts}/packs/mythology/8aad75cb56c9db42.json"
+     "artifactUrl": "{artifacts}/packs/mythology/1e810aa2881f3148.json"
     },
     {
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/f79f2097496ae3cd.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/975d191fb23d5dc7.json"
     }
    ],
    "layers": [
@@ -5545,6 +5545,16 @@
     },
     {
      "pack": "mythology",
+     "slug": "indra",
+     "name": "Indra",
+     "start": -1500,
+     "end": 500,
+     "lng": 77,
+     "lat": 29,
+     "src": "/images/mythology/indra.jpg"
+    },
+    {
+     "pack": "mythology",
      "slug": "saraswati",
      "name": "Saraswati",
      "start": -1500,
@@ -6439,6 +6449,16 @@
     },
     {
      "pack": "philosophy",
+     "slug": "zhuangzi",
+     "name": "Zhuangzi",
+     "start": -369,
+     "end": -286,
+     "lng": 115.65,
+     "lat": 34.44,
+     "src": "/images/philosophy/zhuangzi.jpg"
+    },
+    {
+     "pack": "philosophy",
      "slug": "epicurus",
      "name": "Epicurus",
      "start": -342,
@@ -6914,19 +6934,19 @@
      "slug": "creatures",
      "title": "Creatures",
      "subtitle": "what people said was out there",
-     "artifactUrl": "{artifacts}/packs/creatures/14c21d046e1fc92d.json"
+     "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
     },
     {
      "slug": "mythology",
      "title": "Mythology",
      "subtitle": "who was worshipped, where, and when",
-     "artifactUrl": "{artifacts}/packs/mythology/8aad75cb56c9db42.json"
+     "artifactUrl": "{artifacts}/packs/mythology/1e810aa2881f3148.json"
     },
     {
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/f79f2097496ae3cd.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/975d191fb23d5dc7.json"
     }
    ],
    "layers": [
@@ -7655,6 +7675,16 @@
      "lat": 30,
      "src": "/images/mythology/agni.jpg",
      "position": "34% 26%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "indra",
+     "name": "Indra",
+     "start": -1500,
+     "end": 500,
+     "lng": 77,
+     "lat": 29,
+     "src": "/images/mythology/indra.jpg"
     },
     {
      "pack": "mythology",
@@ -10138,8 +10168,8 @@
     "wikipedia": "https://en.wikipedia.org/wiki/Tengu",
     "image": {
      "file": "tengu.jpg",
-     "credit": "Katsushika Hokusai",
-     "source": "https://commons.wikimedia.org/wiki/File:A_woman_makes_a_cursing_ritual_ceremony.jpg",
+     "credit": "Tsukioka Yoshitoshi",
+     "source": "https://commons.wikimedia.org/wiki/File:Kobayakawa_Takakage_Debating_with_the_Tengu_on_Mount_Hiko_LACMA_M.84.31.115.jpg",
      "licence": "Public domain"
     },
     "spanLabel": "attested",
@@ -11898,9 +11928,9 @@
     "wikipedia": "https://en.wikipedia.org/wiki/Indra",
     "image": {
      "file": "indra.jpg",
-     "credit": "Grampus",
-     "source": "https://commons.wikimedia.org/wiki/File:Wooden_Indra_and_Brahma_Deva_03.JPG",
-     "licence": "CC BY-SA 3.0"
+     "credit": "Unknown painter, Tiruchirappalli",
+     "source": "https://commons.wikimedia.org/wiki/File:Tiruchchirappalli_painting_Indra_(cropped).jpg",
+     "licence": "Public domain"
     },
     "spanLabel": "attested",
     "packTitle": "Mythology",
@@ -16827,9 +16857,9 @@
     "wikipedia": "https://en.wikipedia.org/wiki/Zhuang_Zhou",
     "image": {
      "file": "zhuangzi.jpg",
-     "credit": "Albert kok",
-     "source": "https://commons.wikimedia.org/wiki/File:Tiger_shark.jpg",
-     "licence": "CC BY-SA 3.0"
+     "credit": "Unknown court painter, album of sages and worthies",
+     "source": "https://commons.wikimedia.org/wiki/File:Zhuangzi.png",
+     "licence": "Public domain"
     },
     "spanLabel": "lived",
     "packTitle": "Philosophy",
@@ -23556,6 +23586,89 @@
        "slug": "rainbow-serpent",
        "name": "Rainbow Serpent",
        "place": "Arnhem Land"
+      }
+     ]
+    }
+   },
+   {
+    "key": "4149e5f05a",
+    "region": "world",
+    "pack": {
+     "slug": "mythology",
+     "title": "Mythology"
+    },
+    "image": "/images/mythology/indra.jpg",
+    "creditWhilePlaying": "Unknown painter, Tiruchirappalli",
+    "span": "Attested for about 2,000 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Slaying of Vritra"
+     },
+     {
+      "label": "Also known for",
+      "text": "The vajra; the drinking of soma"
+     },
+     {
+      "label": "Tradition",
+      "text": "Vedic (South Asia)"
+     },
+     {
+      "label": "In short",
+      "text": "The Rigveda's most-hymned god, a thunder-wielding warrior who kills the serpent damming the world's rivers. Later Hinduism quietly demotes him."
+     },
+     {
+      "label": "Place and time",
+      "text": "Sapta Sindhu, Vedic north India. Attested from the 15th century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "indra",
+     "name": "Indra",
+     "start": -1500,
+     "end": 500,
+     "fuzzy": true,
+     "spanLabel": "attested",
+     "lng": 77,
+     "lat": 29,
+     "place": "Sapta Sindhu, Vedic north India",
+     "blurb": "The Rigveda's most-hymned god, a thunder-wielding warrior who kills the serpent damming the world's rivers. Later Hinduism quietly demotes him.",
+     "ideas": [
+      "slaying of Vritra",
+      "the vajra",
+      "the drinking of soma"
+     ],
+     "credit": {
+      "credit": "Unknown painter, Tiruchirappalli",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tiruchchirappalli_painting_Indra_(cropped).jpg"
+     },
+     "moment": -500,
+     "territory": "Kuru",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "heraclitus",
+       "name": "Heraclitus",
+       "place": "Ephesus, Ionia"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "laozi",
+       "name": "Laozi",
+       "place": "State of Chu"
+      },
+      {
+       "pack": "mythology",
+       "slug": "ukko",
+       "name": "Ukko",
+       "place": "Finland and Karelia"
+      },
+      {
+       "pack": "creatures",
+       "slug": "cyclops",
+       "name": "Cyclops",
+       "place": "Sicily and the Greek world"
       }
      ]
     }
@@ -34677,6 +34790,89 @@
        "slug": "orunmila",
        "name": "Ọrunmila",
        "place": "Ile-Ife"
+      }
+     ]
+    }
+   },
+   {
+    "key": "02f44b6923",
+    "region": "world",
+    "pack": {
+     "slug": "philosophy",
+     "title": "Philosophy"
+    },
+    "image": "/images/philosophy/zhuangzi.jpg",
+    "creditWhilePlaying": "Unknown court painter, album of sages and worthies",
+    "span": "Lived for about 83 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Wu wei"
+     },
+     {
+      "label": "Also known for",
+      "text": "The equality of things; the butterfly dream"
+     },
+     {
+      "label": "Tradition",
+      "text": "Daoism (East Asia)"
+     },
+     {
+      "label": "In short",
+      "text": "Answered the era's earnest debates about how to govern with jokes, dream-logic and useless trees, making a serious case that the categories the arguments depend on are arbitrary."
+     },
+     {
+      "label": "Place and time",
+      "text": "Meng, State of Song. Lived from the 4th century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "zhuangzi",
+     "name": "Zhuangzi",
+     "start": -369,
+     "end": -286,
+     "fuzzy": true,
+     "spanLabel": "lived",
+     "lng": 115.65,
+     "lat": 34.44,
+     "place": "Meng, State of Song",
+     "blurb": "Answered the era's earnest debates about how to govern with jokes, dream-logic and useless trees, making a serious case that the categories the arguments depend on are arbitrary.",
+     "ideas": [
+      "wu wei",
+      "the equality of things",
+      "the butterfly dream"
+     ],
+     "credit": {
+      "credit": "Unknown court painter, album of sages and worthies",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhuangzi.png"
+     },
+     "moment": -317,
+     "territory": "Zhow states",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "epicurus",
+       "name": "Epicurus",
+       "place": "Samos, Ionia"
+      },
+      {
+       "pack": "mythology",
+       "slug": "thoth",
+       "name": "Thoth",
+       "place": "Hermopolis, Egypt"
+      },
+      {
+       "pack": "mythology",
+       "slug": "perkunas",
+       "name": "Perkūnas",
+       "place": "Lithuania"
+      },
+      {
+       "pack": "mythology",
+       "slug": "al-lat",
+       "name": "Al-Lat",
+       "place": "Ṭāʾif, Arabia"
       }
      ]
     }
