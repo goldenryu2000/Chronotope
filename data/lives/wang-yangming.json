@@ -1,0 +1,230 @@
+{
+  "pack": "philosophy",
+  "entity": "wang-yangming",
+  "span": {
+    "start": 1472,
+    "end": 1529
+  },
+  "note": "Wang was an official and a general as well as a philosopher, so most of these moves were postings. The early ones and the campaigns are well documented.",
+  "stages": [
+    {
+      "place": "Yuyao, Zhejiang",
+      "lng": 121.155,
+      "lat": 30.037,
+      "year": 1472,
+      "certainty": "attested",
+      "text": "Born into a family of scholars south of Hangzhou Bay.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://plato.stanford.edu/entries/wang-yangming/"
+        },
+        {
+          "title": "Wikipedia, Wang Yangming",
+          "url": "https://en.wikipedia.org/wiki/Wang_Yangming"
+        }
+      ]
+    },
+    {
+      "place": "Beijing",
+      "lng": 116.39,
+      "lat": 39.91,
+      "year": 1499,
+      "endYear": 1506,
+      "certainty": "attested",
+      "text": "He passed the highest of the state examinations and rose quickly through the ministries.",
+      "dateNote": "His banishment is dated to 1506 or 1507.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://plato.stanford.edu/entries/wang-yangming/"
+        },
+        {
+          "title": "Wikipedia, Wang Yangming",
+          "url": "https://en.wikipedia.org/wiki/Wang_Yangming"
+        }
+      ]
+    },
+    {
+      "place": "Longchang, Guizhou",
+      "today": "Xiuwen, Guizhou",
+      "lng": 106.59,
+      "lat": 26.84,
+      "year": 1508,
+      "endYear": 1510,
+      "certainty": "attested",
+      "text": "He had protested against a powerful eunuch, and was beaten and banished to a remote post station. There, in 1508, he came to see that the principles he sought were in his own mind.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://plato.stanford.edu/entries/wang-yangming/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://iep.utm.edu/wangyang/"
+        },
+        {
+          "title": "George Israel, Made in China Journal",
+          "url": "https://press-files.anu.edu.au/downloads/press/n9864/pdf/05_china_column_israel.pdf"
+        }
+      ]
+    },
+    {
+      "place": "Luling, Jiangxi",
+      "today": "Ji'an, Jiangxi",
+      "lng": 114.99,
+      "lat": 27.11,
+      "year": 1510,
+      "certainty": "attested",
+      "text": "His exile over, he served about six months as a county magistrate before he was called to the capital.",
+      "sources": [
+        {
+          "title": "Cambridge University Press, Wang Yangming in Beijing",
+          "url": "https://www.cambridge.org/core/product/024D2B7707549B1ADB94A83F31F1D527"
+        },
+        {
+          "title": "Chinese Wikipedia, Wang Shouren",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%AE%88%E4%BB%81"
+        }
+      ]
+    },
+    {
+      "place": "Beijing",
+      "lng": 116.39,
+      "lat": 39.91,
+      "year": 1510,
+      "endYear": 1512,
+      "certainty": "attested",
+      "text": "The eunuch who had banished him was executed that autumn. Wang took up new posts and gathered students. He left at the end of 1512 and never came back.",
+      "sources": [
+        {
+          "title": "Cambridge University Press, Wang Yangming in Beijing",
+          "url": "https://www.cambridge.org/core/product/024D2B7707549B1ADB94A83F31F1D527"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://plato.stanford.edu/entries/wang-yangming/"
+        }
+      ]
+    },
+    {
+      "place": "Chuzhou, near Nanjing",
+      "lng": 118.31,
+      "lat": 32.3,
+      "year": 1513,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "A promotion to the office of the imperial stud took him to this quiet town across the river from Nanjing.",
+      "sources": [
+        {
+          "title": "Cambridge University Press, Wang Yangming in Beijing",
+          "url": "https://www.cambridge.org/core/product/024D2B7707549B1ADB94A83F31F1D527"
+        }
+      ]
+    },
+    {
+      "place": "Ganzhou, southern Jiangxi",
+      "lng": 114.93,
+      "lat": 25.85,
+      "year": 1517,
+      "endYear": 1518,
+      "certainty": "attested",
+      "text": "He was sent to put down revolts in the hills where three provinces meet, and did so by force.",
+      "dateNote": "He was appointed in 1516.",
+      "sources": [
+        {
+          "title": "Wikipedia, Wang Yangming",
+          "url": "https://en.wikipedia.org/wiki/Wang_Yangming"
+        },
+        {
+          "title": "Chinese Wikipedia, Wang Shouren",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%AE%88%E4%BB%81"
+        }
+      ]
+    },
+    {
+      "place": "Nanchang, Jiangxi",
+      "lng": 115.89,
+      "lat": 28.68,
+      "year": 1519,
+      "certainty": "attested",
+      "text": "When the Prince of Ning rose against the emperor, Wang gathered an army and broke the rising around the prince's base at Nanchang.",
+      "sources": [
+        {
+          "title": "Wikipedia, Wang Yangming",
+          "url": "https://en.wikipedia.org/wiki/Wang_Yangming"
+        },
+        {
+          "title": "Chinese Wikipedia, Wang Shouren",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%AE%88%E4%BB%81"
+        }
+      ]
+    },
+    {
+      "place": "Shaoxing, Zhejiang",
+      "lng": 120.58,
+      "lat": 30.0,
+      "year": 1523,
+      "endYear": 1527,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Back in his home country, he had made Shaoxing his base by 1523. He had lived here before, and its hills gave him the name Yangming.",
+      "dateNote": "The sources read for this stage do not agree on when he returned.",
+      "sources": [
+        {
+          "title": "Chinese Wikipedia, Wang Shouren",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%AE%88%E4%BB%81"
+        },
+        {
+          "title": "Cambridge University Press, Wang Yangming in Beijing",
+          "url": "https://www.cambridge.org/core/product/024D2B7707549B1ADB94A83F31F1D527"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://plato.stanford.edu/entries/wang-yangming/"
+        }
+      ]
+    },
+    {
+      "place": "Nanning, Guangxi",
+      "lng": 108.32,
+      "lat": 22.82,
+      "year": 1528,
+      "certainty": "attested",
+      "text": "Already ill, he was sent to the far south to settle another revolt, and reached Nanning early in 1528.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://plato.stanford.edu/entries/wang-yangming/"
+        },
+        {
+          "title": "Chinese Wikipedia, Wang Shouren",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%AE%88%E4%BB%81"
+        }
+      ]
+    },
+    {
+      "place": "Nan'an, Jiangxi",
+      "today": "Dayu, Jiangxi",
+      "lng": 114.36,
+      "lat": 25.4,
+      "year": 1529,
+      "certainty": "attested",
+      "text": "He died on a boat in January, on the way home. Asked for last words, he said that his mind was bright, and what more was there to say?",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Wang Yangming",
+          "url": "https://plato.stanford.edu/entries/wang-yangming/"
+        },
+        {
+          "title": "Wikipedia, Wang Yangming",
+          "url": "https://en.wikipedia.org/wiki/Wang_Yangming"
+        },
+        {
+          "title": "Chinese Wikipedia, Wang Shouren",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%AE%88%E4%BB%81"
+        }
+      ]
+    }
+  ]
+}

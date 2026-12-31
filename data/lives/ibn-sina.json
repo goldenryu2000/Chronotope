@@ -1,0 +1,194 @@
+{
+  "pack": "philosophy",
+  "entity": "ibn-sina",
+  "span": {
+    "start": 980,
+    "end": 1037
+  },
+  "note": "Ibn Sina dictated the story of his early life to his pupil al-Juzjani, who carried it on after him. The order of the places is secure. Many of the years are worked out by modern historians.",
+  "stages": [
+    {
+      "place": "Afshana, near Bukhara",
+      "lng": 64.47,
+      "lat": 39.92,
+      "year": 980,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Born in a village outside Bukhara, where his father served the Samanid rulers.",
+      "dateNote": "The usual year is 980. Some historians argue for the 970s or even 964.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Avicenna",
+          "url": "https://iep.utm.edu/avicenna-ibn-sina/"
+        }
+      ]
+    },
+    {
+      "place": "Bukhara",
+      "lng": 64.42,
+      "lat": 39.775,
+      "year": 997,
+      "endYear": 999,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "The family had moved to the city when he was a boy. Still in his teens, he was called to treat the Samanid ruler and allowed to use the royal library.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Avicenna",
+          "url": "https://iep.utm.edu/avicenna-ibn-sina/"
+        },
+        {
+          "title": "MacTutor, Avicenna",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Avicenna/"
+        }
+      ]
+    },
+    {
+      "place": "Gurganj, Khwarazm",
+      "today": "Konye-Urgench, Turkmenistan",
+      "lng": 59.15,
+      "lat": 42.32,
+      "year": 999,
+      "endYear": 1012,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "The Samanid state fell to the Qarakhanids, and he left for Gurganj, south of the Aral Sea, to serve a new court.",
+      "dateNote": "The move is usually placed in 999 or 1000, but neither year is certain.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Avicenna",
+          "url": "https://iep.utm.edu/avicenna-ibn-sina/"
+        },
+        {
+          "title": "Wikipedia, Avicenna",
+          "url": "https://en.wikipedia.org/wiki/Avicenna"
+        }
+      ]
+    },
+    {
+      "place": "Jurjan",
+      "today": "near Gonbad-e Kavus, Iran",
+      "lng": 55.17,
+      "lat": 37.25,
+      "year": 1012,
+      "endYear": 1014,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He travelled west through Khurasan hoping to serve the prince of Jurjan, and found him dead. He did find al-Juzjani, who stayed with him for life.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Avicenna",
+          "url": "https://iep.utm.edu/avicenna-ibn-sina/"
+        },
+        {
+          "title": "Wikipedia, Avicenna",
+          "url": "https://en.wikipedia.org/wiki/Avicenna"
+        }
+      ]
+    },
+    {
+      "place": "Rayy",
+      "today": "southern Tehran",
+      "lng": 51.44,
+      "lat": 35.59,
+      "year": 1014,
+      "endYear": 1015,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "In Rayy he entered the service of the Buyid family, as physician to its young ruler.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Avicenna",
+          "url": "https://iep.utm.edu/avicenna-ibn-sina/"
+        }
+      ]
+    },
+    {
+      "place": "Hamadan",
+      "lng": 48.515,
+      "lat": 34.8,
+      "year": 1015,
+      "endYear": 1023,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Physician to the ruler and twice his vizier, he wrote by night. After that patron died he was locked in a nearby fortress for four months, and went on writing there.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Wikipedia, Avicenna",
+          "url": "https://en.wikipedia.org/wiki/Avicenna"
+        },
+        {
+          "title": "MacTutor, Avicenna",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Avicenna/"
+        }
+      ]
+    },
+    {
+      "place": "Isfahan",
+      "lng": 51.67,
+      "lat": 32.65,
+      "year": 1024,
+      "endYear": 1037,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He got away to Isfahan and the court of Ala al-Dawla, and had his most settled years, finishing his great works between campaigns.",
+      "dateNote": "His arrival is put anywhere from 1021 to 1024.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Wikipedia, Avicenna",
+          "url": "https://en.wikipedia.org/wiki/Avicenna"
+        }
+      ]
+    },
+    {
+      "place": "Hamadan",
+      "lng": 48.515,
+      "lat": 34.8,
+      "year": 1037,
+      "certainty": "attested",
+      "text": "He fell ill travelling with the army of Ala al-Dawla, and died and was buried in Hamadan.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Sina",
+          "url": "https://plato.stanford.edu/entries/ibn-sina/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Avicenna",
+          "url": "https://iep.utm.edu/avicenna-ibn-sina/"
+        },
+        {
+          "title": "MacTutor, Avicenna",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Avicenna/"
+        }
+      ]
+    }
+  ]
+}

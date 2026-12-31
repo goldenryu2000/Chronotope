@@ -25,6 +25,8 @@ import { mappedYear, type BorderYears } from './borderFilter'
 import { buildStyle } from './mapStyle'
 import PlateNotes from './PlateNotes'
 import { sharedTiles } from './sharedTiles'
+import { retryOnce } from './tileRetry'
+import { useLifeRoute } from './useLifeRoute'
 import { usePlate, type PlateHalf } from './usePlate'
 
 // Turbopack does not rewrite `import.meta.url`, so maplibre-gl's own worker
@@ -47,7 +49,7 @@ configureMaplibreWorker()
  * `addProtocol` is global to maplibre-gl, so registering it twice would leak a
  * second cache; module scope runs once per page.
  */
-addProtocol('pmtiles', sharedTiles(new Protocol().tile))
+addProtocol('pmtiles', sharedTiles(retryOnce(new Protocol().tile)))
 
 /** How far inside the clear area a framed pin sits, so its label fits too. */
 const PIN_CLEARANCE = GAP * 2
@@ -312,6 +314,8 @@ export default function MapCanvas({
     theme, bounds: camera.bounds, entities, layers, borderYears, year,
     half, idle, onTouch, counterpart,
   })
+
+  useLifeRoute(map, ready, theme)
 
   /*
    * The ways into the plates inside this one.

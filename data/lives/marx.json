@@ -1,0 +1,219 @@
+{
+  "pack": "philosophy",
+  "entity": "marx",
+  "span": {
+    "start": 1818,
+    "end": 1883
+  },
+  "note": "Marx was expelled from three countries before he was thirty-two. His moves are recorded in letters, police orders and newspapers.",
+  "stages": [
+    {
+      "place": "Trier, Prussia",
+      "lng": 6.639,
+      "lat": 49.756,
+      "year": 1818,
+      "certainty": "attested",
+      "text": "Born in the old Roman city of Trier, on the western edge of Prussia, where he went to school.",
+      "sources": [
+        {
+          "title": "Karl Marx House, Trier",
+          "url": "https://www.fes.de/en/museum-karl-marx-haus/education/short-biography-of-karl-marx"
+        },
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        }
+      ]
+    },
+    {
+      "place": "Bonn",
+      "lng": 7.1,
+      "lat": 50.735,
+      "year": 1835,
+      "certainty": "attested",
+      "text": "At seventeen he went to Bonn to study law.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        },
+        {
+          "title": "Karl Marx House, Trier",
+          "url": "https://www.fes.de/en/museum-karl-marx-haus/education/short-biography-of-karl-marx"
+        }
+      ]
+    },
+    {
+      "place": "Berlin",
+      "lng": 13.39,
+      "lat": 52.518,
+      "year": 1836,
+      "endYear": 1841,
+      "certainty": "attested",
+      "text": "He moved to the university in Berlin and turned from law to philosophy. His dissertation, finished in 1841, was on the ancient Greek atomists.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        },
+        {
+          "title": "Karl Marx House, Trier",
+          "url": "https://www.fes.de/en/museum-karl-marx-haus/education/short-biography-of-karl-marx"
+        }
+      ]
+    },
+    {
+      "place": "Cologne",
+      "lng": 6.96,
+      "lat": 50.94,
+      "year": 1842,
+      "endYear": 1843,
+      "certainty": "attested",
+      "text": "He wrote for a liberal newspaper, the Rheinische Zeitung, and then ran it, until the Prussian government shut it down.",
+      "sources": [
+        {
+          "title": "Karl Marx House, Trier",
+          "url": "https://www.fes.de/en/museum-karl-marx-haus/education/short-biography-of-karl-marx"
+        },
+        {
+          "title": "Wikipedia, Karl Marx",
+          "url": "https://en.wikipedia.org/wiki/Karl_Marx"
+        }
+      ]
+    },
+    {
+      "place": "Paris",
+      "lng": 2.352,
+      "lat": 48.857,
+      "year": 1843,
+      "endYear": 1845,
+      "certainty": "attested",
+      "text": "Newly married, he moved to Paris, then the centre of socialist thought. Under Prussian pressure, the French ordered him out.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        },
+        {
+          "title": "Karl Marx House, Trier",
+          "url": "https://www.fes.de/en/museum-karl-marx-haus/education/short-biography-of-karl-marx"
+        },
+        {
+          "title": "Wikipedia, Karl Marx",
+          "url": "https://en.wikipedia.org/wiki/Karl_Marx"
+        }
+      ]
+    },
+    {
+      "place": "Brussels",
+      "lng": 4.352,
+      "lat": 50.847,
+      "year": 1845,
+      "endYear": 1848,
+      "certainty": "attested",
+      "text": "In Brussels he and Friedrich Engels wrote the Communist Manifesto. It came out early in 1848, as revolution spread, and Belgium expelled him.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        },
+        {
+          "title": "Karl Marx House, Trier",
+          "url": "https://www.fes.de/en/museum-karl-marx-haus/education/short-biography-of-karl-marx"
+        }
+      ]
+    },
+    {
+      "place": "Cologne",
+      "lng": 6.96,
+      "lat": 50.94,
+      "year": 1848,
+      "endYear": 1849,
+      "certainty": "attested",
+      "text": "After a few weeks in Paris he went back to Cologne to start a newspaper for the revolution. When it failed, Prussia ordered him to leave.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        },
+        {
+          "title": "Wikipedia, Karl Marx",
+          "url": "https://en.wikipedia.org/wiki/Karl_Marx"
+        }
+      ]
+    },
+    {
+      "place": "Paris",
+      "lng": 2.352,
+      "lat": 48.857,
+      "year": 1849,
+      "certainty": "attested",
+      "text": "He reached Paris in June. By late August he had been expelled from there as well.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        }
+      ]
+    },
+    {
+      "place": "London",
+      "lng": -0.127,
+      "lat": 51.515,
+      "year": 1849,
+      "endYear": 1882,
+      "certainty": "attested",
+      "text": "He arrived in August as a refugee and stayed for the rest of his life. He wrote Capital here, reading day after day at the British Museum.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        },
+        {
+          "title": "Karl Marx House, Trier",
+          "url": "https://www.fes.de/en/museum-karl-marx-haus/education/short-biography-of-karl-marx"
+        },
+        {
+          "title": "Wikipedia, Karl Marx",
+          "url": "https://en.wikipedia.org/wiki/Karl_Marx"
+        }
+      ]
+    },
+    {
+      "place": "Algiers",
+      "lng": 3.06,
+      "lat": 36.77,
+      "year": 1882,
+      "certainty": "attested",
+      "text": "Ill, and advised to find the sun, he crossed the Mediterranean in February and spent ten weeks in Algiers. The weather was bad and he wrote little but letters.",
+      "sources": [
+        {
+          "title": "Marcello Musto, Algiers 1882",
+          "url": "https://marcellomusto.org/algiers-1882-the-last-journey/"
+        },
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        }
+      ]
+    },
+    {
+      "place": "London",
+      "lng": -0.127,
+      "lat": 51.515,
+      "year": 1883,
+      "certainty": "attested",
+      "text": "He came home by way of France and Switzerland, and died in London in March.",
+      "sources": [
+        {
+          "title": "Marxists Internet Archive, Marx: life and work",
+          "url": "https://www.marxists.org/archive/marx/bio/marx/lifeandwork.htm"
+        },
+        {
+          "title": "Wikipedia, Karl Marx",
+          "url": "https://en.wikipedia.org/wiki/Karl_Marx"
+        }
+      ]
+    }
+  ]
+}

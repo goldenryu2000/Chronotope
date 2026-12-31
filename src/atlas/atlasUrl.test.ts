@@ -19,6 +19,19 @@ describe('readAtlasLink', () => {
     }
   })
 
+  it('takes a journey over a split map when an address asks for both', () => {
+    expect(readAtlasLink('?year=-388&beside=1920&entity=plato&stage=3'))
+      .toEqual({ year: -388, entity: 'plato', stage: 3 })
+  })
+
+  it('reads a stage only as a small whole number, and only of somebody', () => {
+    expect(readAtlasLink('?entity=plato&stage=3')).toEqual({ entity: 'plato', stage: 3 })
+    expect(readAtlasLink('?stage=3')).toEqual({})
+    for (const stage of ['0', '-1', '03', '1.5', '100', '1e1', 'x', '']) {
+      expect(readAtlasLink(`?entity=plato&stage=${stage}`)).toEqual({ entity: 'plato' })
+    }
+  })
+
   it('reads nothing from an empty address', () => {
     expect(readAtlasLink('')).toEqual({})
   })
@@ -28,6 +41,12 @@ describe('atlasHref', () => {
   it('writes the year and the figure after the path', () => {
     expect(atlasHref('world', 'philosophy', { year: -350, entity: 'plato' }))
       .toBe('/world/philosophy?year=-350&entity=plato')
+  })
+
+  it('writes a stage only alongside its figure', () => {
+    expect(atlasHref('world', 'philosophy', { entity: 'plato', stage: 2 }))
+      .toBe('/world/philosophy?entity=plato&stage=2')
+    expect(atlasHref('world', 'philosophy', { stage: 2 })).toBe('/world/philosophy')
   })
 
   it('writes a bare path when there is nothing to add', () => {

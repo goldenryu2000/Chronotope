@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { openGraph } from '@/src/lib/site'
 import { formatYear } from '@/src/lib/year'
+import LifeStages from '@/src/lives/LifeStages'
 import ImageCredit from '@/src/panel/ImageCredit'
+import { lifeOf, livesOnRegion } from '@/src/read/lives'
 import { entityPages, entityRecord } from '@/src/read/site'
 import './page.css'
 
@@ -57,6 +59,10 @@ export default async function Page(props: PageProps<'/[region]/[pack]/[entity]'>
   const { region, pack, entity } = await props.params
   const record = await entityRecord(region, pack, entity)
   if (!record) notFound()
+
+  const life = lifeOf(pack, entity)
+  const followable = life !== null
+    && (await livesOnRegion(region)).some((offer) => offer.pack === pack && offer.entity === entity)
 
   return (
     <main className="entity">
@@ -133,6 +139,8 @@ export default async function Page(props: PageProps<'/[region]/[pack]/[entity]'>
       >
         Read on Wikipedia
       </a>
+
+      {life && <LifeStages life={life} region={region} offered={followable} />}
 
       {record.fuzzy && (
         <p className="entity__note">

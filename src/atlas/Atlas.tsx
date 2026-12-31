@@ -20,6 +20,11 @@ import MapCanvas, { type Camera } from '../map/MapCanvas'
 import Curtain from './Curtain'
 import { atlasQuery, readAtlasLink, type AtlasLink } from './atlasUrl'
 import type { Invite } from '../map/invitation'
+import type { LifeOffer } from '../lives/journey'
+import LifeOfferButton from '../lives/LifeOfferButton'
+import LifePlayer from '../lives/LifePlayer'
+import { useLives } from '../lives/store'
+import { followingFrom, NO_LIVES, useFollowing } from '../lives/useFollowing'
 import { childrenOfPlate, parentOfPlate, plateHref, type Plate } from '../read/kin'
 import type { RegionLayer } from '../read/regionLayers'
 import type { RegionPack } from '../read/regionPacks'
@@ -70,6 +75,8 @@ interface Props {
    * offering depends on what has been published.
    */
   plates?: readonly Plate[]
+  /** The journeys this plate can show, by figure. None during a tour. See `src/lives`. */
+  lives?: readonly LifeOffer[]
   /**
    * Where to open, when something other than the pack decides.
    *
@@ -118,7 +125,7 @@ const clamp = (value: number, low: number, high: number) =>
  */
 export function Atlas({
   packUrl, regionUrl, packs, activePack, regionSlug, layers = [], plates = [],
-  initialView, children, writesPackUrl = true,
+  lives = NO_LIVES, initialView, children, writesPackUrl = true,
 }: Props) {
   const router = useRouter()
   // Region and pack land separately because they change separately: the
@@ -298,7 +305,11 @@ export function Atlas({
       // On a split map they may be standing on the other half, which will do.
       const onOther = subject && linked.beside !== undefined && isActive(subject, linked.beside)
       wanted = subject && !onOther ? clamp(year, subject.from, subject.to) : year
-      if (subject) select(subject.id)
+      if (subject) {
+        select(subject.id)
+        const journey = followingFrom(linked, active, lives)
+        if (journey) useLives.getState().follow(journey)
+      }
       if (linked.beside !== undefined) {
         setComparison({ home: 'left', active: 'left', held: linked.beside })
       }
@@ -307,7 +318,7 @@ export function Atlas({
 
     setYear(clamp(wanted, range.start, range.end))
     opened.current = true
-  }, [region, pack, entities, setYear, select, setComparison])
+  }, [region, pack, entities, setYear, select, setComparison, active, lives])
 
   /*
    * The route's opening view, parked before anything is fetched.
@@ -419,8 +430,9 @@ export function Atlas({
     if (!writesPackUrl) return
     const path = `/${regionSlug}/${active}`
     if (window.location.pathname === path) return
-    // The year travels with the switch; the effect below corrects the rest.
-    window.history.pushState({ pack: active }, '', path + window.location.search)
+    // Only the year travels with the switch; the effect below corrects the rest.
+    // Whoever was open, and their journey, belong to the pack being left.
+    window.history.pushState({ pack: active }, '', path + atlasQuery({ year: useAtlas.getState().year }))
   }, [regionSlug, active, writesPackUrl])
 
   /*
@@ -466,6 +478,18 @@ export function Atlas({
   const compare = useCompare({ region, range, map })
   const { comparison, years } = compare
   const heldYear = comparison?.held ?? year
+  const {
+    following, life, failed: lifeFailed, retry: retryLife, start: startLife, close: closeLife,
+  } = useFollowing({
+    region, pack: packSlug, active, range, offers: lives, entities, writesUrl: writesPackUrl,
+  })
+  const followed = following && entities.find((entity) => entity.id === following.entity)
+  // One person, one mark: while a journey is on the map it says where they
+  // are, and a pin still standing in the town they left would contradict it.
+  const pinned = useMemo(
+    () => (following ? entities.filter((entity) => entity.id !== following.entity) : entities),
+    [entities, following],
+  )
 
   /**
    * The open entity, or null — and null the moment the year leaves their span.
@@ -488,6 +512,8 @@ export function Atlas({
   )
   const panelYear = selected && !isActive(selected, year) ? heldYear : year
 
+  const offer = selected && lives.find((entry) => entry.pack === active && entry.entity === selected.id)
+
   /*
    * The year and whoever is open follow into the address, so a reload or a
    * shared link lands where the reader was standing.
@@ -498,7 +524,10 @@ export function Atlas({
    * `URL_EVERY`, always of the latest state, so the last one is never lost.
    */
   const query = pack && packSlug === active
-    ? atlasQuery({ year: years?.left ?? year, beside: years?.right, entity: selected?.id })
+    ? atlasQuery({
+        year: years?.left ?? year, beside: years?.right,
+        entity: following?.entity ?? selected?.id, stage: following?.stage,
+      })
     : null
   const latestQuery = useRef(query)
   const writeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -593,19 +622,20 @@ export function Atlas({
    * pack when it does not offer this one, which is the honest answer rather
    * than a link to a 404.
    */
+  const isFollowing = following !== null
   const invitations = useMemo<Invite[]>(
     // Nothing is offered during a tour. A way *out* is never an interruption,
     // which is why the title and the trail stay, but an offer to leave in the
-    // middle of somebody's narration is exactly one.
+    // middle of somebody's narration is exactly one. The same goes for a life.
     // Nor on a split map, where the caption would hang across two centuries.
-    () => (children || comparison ? [] : childrenOfPlate(plates, regionSlug)).map((child) => ({
+    () => (children || isFollowing || comparison ? [] : childrenOfPlate(plates, regionSlug)).map((child) => ({
       id: child.slug,
       title: child.title,
       subtitle: child.subtitle,
       bbox: child.bbox,
       href: plateHref(child, active),
     })),
-    [plates, regionSlug, active, children, comparison],
+    [plates, regionSlug, active, children, isFollowing, comparison],
   )
 
   const up = useMemo(() => {
@@ -628,7 +658,7 @@ export function Atlas({
         <MapCanvas
           theme={theme}
           camera={camera}
-          entities={entities}
+          entities={pinned}
           tilesetUrl={tilesetUrl}
           borderYears={region.borderYears}
           layers={layers}
@@ -797,7 +827,17 @@ export function Atlas({
       </div>
 
       <div className="atlas__column atlas__column--right" data-layout="right">
-        {selected && pack && (
+        {following && followed && (
+          <LifePlayer
+            name={followed.name}
+            following={following}
+            life={life}
+            failed={lifeFailed}
+            onRetry={retryLife}
+            onClose={closeLife}
+          />
+        )}
+        {selected && pack && !following && (
           <DetailPanel
             entity={selected}
             pack={pack.id}
@@ -812,7 +852,13 @@ export function Atlas({
               focusOn(pair)
             }}
             onClose={() => select(null)}
-          />
+          >
+            {offer && <LifeOfferButton stages={offer.stages} onFollow={() => {
+              // One year at a time from here. The split stays an entry behind, so Back returns to it.
+              setComparison(null)
+              startLife(offer.entity)
+            }} />}
+          </DetailPanel>
         )}
       </div>
 
@@ -821,7 +867,7 @@ export function Atlas({
         {/* An empty map and a broken map look identical, so say which it is —
             but only once there is a pack to be empty of. A tour is already
             answering the question this asks, so it stands down for one. */}
-        {pack && entities.length > 0 && !anyoneHere && !children && !comparison && (
+        {pack && entities.length > 0 && !anyoneHere && !children && !comparison && !following && (
           <EmptyState entities={entities} year={year} onGoTo={setYear} />
         )}
 
@@ -838,7 +884,7 @@ export function Atlas({
             beside={comparison
               ? { moving: comparison.active === 'left' ? 'Left side' : 'Right side', year: heldYear }
               : undefined}
-            action={children || !tilesetUrl ? undefined : (
+            action={children || following || !tilesetUrl ? undefined : (
               <CompareToggle
                 comparing={comparison !== null} onEnter={compare.enter} onLeave={compare.leave}
               />

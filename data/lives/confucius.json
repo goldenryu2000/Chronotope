@@ -1,0 +1,156 @@
+{
+  "pack": "philosophy",
+  "entity": "confucius",
+  "span": {
+    "start": -551,
+    "end": -479
+  },
+  "note": "Almost everything told of these travels was written down long after Confucius died, much of it by the historian Sima Qian some three centuries later. The states he visited are widely agreed. Their order, and most of the dates, are not.",
+  "stages": [
+    {
+      "place": "Zou, in the state of Lu",
+      "today": "near Qufu, Shandong",
+      "lng": 117.21,
+      "lat": 35.49,
+      "year": -551,
+      "certainty": "traditional",
+      "text": "Born in a walled town of the small state of Lu. His father died while he was a child, and the family was left poor.",
+      "dateNote": "The early sources give 552 or 551 BCE.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius (2013)",
+          "url": "https://plato.stanford.edu/archives/win2013/entries/confucius/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius",
+          "url": "https://plato.stanford.edu/entries/confucius/"
+        }
+      ]
+    },
+    {
+      "place": "Qi",
+      "today": "Linzi, Shandong",
+      "lng": 118.31,
+      "lat": 36.82,
+      "year": -517,
+      "certainty": "traditional",
+      "text": "When the duke of Lu was driven out by his own nobles, Confucius is said to have gone north to Qi and served a nobleman there.",
+      "gap": "Little is recorded of the years between.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius (2013)",
+          "url": "https://plato.stanford.edu/archives/win2013/entries/confucius/"
+        }
+      ]
+    },
+    {
+      "place": "Qufu, capital of Lu",
+      "lng": 116.99,
+      "lat": 35.6,
+      "year": -509,
+      "endYear": -498,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Back in Lu he held office. An early chronicle names him as the official in charge of punishments, an odd post for a man who distrusted them.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius (2013)",
+          "url": "https://plato.stanford.edu/archives/win2013/entries/confucius/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius",
+          "url": "https://plato.stanford.edu/entries/confucius/"
+        }
+      ]
+    },
+    {
+      "place": "Wei",
+      "today": "Puyang, Henan",
+      "lng": 115.03,
+      "lat": 35.7,
+      "year": -497,
+      "certainty": "traditional",
+      "text": "He left Lu with a few disciples, looking for a ruler who would put his ideas to work, and went first to the neighbouring state of Wei.",
+      "dateNote": "His departure is put in 498 or 497 BCE. The sources also disagree about why he left.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius",
+          "url": "https://plato.stanford.edu/entries/confucius/"
+        },
+        {
+          "title": "Joseph Adler, Kenyon College",
+          "url": "https://www2.kenyon.edu/Depts/Religion/Fac/Adler/Writings/ROW-Confucius.htm"
+        },
+        {
+          "title": "Encyclopedia.com, Confucius",
+          "url": "https://www.encyclopedia.com/arts/encyclopedias-almanacs-transcripts-and-maps/confucius"
+        }
+      ]
+    },
+    {
+      "place": "Song",
+      "today": "Shangqiu, Henan",
+      "lng": 115.65,
+      "lat": 34.38,
+      "year": -497,
+      "endYear": -484,
+      "dating": "undated",
+      "certainty": "traditional",
+      "text": "In Song, the story goes, a military commander tried to have him killed. He escaped and kept travelling.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius (2013)",
+          "url": "https://plato.stanford.edu/archives/win2013/entries/confucius/"
+        },
+        {
+          "title": "Encyclopedia.com, Confucius",
+          "url": "https://www.encyclopedia.com/arts/encyclopedias-almanacs-transcripts-and-maps/confucius"
+        }
+      ]
+    },
+    {
+      "place": "Chen and Cai",
+      "today": "Huaiyang, Henan",
+      "lng": 114.88,
+      "lat": 33.73,
+      "year": -497,
+      "endYear": -484,
+      "dating": "undated",
+      "certainty": "traditional",
+      "text": "In Chen he and his disciples ran short of food. He went on asking for a post, and no ruler gave him one.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius (2013)",
+          "url": "https://plato.stanford.edu/archives/win2013/entries/confucius/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius",
+          "url": "https://plato.stanford.edu/entries/confucius/"
+        }
+      ]
+    },
+    {
+      "place": "Qufu, capital of Lu",
+      "lng": 116.99,
+      "lat": 35.6,
+      "year": -484,
+      "endYear": -479,
+      "certainty": "traditional",
+      "text": "Invited home at last, he was received with respect but given no real power. He spent his last years teaching, and died in Lu.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Confucius (2013)",
+          "url": "https://plato.stanford.edu/archives/win2013/entries/confucius/"
+        },
+        {
+          "title": "Joseph Adler, Kenyon College",
+          "url": "https://www2.kenyon.edu/Depts/Religion/Fac/Adler/Writings/ROW-Confucius.htm"
+        },
+        {
+          "title": "Encyclopedia.com, Confucius",
+          "url": "https://www.encyclopedia.com/arts/encyclopedias-almanacs-transcripts-and-maps/confucius"
+        }
+      ]
+    }
+  ]
+}

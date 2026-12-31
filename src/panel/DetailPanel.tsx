@@ -35,6 +35,8 @@ interface Props {
   onSelect: (id: string) => void
   onFocusPair: (pair: [[number, number], [number, number]]) => void
   onClose: () => void
+  /** A way further into this figure, set under what the panel says of them. */
+  children?: React.ReactNode
 }
 
 export default function DetailPanel({
@@ -47,6 +49,7 @@ export default function DetailPanel({
   onSelect,
   onFocusPair,
   onClose,
+  children,
 }: Props) {
   const panel = useRef<HTMLElement>(null)
 
@@ -140,6 +143,8 @@ export default function DetailPanel({
         </ul>
 
         <p className="panel__blurb">{entity.blurb}</p>
+
+        {children}
 
         {entity.ideas.length > 0 && (
           <>

@@ -1,0 +1,262 @@
+{
+  "pack": "philosophy",
+  "entity": "al-ghazali",
+  "span": {
+    "start": 1058,
+    "end": 1111
+  },
+  "note": "Al-Ghazali told part of this story himself, in a short account of his crisis and recovery. Later biographers stretched his two years in Syria into ten.",
+  "stages": [
+    {
+      "place": "Tus, Khorasan",
+      "lng": 59.518,
+      "lat": 36.486,
+      "year": 1058,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Born in Tus, in the north-east of Iran, where he began his schooling. As a teenager he also studied for a time in Jurjan.",
+      "dateNote": "Later historians give 1058 or 1059. His own letters point to 1055 or 1056.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Nishapur",
+      "lng": 58.8,
+      "lat": 36.21,
+      "year": 1085,
+      "certainty": "attested",
+      "text": "He had come here to study under al-Juwayni, the leading theologian of the day, and stayed until his teacher died in 1085.",
+      "gap": "The year he arrived in Nishapur is not recorded.",
+      "sources": [
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Isfahan",
+      "lng": 51.67,
+      "lat": 32.65,
+      "year": 1085,
+      "endYear": 1091,
+      "certainty": "attested",
+      "text": "He joined the scholars around the vizier Nizam al-Mulk, and became close to the sultan's court at Isfahan.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Baghdad",
+      "lng": 44.39,
+      "lat": 33.34,
+      "year": 1091,
+      "endYear": 1095,
+      "certainty": "attested",
+      "text": "The vizier gave him the most admired teaching post of the age. Four years later, in a crisis of conscience, he walked away from it.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Damascus",
+      "lng": 36.306,
+      "lat": 33.511,
+      "year": 1095,
+      "endYear": 1096,
+      "certainty": "attested",
+      "text": "He left as if for the pilgrimage, and lived quietly in Damascus among the Sufis.",
+      "sources": [
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Jerusalem",
+      "lng": 35.235,
+      "lat": 31.778,
+      "year": 1096,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "From Syria he went on to Jerusalem.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Hebron",
+      "lng": 35.11,
+      "lat": 31.524,
+      "year": 1096,
+      "certainty": "attested",
+      "text": "At the tomb of Abraham he vowed never again to serve a ruler or teach in a school the state paid for.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Mecca",
+      "lng": 39.826,
+      "lat": 21.422,
+      "year": 1096,
+      "certainty": "attested",
+      "text": "He made the pilgrimage at the end of the year.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Baghdad",
+      "lng": 44.39,
+      "lat": 33.34,
+      "year": 1097,
+      "certainty": "attested",
+      "text": "By the early summer of 1097 he had been seen in Baghdad again, on his way home.",
+      "gap": "He passed through Damascus once more on the way.",
+      "sources": [
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Tus, Khorasan",
+      "lng": 59.518,
+      "lat": 36.486,
+      "year": 1097,
+      "endYear": 1106,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He settled in his home town with a small private school and a house for Sufis.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Nishapur",
+      "lng": 58.8,
+      "lat": 36.21,
+      "year": 1106,
+      "certainty": "attested",
+      "text": "Under pressure from the court he broke his vow and taught again at the state college where he had once been a student.",
+      "dateNote": "When he gave up teaching here is not certain.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    },
+    {
+      "place": "Tus, Khorasan",
+      "lng": 59.518,
+      "lat": 36.486,
+      "year": 1111,
+      "certainty": "attested",
+      "text": "He died at home in December, still teaching his own small circle.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, al-Ghazali",
+          "url": "https://plato.stanford.edu/entries/al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia Iranica, Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/eir-al-ghazali/"
+        },
+        {
+          "title": "Encyclopaedia of Islam, al-Ghazali (ghazali.org copy)",
+          "url": "https://www.ghazali.org/ei2-al-ghazali/"
+        }
+      ]
+    }
+  ]
+}

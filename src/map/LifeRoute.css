@@ -1,0 +1,89 @@
+/*
+ * The places on a journey the reader is following. Drawn as a pin is, square
+ * instead of round, so a stage is never mistaken for one of the people around
+ * it. No `position` here, for the reason `.pin` in MapCanvas.css gives.
+ */
+.life-stop {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.life-stop[data-current='true'] {
+  z-index: 5;
+}
+
+.life-stop:hover {
+  z-index: 6;
+}
+
+.life-stop__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid var(--map-pin);
+  background: var(--map-label-halo);
+  transform: rotate(45deg);
+}
+
+.life-stop[data-current='true'] .life-stop__dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-color: var(--map-pin-ring);
+  background: var(--map-pin);
+}
+
+.life-stop[data-sure='false'] .life-stop__dot {
+  border-style: dotted;
+}
+
+.life-stop__label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.4rem 0.15rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--map-label-halo) 88%, transparent);
+  color: var(--map-label);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.life-stop[data-side='below'] .life-stop__label {
+  top: calc(50% + 0.75rem);
+}
+
+.life-stop[data-side='above'] .life-stop__label {
+  bottom: calc(50% + 0.75rem);
+}
+
+.life-stop[data-current='true'] .life-stop__label,
+.life-stop:hover .life-stop__label {
+  opacity: 1;
+}
+
+/*
+ * On a phone the clear strip between the header and the card is barely taller
+ * than the leg inside it, so both ends sit against an edge. A name hung outward
+ * would go under one or the other; here it hangs inward, over its own line.
+ */
+@media (width <= 34rem) {
+  .life-stop[data-side='below'] .life-stop__label {
+    top: auto;
+    bottom: calc(50% + 0.75rem);
+  }
+
+  .life-stop[data-side='above'] .life-stop__label {
+    top: calc(50% + 0.75rem);
+    bottom: auto;
+  }
+}

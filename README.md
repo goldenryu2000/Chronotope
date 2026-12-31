@@ -297,6 +297,23 @@ the address of one. It lives in `src/compare/`.
   at (`src/compare/suggest.ts`). Two years of one snapshot are called that,
   rather than drawn as two identical halves with nothing said.
 
+## Following a life
+
+A pin holds a figure in one town for their whole life. `data/lives/<slug>.json` is the longer
+version for the few whose travels are well enough known: one file a figure, each stage with its
+place, years, how sure we are (`attested`, `traditional` or `disputed`) and at least one https
+source. A stretch nobody knows about is written as a `gap`, never filled.
+
+There is no table and no publish step. The build checks every file against `src/lives/schema.ts`
+and against the figure's own years in the pack, then writes `/<region>/<pack>/<figure>/life.json`
+for the map and the same stages as text on the figure's page. A plate offers a journey only when
+every stage is inside its edges.
+
+A map shows one journey or two years, never both: starting a journey closes a split, and Back
+opens it again.
+
+To add one, write the file and run `npx vitest run src/lives src/read/lives.test.ts`.
+
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever

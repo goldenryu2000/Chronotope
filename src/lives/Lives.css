@@ -1,0 +1,317 @@
+/*
+ * A journey's card, in the right column where the figure's panel was, and the
+ * button in that panel that opens it. Built as `.panel` and `.tour` are: the
+ * shell holds still and `.life__body` scrolls, so the controls stay put.
+ */
+.life {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface-raised);
+  box-shadow: 0 4px 28px rgb(0 0 0 / 16%);
+  font-family: var(--font-ui);
+}
+
+.life:focus {
+  outline: none;
+}
+
+.life__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem 1.2rem 0;
+}
+
+.life__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  margin: 0;
+}
+
+.life__name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.life__count {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.life__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: -0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.life__close:hover {
+  color: var(--accent);
+}
+
+.life__close svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.life__steps {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.15rem 1.2rem 0;
+}
+
+/* Tall enough to press; the mark is the thin bar drawn in the middle of it. */
+.life__step {
+  flex: 1;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.life__step::before {
+  content: '';
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.life__step[data-passed='true']::before {
+  background: var(--ink-faint);
+}
+
+.life__step[aria-current='step']::before {
+  height: 5px;
+  background: var(--accent);
+}
+
+.life__step:hover::before {
+  background: var(--accent-soft);
+}
+
+.life__close:focus-visible,
+.life__step:focus-visible,
+.life__link:focus-visible,
+.life__button:focus-visible,
+.life-offer:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.life__body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.3rem 1.2rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.life__place {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.life__when {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.life__today {
+  color: var(--ink-soft);
+}
+
+.life__today::before {
+  content: ' · ';
+}
+
+.life__certainty {
+  margin: 0.6rem 0 0;
+  padding-left: 0.7rem;
+  border-left: 3px dotted var(--accent);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.life__certainty[data-sure='true'] {
+  margin-top: 0.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.life__certainty[data-sure='true'] strong {
+  font-weight: 400;
+}
+
+.life__text {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.life__note,
+.life__gap,
+.life__away,
+.life .life-sources {
+  margin: 0.7rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.life__gap {
+  margin: 0 0 0.7rem;
+  font-style: italic;
+}
+
+.life__away {
+  margin: 0 0 0.8rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.life__dots {
+  display: inline-block;
+  width: 1.6rem;
+  margin-right: 0.4rem;
+  border-top: 3px dotted var(--map-pin);
+  vertical-align: middle;
+}
+
+.life .life-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.life .life-sources a:hover {
+  color: var(--accent);
+}
+
+.life__link {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentcolor;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.life__controls {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.life__button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.life__button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.life__button:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.life__button--primary {
+  margin-left: auto;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* --- The way in, on the figure's panel --------------------------------- */
+
+.life-offer {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  margin-top: 1.1rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  cursor: pointer;
+}
+
+.life-offer:hover {
+  border-color: var(--accent);
+}
+
+.life-offer svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.life-offer__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.life-offer__detail {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+@media (width <= 34rem) {
+  .life__head {
+    padding: 0.6rem 1rem 0;
+  }
+
+  .life__steps,
+  .life__body {
+    padding-inline: 1rem;
+  }
+
+  .life__controls {
+    padding: 0.55rem 1rem;
+  }
+}

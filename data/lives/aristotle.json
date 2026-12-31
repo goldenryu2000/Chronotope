@@ -1,0 +1,199 @@
+{
+  "pack": "philosophy",
+  "entity": "aristotle",
+  "span": {
+    "start": -384,
+    "end": -322
+  },
+  "note": "Aristotle's moves follow the politics of Macedon, his family's patron. The dates come largely from an ancient chronology quoted by Diogenes Laertius.",
+  "stages": [
+    {
+      "place": "Stagira",
+      "lng": 23.795,
+      "lat": 40.592,
+      "year": -384,
+      "certainty": "attested",
+      "text": "Born in a small Greek city in the north. His father was a doctor who served the king of Macedon.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "MacTutor, Aristotle",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 5",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_V"
+        }
+      ]
+    },
+    {
+      "place": "Athens",
+      "lng": 23.73,
+      "lat": 37.98,
+      "year": -367,
+      "endYear": -347,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "At about seventeen he joined Plato's Academy, and stayed for twenty years as student and teacher.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "MacTutor, Aristotle",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+        }
+      ]
+    },
+    {
+      "place": "Assos",
+      "today": "Behramkale, Turkey",
+      "lng": 26.337,
+      "lat": 39.488,
+      "year": -347,
+      "endYear": -345,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "When Plato died he crossed the Aegean to Assos, where the local ruler Hermias welcomed him. His study of living things probably began here.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "MacTutor, Aristotle",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 5",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_V"
+        }
+      ]
+    },
+    {
+      "place": "Mytilene, Lesbos",
+      "lng": 26.555,
+      "lat": 39.107,
+      "year": -344,
+      "endYear": -343,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He moved to the island of Lesbos, the home of Theophrastus, his friend and later his successor. They are thought to have studied animals and plants together.",
+      "dateNote": "Ancient chronology puts the move in 345 or 344 BCE.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Theophrastus",
+          "url": "https://plato.stanford.edu/entries/theophrastus/"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 5",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_V"
+        }
+      ]
+    },
+    {
+      "place": "Pella, Macedon",
+      "lng": 22.52,
+      "lat": 40.76,
+      "year": -343,
+      "endYear": -341,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "King Philip called him to court to teach his son Alexander, then in his early teens. Plutarch sets the lessons at a shrine of the nymphs near Mieza.",
+      "dateNote": "Estimates of how long he taught Alexander run from two years to eight.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "Plutarch, Life of Alexander",
+          "url": "https://en.wikisource.org/wiki/Lives_(Dryden_translation)/Alexander"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 5",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_V"
+        }
+      ]
+    },
+    {
+      "place": "Stagira",
+      "lng": 23.795,
+      "lat": 40.592,
+      "year": -341,
+      "endYear": -335,
+      "dating": "about",
+      "certainty": "disputed",
+      "text": "Little is known of the next few years. He seems to have stayed in Macedon, perhaps at Stagira, which Plutarch says Philip had destroyed and then rebuilt for his sake.",
+      "dateNote": "One modern account has him return to Stagira only in about 339 BCE.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "MacTutor, Aristotle",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+        },
+        {
+          "title": "Plutarch, Life of Alexander",
+          "url": "https://en.wikisource.org/wiki/Lives_(Dryden_translation)/Alexander"
+        }
+      ]
+    },
+    {
+      "place": "The Lyceum, Athens",
+      "lng": 23.744,
+      "lat": 37.974,
+      "year": -335,
+      "endYear": -323,
+      "certainty": "attested",
+      "text": "Back in Athens he opened his own school at the Lyceum, and taught there for twelve or thirteen years.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "MacTutor, Aristotle",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 5",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_V"
+        }
+      ]
+    },
+    {
+      "place": "Chalcis, Euboea",
+      "lng": 23.602,
+      "lat": 38.463,
+      "year": -323,
+      "endYear": -322,
+      "certainty": "attested",
+      "text": "Alexander's sudden death turned Athens against anyone tied to Macedon. Aristotle withdrew to Chalcis and died there the next year.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Aristotle",
+          "url": "https://plato.stanford.edu/entries/aristotle/"
+        },
+        {
+          "title": "MacTutor, Aristotle",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 5",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_V"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+/* On the figure's own page, so set in that page's two faces and not the map's. */
+.life-stages {
+  margin: 2.5rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.life-stages__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.life-stages__note,
+.life-stages__when,
+.life-stages__gap,
+.life-stages .life-sources {
+  margin: 0.25rem 0 0;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.life-stages__gap {
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.life-stages__follow {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: system-ui, sans-serif;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.life-stages__follow:focus-visible,
+.life-stages a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.life-stages__list {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.life-stages__list > li {
+  margin-bottom: 1.75rem;
+}
+
+.life-stages__place {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.life-stages__text {
+  margin: 0.4rem 0 0;
+}
+
+.life-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.life-sources a:hover {
+  color: var(--accent);
+}

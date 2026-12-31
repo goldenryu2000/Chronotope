@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Atlas } from '@/src/atlas/Atlas'
 import { isSlug } from '@/src/data/schemas'
+import { livesOnRegion } from '@/src/read/lives'
 import { openGraph } from '@/src/lib/site'
 import {
   atlasPages, currentArtifactUrl, layersOnRegion, packsOnRegion, packTitles, plateTree, regionTitle,
@@ -57,12 +58,13 @@ export default async function Page(props: PageProps<'/[region]/[pack]'>) {
   // (bbox, eras) makes it the whole world.
   // Everything the island needs to know is handed to it, so the browser asks
   // for artifacts and nothing else.
-  const [regionUrl, packUrl, siblings, regionLayers, plates] = await Promise.all([
+  const [regionUrl, packUrl, siblings, regionLayers, plates, lives] = await Promise.all([
     currentArtifactUrl('regions', region),
     currentArtifactUrl('packs', pack),
     packsOnRegion(region),
     layersOnRegion(region),
     plateTree(),
+    livesOnRegion(region),
   ])
 
   // A version pointer can outlive the object it points at during a bad
@@ -79,6 +81,7 @@ export default async function Page(props: PageProps<'/[region]/[pack]'>) {
       regionSlug={region}
       layers={regionLayers}
       plates={plates}
+      lives={lives.map(({ pack, entity, stages }) => ({ pack, entity, stages }))}
     />
   )
 }

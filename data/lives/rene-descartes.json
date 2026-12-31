@@ -1,0 +1,275 @@
+{
+  "pack": "philosophy",
+  "entity": "rene-descartes",
+  "span": {
+    "start": 1596,
+    "end": 1650
+  },
+  "note": "Descartes rarely stayed anywhere long, and often kept his address to himself. His letters date most of these moves, but his years as a soldier are less certain.",
+  "stages": [
+    {
+      "place": "La Haye, Touraine",
+      "today": "Descartes, France",
+      "lng": 0.7,
+      "lat": 46.975,
+      "year": 1596,
+      "certainty": "attested",
+      "text": "Born in his grandmother's house in a small town that has since been renamed after him.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "MacTutor, Descartes",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+        }
+      ]
+    },
+    {
+      "place": "La Flèche, Anjou",
+      "lng": -0.075,
+      "lat": 47.7,
+      "year": 1607,
+      "endYear": 1614,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He was schooled by the Jesuits at their new college, and said later that mathematics was the part he liked.",
+      "dateNote": "He entered in 1606 or 1607 and left in 1614 or 1615.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "MacTutor, Descartes",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Descartes",
+          "url": "https://iep.utm.edu/rene-descartes/"
+        }
+      ]
+    },
+    {
+      "place": "Poitiers",
+      "lng": 0.34,
+      "lat": 46.58,
+      "year": 1616,
+      "certainty": "attested",
+      "text": "He took a degree in law, and never practised.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "MacTutor, Descartes",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Descartes",
+          "url": "https://iep.utm.edu/rene-descartes/"
+        }
+      ]
+    },
+    {
+      "place": "Breda, Dutch Republic",
+      "lng": 4.776,
+      "lat": 51.587,
+      "year": 1618,
+      "certainty": "attested",
+      "text": "He volunteered for the army of Maurice of Nassau. In the garrison town of Breda he met Isaac Beeckman, who drew him into physics and mathematics.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes: Life and Works",
+          "url": "https://plato.stanford.edu/entries/descartes-works/"
+        }
+      ]
+    },
+    {
+      "place": "Ulm, on the Danube",
+      "lng": 9.99,
+      "lat": 48.4,
+      "year": 1619,
+      "certainty": "disputed",
+      "text": "On the night of 10 November, in winter quarters, he had three dreams that he took as a calling to remake knowledge. Ulm is the usual guess, and Neuburg is another.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes: Life and Works",
+          "url": "https://plato.stanford.edu/entries/descartes-works/"
+        }
+      ]
+    },
+    {
+      "place": "Paris",
+      "lng": 2.352,
+      "lat": 48.857,
+      "year": 1625,
+      "endYear": 1628,
+      "certainty": "attested",
+      "text": "In Paris he joined the circle of Marin Mersenne, who would later connect him with half the scholars of Europe.",
+      "gap": "Between 1620 and 1625 he travelled widely, including in Italy. The accounts of those years are patchy.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "MacTutor, Descartes",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes: Life and Works",
+          "url": "https://plato.stanford.edu/entries/descartes-works/"
+        }
+      ]
+    },
+    {
+      "place": "Franeker, Friesland",
+      "lng": 5.54,
+      "lat": 53.187,
+      "year": 1629,
+      "certainty": "attested",
+      "text": "He had moved to the Netherlands, where he lived for some twenty years. That April he signed on at the small university of Franeker.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        }
+      ]
+    },
+    {
+      "place": "Amsterdam",
+      "lng": 4.89,
+      "lat": 52.37,
+      "year": 1629,
+      "endYear": 1632,
+      "certainty": "attested",
+      "text": "By November he was writing from Amsterdam, at work on light, lenses and the weather.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes: Life and Works",
+          "url": "https://plato.stanford.edu/entries/descartes-works/"
+        }
+      ]
+    },
+    {
+      "place": "Deventer",
+      "lng": 6.155,
+      "lat": 52.25,
+      "year": 1632,
+      "endYear": 1634,
+      "certainty": "attested",
+      "text": "He moved to be near his follower Henry Reneri.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes: Life and Works",
+          "url": "https://plato.stanford.edu/entries/descartes-works/"
+        },
+        {
+          "title": "Wikipedia, René Descartes",
+          "url": "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes"
+        }
+      ]
+    },
+    {
+      "place": "Leiden",
+      "lng": 4.49,
+      "lat": 52.16,
+      "year": 1636,
+      "endYear": 1637,
+      "certainty": "attested",
+      "text": "He came to see the Discourse on Method through the press. It appeared in 1637, without his name on it.",
+      "gap": "He changed address several more times between Deventer and Leiden.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes: Life and Works",
+          "url": "https://plato.stanford.edu/entries/descartes-works/"
+        },
+        {
+          "title": "Wikipedia, René Descartes",
+          "url": "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes"
+        }
+      ]
+    },
+    {
+      "place": "Endegeest, near Leiden",
+      "lng": 4.46,
+      "lat": 52.17,
+      "year": 1641,
+      "endYear": 1643,
+      "certainty": "attested",
+      "text": "After the Meditations he lived for a time in a small castle outside Leiden, as Dutch theologians began to attack his work.",
+      "gap": "Between 1637 and 1641 he moved among villages near the coast, and back to Leiden.",
+      "sources": [
+        {
+          "title": "Wikipedia, René Descartes",
+          "url": "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Descartes",
+          "url": "https://iep.utm.edu/rene-descartes/"
+        }
+      ]
+    },
+    {
+      "place": "Egmond, Holland",
+      "lng": 4.64,
+      "lat": 52.6,
+      "year": 1643,
+      "endYear": 1649,
+      "certainty": "attested",
+      "text": "He settled for longest in the villages of Egmond, near the North Sea dunes, with several visits to France.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes: Life and Works",
+          "url": "https://plato.stanford.edu/entries/descartes-works/"
+        },
+        {
+          "title": "Wikipedia, René Descartes",
+          "url": "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes"
+        },
+        {
+          "title": "MacTutor, Descartes",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+        }
+      ]
+    },
+    {
+      "place": "Stockholm",
+      "lng": 18.07,
+      "lat": 59.325,
+      "year": 1649,
+      "endYear": 1650,
+      "certainty": "attested",
+      "text": "Queen Christina of Sweden invited him to her court. He arrived in the autumn, fell ill in the winter, and died in February 1650.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Descartes",
+          "url": "https://plato.stanford.edu/entries/descartes/"
+        },
+        {
+          "title": "MacTutor, Descartes",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Descartes",
+          "url": "https://iep.utm.edu/rene-descartes/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "pack": "philosophy",
+  "entity": "ibn-arabi",
+  "span": {
+    "start": 1165,
+    "end": 1240
+  },
+  "note": "Ibn Arabi dated many of his own movements and visions, so his route is unusually well known. The years between Mecca and Damascus are the least settled part of it.",
+  "stages": [
+    {
+      "place": "Murcia, al-Andalus",
+      "lng": -1.13,
+      "lat": 37.983,
+      "year": 1165,
+      "certainty": "attested",
+      "text": "Born in the south-east of Muslim Spain, into the family of a minor official.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Arabi",
+          "url": "https://plato.stanford.edu/entries/ibn-arabi/"
+        },
+        {
+          "title": "Anqa Publishing, Ibn Arabi in the West",
+          "url": "https://anqa.co.uk/ibn-arabi-west-1165-1200"
+        }
+      ]
+    },
+    {
+      "place": "Seville",
+      "lng": -5.99,
+      "lat": 37.39,
+      "year": 1172,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "When he was seven or eight the family moved to Seville, which remained his home into his thirties.",
+      "dateNote": "The move is put in 1172 or 1173.",
+      "sources": [
+        {
+          "title": "Anqa Publishing, Ibn Arabi in the West",
+          "url": "https://anqa.co.uk/ibn-arabi-west-1165-1200"
+        },
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        }
+      ]
+    },
+    {
+      "place": "Córdoba",
+      "lng": -4.78,
+      "lat": 37.88,
+      "year": 1180,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "His father sent him to meet the philosopher Ibn Rushd, who was curious about the boy's visions. He later wrote his own account of the meeting.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Arabi",
+          "url": "https://plato.stanford.edu/entries/ibn-arabi/"
+        },
+        {
+          "title": "Anqa Publishing, Ibn Arabi in the West",
+          "url": "https://anqa.co.uk/ibn-arabi-west-1165-1200"
+        }
+      ]
+    },
+    {
+      "place": "Tunis",
+      "lng": 10.17,
+      "lat": 36.8,
+      "year": 1193,
+      "certainty": "attested",
+      "text": "He left Spain for the first time to visit the Sufi teacher al-Mahdawi.",
+      "dateNote": "Some accounts say 1194.",
+      "sources": [
+        {
+          "title": "Anqa Publishing, Ibn Arabi in the West",
+          "url": "https://anqa.co.uk/ibn-arabi-west-1165-1200"
+        },
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        }
+      ]
+    },
+    {
+      "place": "Fez",
+      "lng": -4.98,
+      "lat": 34.06,
+      "year": 1195,
+      "endYear": 1198,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "After both his parents died he took his sisters to Fez. There, in 1197, he had the vision of ascent that he turned into a book.",
+      "sources": [
+        {
+          "title": "Anqa Publishing, Ibn Arabi in the West",
+          "url": "https://anqa.co.uk/ibn-arabi-west-1165-1200"
+        },
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        }
+      ]
+    },
+    {
+      "place": "Mecca",
+      "lng": 39.826,
+      "lat": 21.422,
+      "year": 1202,
+      "endYear": 1204,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He left the west for good and reached Mecca, where he began the Meccan Openings, a work that took him nearly thirty years.",
+      "dateNote": "His arrival is given as 1201 or 1202.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Arabi",
+          "url": "https://plato.stanford.edu/entries/ibn-arabi/"
+        },
+        {
+          "title": "Anqa Publishing, Ibn Arabi in Mecca",
+          "url": "https://anqa.co.uk/ibn-arabi-mecca-1201-04"
+        },
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        }
+      ]
+    },
+    {
+      "place": "Mosul",
+      "lng": 43.13,
+      "lat": 36.34,
+      "year": 1205,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Travelling north through Baghdad, he spent the month of Ramadan in Mosul and wrote several short works there.",
+      "sources": [
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        }
+      ]
+    },
+    {
+      "place": "Cairo",
+      "lng": 31.26,
+      "lat": 30.05,
+      "year": 1207,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "In Cairo his teaching drew threats against his life, and he took refuge in Mecca.",
+      "dateNote": "His visit to Egypt is dated to 1206 or 1207.",
+      "sources": [
+        {
+          "title": "El legado andalusí, Ibn Arabi",
+          "url": "https://legadoandalusi.es/magazine/ibn-arabi/?lang=en"
+        },
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        }
+      ]
+    },
+    {
+      "place": "Malatya, Anatolia",
+      "lng": 38.36,
+      "lat": 38.42,
+      "year": 1212,
+      "endYear": 1223,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "In Seljuk Anatolia he advised the sultan by letter and raised a family at Malatya. He also took charge of a dead friend's son, Sadr al-Din al-Qunawi, who would carry his teaching on.",
+      "dateNote": "Only the letters are dated, to about 1212. When he settled in Malatya is not clear.",
+      "gap": "His movements between 1207 and 1212 are not followed here. The sources do not agree on them.",
+      "sources": [
+        {
+          "title": "Anqa Publishing, Ibn Arabi in the East",
+          "url": "https://anqa.co.uk/node/41"
+        },
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        },
+        {
+          "title": "Christian-Muslim Relations 600-1900, Ibn Arabi",
+          "url": "https://www.birmingham.ac.uk/documents/college-artslaw/cmr1900/cmr1900/ibn-arabi.pdf"
+        }
+      ]
+    },
+    {
+      "place": "Damascus",
+      "lng": 36.306,
+      "lat": 33.511,
+      "year": 1223,
+      "endYear": 1240,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He settled in Damascus, finished his longest work twice over, and died there. His tomb is still visited.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Ibn Arabi",
+          "url": "https://plato.stanford.edu/entries/ibn-arabi/"
+        },
+        {
+          "title": "Anqa Publishing, Ibn Arabi in the East",
+          "url": "https://anqa.co.uk/node/41"
+        },
+        {
+          "title": "Wikipedia, Ibn Arabi",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+        }
+      ]
+    }
+  ]
+}

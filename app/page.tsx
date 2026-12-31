@@ -7,6 +7,8 @@ import {
   borderSpan, freePortraits, heroFrames, publishedAtlases, publishedTours, tourCovers,
 } from '@/src/read/site'
 import Dial from '@/src/daily/Dial'
+import { livesOnRegion } from '@/src/read/lives'
+import Lives from '@/src/landing/Lives'
 import WorldPlate from '@/src/landing/WorldPlate'
 import { othersCount, pinsForYear, portraitStrip, startPack } from '@/src/landing/select'
 import ThemeToggle from '@/src/theme/ThemeToggle'
@@ -30,11 +32,10 @@ export const metadata: Metadata = {
  * it is. Anything that ships has to leave this list in the same change and
  * arrive somewhere clickable, or the page describes a real feature as unbuilt.
  */
-type ComingIcon = 'region' | 'tour' | 'life' | 'atlases'
+type ComingIcon = 'region' | 'tour' | 'atlases'
 
 const COMING: { title: string; hook: string; status: 'in-works' | 'planned'; icon: ComingIcon }[] = [
   { title: 'Build your own tour', hook: 'Pick the stops, write the story, share the link.', status: 'planned', icon: 'tour' },
-  { title: 'Follow a life', hook: "Trace one person's journey across the map, city by city.", status: 'planned', icon: 'life' },
   { title: 'New atlases', hook: 'Explorers, empires, inventions and languages.', status: 'planned', icon: 'atlases' },
   {
     title: 'More regions',
@@ -63,14 +64,6 @@ function ComingGlyph({ icon }: { icon: ComingIcon }) {
         <circle cx="6" cy="18" r="1.8" />
         <circle cx="18" cy="6" r="1.8" />
         <path d="M7.5 17c3-1 2-5 5-6s3.5-3 4-3.5" strokeDasharray="2 2" />
-      </>
-    ),
-    life: (
-      <>
-        <path d="M5 19c2-6 5-2 7-7s5-3 7-8" />
-        <circle cx="5" cy="19" r="1.4" />
-        <circle cx="12" cy="12" r="1.4" />
-        <circle cx="19" cy="4" r="1.4" />
       </>
     ),
     atlases: (
@@ -236,6 +229,10 @@ export default async function Home() {
     .map(async (region) => {
       portraitsByRegion.set(region.slug, await freePortraits(region.slug))
     }))
+
+  // From the same first region as the hero. A closer plate offers fewer of the
+  // same journeys, so listing it as well would only repeat a name.
+  const lives = first ? await livesOnRegion(first.slug) : []
 
   const start = first ? startPack(first.packs, firstPortraits) : undefined
   const otherPacks = first?.packs.filter((pack) => pack.slug !== start?.slug) ?? []
@@ -424,6 +421,8 @@ export default async function Home() {
             </Link>
           </section>
         )}
+
+        {first && <Lives region={first.slug} lives={lives} />}
 
         <section className="section section--coming" aria-labelledby="coming-title">
           <div className="section__head">

@@ -49,9 +49,11 @@ export const GAP = 16
  *
  * Below this the reserves give way in proportion. A window narrow enough to
  * need it has overlays over its subject either way; this keeps camera maths
- * from dividing by a negative area.
+ * from dividing by a negative area. The height is about what a phone has left
+ * between the header and an open sheet: any more, and the reserves give way
+ * there and let a subject slide under the sheet.
  */
-export const MIN_SAFE: Viewport = { width: 240, height: 180 }
+export const MIN_SAFE: Viewport = { width: 240, height: 120 }
 
 export function insetsFor(viewport: Viewport, regions: Regions, gap = GAP): Insets {
   const top = regions.top?.length ? Math.max(...regions.top.map((r) => r.bottom)) + gap : 0

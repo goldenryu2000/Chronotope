@@ -1,0 +1,228 @@
+{
+  "pack": "philosophy",
+  "entity": "adi-shankara",
+  "span": {
+    "start": 788,
+    "end": 820
+  },
+  "note": "There is no dependable record of Shankara's life outside his own writings. This is the journey told by biographies composed several centuries after him, which disagree with one another. Read it as a story told about him, and not as a record.",
+  "stages": [
+    {
+      "place": "Kalady, Kerala",
+      "lng": 76.44,
+      "lat": 10.17,
+      "year": 788,
+      "dating": "about",
+      "certainty": "traditional",
+      "text": "Most of the biographies have him born at Kalady, on a river in Kerala. A few name Chidambaram instead.",
+      "dateNote": "The traditional dates are 788 to 820. Many scholars now place him earlier, around 700 to 750.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Shankara",
+          "url": "https://plato.stanford.edu/entries/shankara/"
+        },
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Advaita Vedanta Library, the Shankara biographies compared",
+          "url": "https://advaita-vedanta.org/avhp/sankara-vijayam.html"
+        }
+      ]
+    },
+    {
+      "place": "Banks of the Narmada",
+      "today": "Omkareshwar, Madhya Pradesh",
+      "lng": 76.15,
+      "lat": 22.245,
+      "year": 788,
+      "endYear": 800,
+      "dating": "undated",
+      "certainty": "traditional",
+      "text": "Still a boy, he walked north and found his teacher Govinda living in a cave by the river. Some texts place it at Omkareshwar.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Wikipedia, Adi Shankara",
+          "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+        }
+      ]
+    },
+    {
+      "place": "Varanasi",
+      "lng": 83.01,
+      "lat": 25.31,
+      "year": 788,
+      "endYear": 800,
+      "dating": "undated",
+      "certainty": "traditional",
+      "text": "Govinda sent him to Varanasi to teach. Here he gained his first disciple, later called Padmapada.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Wikipedia, Adi Shankara",
+          "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+        }
+      ]
+    },
+    {
+      "place": "Badrinath, Himalaya",
+      "lng": 79.494,
+      "lat": 30.744,
+      "year": 800,
+      "dating": "about",
+      "certainty": "traditional",
+      "text": "In the mountains, at the age of twelve by this telling, he wrote his commentaries on the great texts of Vedanta.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        }
+      ]
+    },
+    {
+      "place": "Prayaga",
+      "today": "Prayagraj, Uttar Pradesh",
+      "lng": 81.88,
+      "lat": 25.43,
+      "year": 800,
+      "endYear": 820,
+      "dating": "undated",
+      "certainty": "traditional",
+      "text": "Where the Ganges meets the Yamuna he met the ritualist Kumarila, and went on from there to debate Mandana Mishra. The contest is the best known scene of the story.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Wikipedia, Adi Shankara",
+          "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+        }
+      ]
+    },
+    {
+      "place": "Sringeri",
+      "lng": 75.25,
+      "lat": 13.42,
+      "year": 800,
+      "endYear": 820,
+      "dating": "undated",
+      "certainty": "disputed",
+      "text": "Tradition has him found a temple and a monastery here. The scholar Paul Hacker found no trace of his monasteries before the fourteenth century, and thought they might have begun then.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Advaita Vedanta Library, the Shankara biographies compared",
+          "url": "https://advaita-vedanta.org/avhp/sankara-vijayam.html"
+        },
+        {
+          "title": "Wikipedia, Adi Shankara",
+          "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+        }
+      ]
+    },
+    {
+      "place": "Puri",
+      "lng": 85.83,
+      "lat": 19.8,
+      "year": 800,
+      "endYear": 820,
+      "dating": "undated",
+      "certainty": "disputed",
+      "text": "One of four monasteries he is said to have set at the corners of India. This is the eastern one, and it raises the same doubts as Sringeri.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Advaita Vedanta Library, the Shankara biographies compared",
+          "url": "https://advaita-vedanta.org/avhp/sankara-vijayam.html"
+        },
+        {
+          "title": "Wikipedia, Adi Shankara",
+          "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+        }
+      ]
+    },
+    {
+      "place": "Dvaraka",
+      "today": "Dwarka, Gujarat",
+      "lng": 68.97,
+      "lat": 22.24,
+      "year": 800,
+      "endYear": 820,
+      "dating": "undated",
+      "certainty": "disputed",
+      "text": "The western monastery, on the Arabian Sea. One of the older biographies mentions monasteries without saying there were four.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Advaita Vedanta Library, the Shankara biographies compared",
+          "url": "https://advaita-vedanta.org/avhp/sankara-vijayam.html"
+        },
+        {
+          "title": "Wikipedia, Adi Shankara",
+          "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+        }
+      ]
+    },
+    {
+      "place": "Sharada temple, Kashmir",
+      "lng": 74.19,
+      "lat": 34.79,
+      "year": 800,
+      "endYear": 820,
+      "dating": "undated",
+      "certainty": "disputed",
+      "text": "He is said to have won the right here to sit on the Throne of Omniscience. Other biographies place the throne at Kanchipuram.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Advaita Vedanta Library, the Shankara biographies compared",
+          "url": "https://advaita-vedanta.org/avhp/sankara-vijayam.html"
+        }
+      ]
+    },
+    {
+      "place": "Kedarnath, Himalaya",
+      "lng": 79.067,
+      "lat": 30.735,
+      "year": 820,
+      "dating": "about",
+      "certainty": "disputed",
+      "text": "By this account he vanished into the mountains at thirty-two. Rival accounts end his life at Kanchipuram, or at Thrissur in Kerala.",
+      "sources": [
+        {
+          "title": "Sringeri monastery, abridged Madhaviya",
+          "url": "https://sringeri.net/history/sri-adi-shankaracharya/biography/abridged-madhaviya-shankara-digvijayam"
+        },
+        {
+          "title": "Advaita Vedanta Library, the Shankara biographies compared",
+          "url": "https://advaita-vedanta.org/avhp/sankara-vijayam.html"
+        },
+        {
+          "title": "Wikipedia, Adi Shankara",
+          "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "pack": "philosophy",
+  "entity": "plato",
+  "span": {
+    "start": -428,
+    "end": -348
+  },
+  "note": "The three voyages to Syracuse rest mostly on the Seventh Letter, written in Plato's name. Scholars still argue over whether he wrote it, though many accept the events it describes.",
+  "stages": [
+    {
+      "place": "Athens",
+      "lng": 23.73,
+      "lat": 37.98,
+      "year": -428,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Born into a wealthy Athenian family with a hand in politics. As a young man he became a follower of Socrates.",
+      "dateNote": "Ancient writers imply birth years from about 431 to 427 BCE.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        }
+      ]
+    },
+    {
+      "place": "Megara",
+      "lng": 23.345,
+      "lat": 37.996,
+      "year": -399,
+      "certainty": "traditional",
+      "text": "After Athens put Socrates to death, Plato and other followers are said to have withdrawn to the philosopher Euclides in nearby Megara.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 3",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_III"
+        }
+      ]
+    },
+    {
+      "place": "Heliopolis, Egypt",
+      "today": "Cairo",
+      "lng": 31.31,
+      "lat": 30.13,
+      "year": -399,
+      "endYear": -388,
+      "dating": "undated",
+      "certainty": "disputed",
+      "text": "Later writers send him on to Cyrene and Egypt, and centuries afterwards a house at Heliopolis was shown to visitors as his. Plato never says that he went.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        },
+        {
+          "title": "Diogenes Laertius, Lives, book 3",
+          "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_III"
+        }
+      ]
+    },
+    {
+      "place": "Taras, southern Italy",
+      "today": "Taranto",
+      "lng": 17.23,
+      "lat": 40.47,
+      "year": -388,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "At about forty he sailed west. In the Greek cities of Italy he met Archytas, a mathematician and statesman who became a lasting friend.",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Archytas",
+          "url": "https://plato.stanford.edu/entries/archytas/"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        }
+      ]
+    },
+    {
+      "place": "Syracuse, Sicily",
+      "lng": 15.29,
+      "lat": 37.06,
+      "year": -387,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "At the court of the tyrant Dionysius he won a devoted pupil in Dion, the ruler's brother-in-law. A later tale that Dionysius had him sold into slavery is doubtful.",
+      "dateNote": "The first voyage is put in 388 or 387 BCE.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        },
+        {
+          "title": "Livius, Plato on Sicily",
+          "url": "https://livius.org/sources/content/plato/letter-7/plato-on-sicily"
+        }
+      ]
+    },
+    {
+      "place": "The Academy, Athens",
+      "lng": 23.708,
+      "lat": 37.992,
+      "year": -387,
+      "endYear": -367,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Home again, he began teaching beside a grove outside the city walls. The school took its name, the Academy, from the hero of the place.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        },
+        {
+          "title": "MacTutor, Plato",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Plato/"
+        }
+      ]
+    },
+    {
+      "place": "Syracuse, Sicily",
+      "lng": 15.29,
+      "lat": 37.06,
+      "year": -367,
+      "certainty": "attested",
+      "text": "Dion persuaded him to come back and make a philosopher of the new ruler, Dionysius the Younger. Within months Dion was banished and Plato could not leave.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Archytas",
+          "url": "https://plato.stanford.edu/entries/archytas/"
+        }
+      ]
+    },
+    {
+      "place": "The Academy, Athens",
+      "lng": 23.708,
+      "lat": 37.992,
+      "year": -365,
+      "endYear": -361,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "Allowed to go, he returned to the Academy, where the exiled Dion joined him.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        }
+      ]
+    },
+    {
+      "place": "Syracuse, Sicily",
+      "lng": 15.29,
+      "lat": 37.06,
+      "year": -361,
+      "endYear": -360,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He went a third time, partly for Dion's sake, and was held again. Archytas sent a ship from Italy to bring him out.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy, Archytas",
+          "url": "https://plato.stanford.edu/entries/archytas/"
+        }
+      ]
+    },
+    {
+      "place": "The Academy, Athens",
+      "lng": 23.708,
+      "lat": 37.992,
+      "year": -360,
+      "endYear": -348,
+      "dating": "about",
+      "certainty": "attested",
+      "text": "He gave up on Sicily and stayed in Athens, teaching and writing until he died, aged about eighty.",
+      "dateNote": "His death is put in 348 or 347 BCE.",
+      "sources": [
+        {
+          "title": "Internet Encyclopedia of Philosophy, Plato",
+          "url": "https://iep.utm.edu/plato/"
+        }
+      ]
+    }
+  ]
+}
