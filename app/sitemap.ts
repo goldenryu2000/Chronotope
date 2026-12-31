@@ -1,15 +1,11 @@
 import type { MetadataRoute } from 'next'
-import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { SITE_URL } from '@/src/lib/site'
 import { publishedAtlases, type AtlasIndexRegion } from '@/src/read/atlasIndex'
 import { publishedTours } from '@/src/read/currentTour'
 import { entityPages } from '@/src/read/entityPages'
 
-/**
- * Regenerated at most every five minutes (ISR), like the pages it lists. A
- * publish shows up here on the same clock it shows up on the landing page.
- */
-export const revalidate = 300
+/** Written at build, from the same rows and at the same moment as the pages it lists. */
+export const dynamic = 'force-static'
 
 /** A region and every plate drawn inside it, flattened. */
 function allRegions(regions: AtlasIndexRegion[]): AtlasIndexRegion[] {
@@ -50,17 +46,10 @@ async function pages(): Promise<MetadataRoute.Sitemap> {
   return paths.map((path) => ({ url: `${SITE_URL}${path}` }))
 }
 
+/**
+ * No fallback when the database is away: the pages in the same build need it
+ * too, so the build is already failing and the last deploy stays up.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const home = { url: `${SITE_URL}/` }
-  try {
-    return [home, ...(await pages())]
-  } catch (error) {
-    // At build the database may not be reachable, and a sitemap is not worth
-    // failing a deploy over: ship the home page alone and let the first
-    // revalidation fill the rest in. At runtime, throw, so ISR keeps serving
-    // the last good copy instead of replacing it with a stub.
-    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw error
-    console.warn('sitemap: database unreachable at build, listing the home page only')
-    return [home]
-  }
+  return [{ url: `${SITE_URL}/` }, ...(await pages())]
 }

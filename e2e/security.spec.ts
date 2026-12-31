@@ -50,6 +50,7 @@ for (const path of [
   '/world/philosophy/Laozi',
   "/world/philosophy'--",
   '/world/tours/not%20a%20tour',
+  '/world/tours/gods-grew-quiet/99',
 ]) {
   test(`${path} is a 404, not a 500`, async ({ page }) => {
     const response = await page.goto(path)

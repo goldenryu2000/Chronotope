@@ -115,10 +115,10 @@ A few things about that sequence that are easy to misread:
   of is refused outright, naming the layer. It runs before `publish-all` for a
   second reason, that a lit stop is validated against the *published* layer to
   check the route actually draws in the year the stop sits in.
-- `scripts/seed-tours.ts` reads the six guided tours in `data/tours/` into the
+- `scripts/seed-tours.ts` reads the seven guided tours in `data/tours/` into the
   database. It runs *before* `publish-all` because that script publishes packs
   and then tours, and a tour is validated against published packs: seeding
-  afterwards would leave six tours in the database with no artifact behind them
+  afterwards would leave seven tours in the database with no artifact behind them
   and `/world/tours` empty with nothing to say why.
 - `scripts/publish-all.ts` renders every region and every pack
   into content-hashed JSON files under `public/artifacts/` (gitignored —
@@ -179,7 +179,7 @@ A few things about that sequence that are easy to misread:
 
 A tour is an ordered walk through views of one region's map: each stop names a
 pack, a year, someone to select and where to put the camera, and carries the
-prose read over it. The six that ship live in `data/tours/`, are seeded into
+prose read over it. The seven that ship live in `data/tours/`, are seeded into
 Postgres by `scripts/seed-tours.ts`, and are published as content-hashed
 artifacts exactly the way packs are. `/world/tours` lists them; a single stop
 is `/world/tours/gods-grew-quiet/5`, which is a real address that reloads and
@@ -356,25 +356,21 @@ Two things worth knowing before writing one:
 ## The read path is not the write path
 
 Import and publish write to Postgres and then to storage. The *browser*
-never queries Postgres: `GET /world/philosophy` resolves the pack's current
-published version on the server — a database read, as is the tab title — and
-the browser then fetches that one JSON artifact and nothing else.
-
-Entity pages (`/world/philosophy/laozi`) do not follow that path at all.
-They query Postgres directly, and they are **prerendered at build time**, not
-per request: `generateStaticParams` in
-`app/[region]/[pack]/[entity]/page.tsx` enumerates every (region, pack,
-entity) triple and Next builds a static page for each.
+never queries Postgres, and in production neither does the server: every page
+is rendered at build, from the database as it stood then, and served as a file.
+`src/read/publishedPages.ts` lists the addresses, and any other address is a
+404 decided without a query. An atlas page carries the URL of its pack's
+published artifact, and the browser fetches that one JSON file.
 
 Two consequences worth stating plainly:
 
-- **Entity pages go stale.** Content imported or edited after a build does
-  not reach them until the next `npm run build`. The atlas does not have this
-  problem — it re-resolves the current version on every request.
-- **They bypass the artifact.** An entity page can therefore show something
-  the published pack does not, if the database has moved on since the last
-  `publish-all`. Unifying the two is M3 work, once there is an authoring UI
-  that can actually cause the divergence.
+- **A publish needs a deploy.** Content imported or published after a build
+  does not reach any page until the next one. `make deploy-data` triggers it.
+  In `next dev` pages are rendered per request, so a refresh is enough.
+- **Entity pages bypass the artifact.** They read rows, not the published JSON,
+  so one can show something the published pack does not if the database has
+  moved on since the last `publish-all`. Unifying the two is M3 work, once
+  there is an authoring UI that can actually cause the divergence.
 
 **Why server rendering, proven, not asserted:** the whole reason Next.js is
 in this stack rather than a plain SPA is that entity pages need to exist for
@@ -486,9 +482,11 @@ and Cloudflare R2 for artifacts and tile archives on `assets.<domain>`.
   builds and uploads tiles, publishes to R2 and triggers a redeploy, reading
   `.env.deploy` through `ENV_FILE`. `make deploy-role` creates or rotates the
   read-only role. `.env.example` lists every variable and where it lives.
-- **Pages are cached.** The landing, atlas and tour pages revalidate every five
-  minutes; entity pages refresh on redeploy. This is what keeps Neon's free
-  compute from being spent by traffic.
+- **Pages are files.** Every page is rendered at build and nothing queries
+  Neon to serve a visitor, so the site stays up when the database is asleep,
+  over its quota or gone, and traffic cannot spend its compute. A publish shows
+  up on the deploy `make deploy-data` triggers. A build does need the database;
+  if it is unreachable the build fails and the previous deploy stays live.
 - **Headers.** `next.config.ts` sends a CSP and hardening headers on every
   response, and refuses to build on Vercel with a production variable missing.
 

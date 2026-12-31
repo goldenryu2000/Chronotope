@@ -116,7 +116,11 @@ const loadEntity = cache(async (
  * are not hardcoded to "world" — the query walks whatever is in the regions
  * table, so a second region would get its own 300 pages without this file
  * changing.
+ *
+ * Nothing else renders: see `src/read/publishedPages.ts`.
  */
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   // Only the triples whose region actually contains the entity; see
   // `entityPages` for why this is not a cross product. The sitemap lists the

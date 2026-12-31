@@ -8,22 +8,18 @@ import { db } from '@/src/db/client'
 import { regions } from '@/src/db/schema'
 import { openGraph } from '@/src/lib/site'
 import { toursOnRegion } from '@/src/read/currentTour'
+import { tourIndexPages } from '@/src/read/publishedPages'
 import './tours.css'
 
 /**
- * Cached per URL for five minutes (ISR). A publish moves the version pointer,
- * and the old artifact stays in the bucket, so a page that is a few minutes
- * stale still loads.
+ * Rendered at build, all of them, and never again until the next deploy. An
+ * address the build did not list is a 404 that costs no query. See
+ * `src/read/publishedPages.ts` for why production does not read Postgres.
  */
-export const revalidate = 300
+export const dynamicParams = false
 
-/**
- * Nothing is rendered at build. The empty list is what makes Next cache these
- * pages on first visit: with `revalidate` alone, a route with dynamic segments
- * stays dynamic. See generate-static-params.md, "All paths at runtime".
- */
 export async function generateStaticParams() {
-  return []
+  return tourIndexPages()
 }
 
 const loadRegion = cache(async (slug: string) => {

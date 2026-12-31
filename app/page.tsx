@@ -12,15 +12,11 @@ import '@/src/theme/register.css'
 import './page.css'
 
 /**
- * Rendered at most once every five minutes, not once per visit.
- *
- * This page used to be `force-dynamic` so a newly imported pack would appear
- * without a rebuild. In production that made every visit several PostGIS
- * queries, and anyone reloading in a loop could spend Neon's monthly compute
- * and take the site down. Five minutes of staleness keeps the original point:
- * a publish still shows up without a deploy.
+ * Rendered at build and served as a file. `make deploy-data` ends by
+ * triggering a deploy, which is what puts a new pack on this page; see
+ * `src/read/publishedPages.ts` for why nothing reads Postgres per visit.
  */
-export const revalidate = 300
+export const dynamic = 'force-static'
 
 /** Only the canonical here. The title and share card come from the layout. */
 export const metadata: Metadata = {

@@ -7,13 +7,12 @@ const HOOK_PREFIX = 'https://api.vercel.com/v1/integrations/deploy/'
 /**
  * Rebuild production after a publish.
  *
- * Entity pages are prerendered at build, so new or edited figures are not
- * visible until the next deploy. ISR pages catch up within five minutes on
- * their own. The hook URL is a secret: anyone holding it can trigger builds.
+ * Every page is prerendered at build and nothing reads Postgres afterwards, so
+ * a publish is not visible until the next deploy. The hook URL is a secret: anyone holding it can trigger builds.
  */
 export async function triggerDeploy(url: string | undefined, fetcher: typeof fetch = fetch): Promise<boolean> {
   if (!url) {
-    console.log('VERCEL_DEPLOY_HOOK_URL is not set. Redeploy from the Vercel dashboard to refresh entity pages.')
+    console.log('VERCEL_DEPLOY_HOOK_URL is not set. Redeploy from the Vercel dashboard to show what was published.')
     return false
   }
   if (!url.startsWith(HOOK_PREFIX)) {
