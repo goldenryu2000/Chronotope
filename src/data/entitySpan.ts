@@ -12,12 +12,15 @@ import type { Entity } from './schemas'
 /** Years over which a pin fades in and out at the edges of its span. */
 export const FADE_YEARS = 15
 
-export interface ActiveEntity extends Entity {
+/** The years the map shows something, which is all the arithmetic below reads. */
+export interface ActiveSpan {
   /** First year the map shows them, after the pack's activeOffset. */
   from: number
   /** Last year the map shows them. */
   to: number
 }
+
+export interface ActiveEntity extends Entity, ActiveSpan {}
 
 /**
  * Applies the pack's offset to an entity's raw span.
@@ -27,13 +30,15 @@ export interface ActiveEntity extends Entity {
  * an idea. Packs whose spans already mean "attested" set the offset to 0,
  * because there is no equivalent of growing up.
  */
-export function withActiveSpan(entity: Entity, offset: number): ActiveEntity {
+export function withActiveSpan<T extends { start: number; end: number }>(
+  entity: T, offset: number,
+): T & ActiveSpan {
   const length = entity.end - entity.start
   const from = length > offset ? entity.start + offset : entity.start
   return { ...entity, from, to: entity.end }
 }
 
-export function isActive(entity: ActiveEntity, year: number): boolean {
+export function isActive(entity: ActiveSpan, year: number): boolean {
   return year >= entity.from && year <= entity.to
 }
 
@@ -42,7 +47,7 @@ export function isActive(entity: ActiveEntity, year: number): boolean {
  * span, tapering at both ends so scrubbing feels continuous rather than like
  * things snapping in and out of existence.
  */
-export function presence(entity: ActiveEntity, year: number): number {
+export function presence(entity: ActiveSpan, year: number): number {
   const edge = Math.min(year - entity.from, entity.to - year)
   if (edge < 0) return 0
   return Math.min(1, edge / FADE_YEARS)
@@ -85,7 +90,7 @@ export function nearestInTime(
 }
 
 /** A year at which the entity is comfortably on the map, not at a fade edge. */
-export function midSpan(entity: ActiveEntity): number {
+export function midSpan(entity: ActiveSpan): number {
   return Math.round((entity.from + entity.to) / 2)
 }
 

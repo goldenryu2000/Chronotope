@@ -19,6 +19,8 @@ import PackSwitcher from './PackSwitcher'
 import RegionMenu from './RegionMenu'
 import DetailPanel from '../panel/DetailPanel'
 import EmptyState from '../panel/EmptyState'
+import SearchButton from '../search/SearchButton'
+import SearchPanel from '../search/SearchPanel'
 import { useAtlas } from '../state/store'
 import { applyTheme, isThemeId, loadTheme, type ThemeId } from '../theme/themes'
 import ThemeToggle from '../theme/ThemeToggle'
@@ -579,6 +581,12 @@ export function Atlas({
     return parent ? { title: parent.title, href: plateHref(parent, active) } : null
   }, [plates, regionSlug, active])
 
+  // Search. Not during a tour, for the reasons `SearchPanel` gives.
+  const [searching, setSearching] = useState(false)
+  const searchButton = useRef<HTMLButtonElement>(null)
+  const openSearch = useCallback(() => setSearching(true), [])
+  const closeSearch = useCallback(() => setSearching(false), [])
+
   const root = useRef<HTMLDivElement>(null)
   useLayoutVars(root)
 
@@ -668,6 +676,15 @@ export function Atlas({
       </nav>
 
       <div className="atlas__chrome" data-layout="top" data-layout-corner="">
+        {!children && region && scale && (
+          <SearchButton
+            open={searching}
+            onToggle={() => setSearching((value) => !value)}
+            onOpen={openSearch}
+            button={searchButton}
+          />
+        )}
+
         <LayerMenu layers={layers} />
 
         {/*
@@ -680,7 +697,7 @@ export function Atlas({
           */}
         {!children && (
           <Link className="atlas__tours" href={`/${regionSlug}/tours`}>
-            Guided tours
+            <span className="atlas__tours-word">Guided </span>tours
           </Link>
         )}
 
@@ -694,11 +711,23 @@ export function Atlas({
         * The two columns. Fixed slots rather than free-floating cards, so the
         * tour card and the panel can never grow into each other or into the
         * dock, and a camera move can reserve a column before its content has
-        * rendered. Each holds one thing: the left the tour, the right the
+        * rendered. Each holds one thing: the left the tour or search, the right the
         * figure (or the layer menu, which the panel steps aside for).
         */}
       <div className="atlas__column atlas__column--left" data-layout="left">
         {children}
+        {!children && searching && region && scale && (
+          <SearchPanel
+            region={region}
+            reach={scale}
+            packs={packs}
+            activePack={active}
+            layers={layers}
+            button={searchButton}
+            onClose={closeSearch}
+            onLeave={enterPlate}
+          />
+        )}
       </div>
 
       <div className="atlas__column atlas__column--right" data-layout="right">

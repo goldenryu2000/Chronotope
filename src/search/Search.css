@@ -1,0 +1,195 @@
+/*
+ * The control, in the pill its neighbours in the chrome wear, and the panel it
+ * opens in the left column, in the box the tour card and the figure's panel
+ * wear there.
+ */
+.search-button {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 2rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.search-button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.search-button:hover,
+.search-button[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--rule));
+  color: var(--ink);
+}
+
+.search-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The shell does not scroll, the list inside it does, so the field stays put. */
+.search {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface-raised);
+  box-shadow: 0 4px 28px rgb(0 0 0 / 16%);
+  font-family: var(--font-ui);
+}
+
+.search__field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+.search__field:focus-within {
+  border-bottom-color: var(--accent);
+}
+
+/* 1rem, not less: iOS zooms the whole page into a field any smaller. */
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 0 0.8rem 1rem;
+  border: 0;
+  outline: none;
+  background: none;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.search__input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.search__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.search__close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.search__close:hover {
+  color: var(--ink);
+}
+
+.search__close:focus-visible,
+.search__back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.search__heading {
+  display: flex;
+  flex: none;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.6rem 1rem 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.search__status {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+
+.search__back {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.search__list {
+  min-height: 0;
+  padding: 0 0 0.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.search__option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.7rem;
+  align-items: baseline;
+  padding: 0.5rem 1rem;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+/* A rule as well as a tint: in Slate the tint alone is hard to make out. */
+.search__option[aria-selected='true'] {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.search__title {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.search__label {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.search__detail {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/*
+ * A phone's columns are sheets standing on the dock, which is where its
+ * keyboard comes up. Search hangs from the title instead, and since the two
+ * sheets are then one above the other, the figure's steps aside for it.
+ */
+@media (width <= 34rem) {
+  .atlas__column--left:has(> .search) {
+    top: calc(var(--top-inset) + 0.5rem);
+    max-height: none;
+  }
+
+  .atlas:has(.search) .atlas__column--right {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;
+  }
+}

@@ -448,3 +448,58 @@ export const LayerSchema = z
 
 export type LayerKind = z.infer<typeof LayerKindSchema>
 export type Layer = z.infer<typeof LayerSchema>
+
+/**
+ * What the atlas's search looks through, one document per region.
+ *
+ * Served by `app/[region]/search.json/route.ts` and read by a browser the
+ * first time a reader opens search. Every string and list is bounded, unlike
+ * the artifacts above, because this one is walked on each keystroke: a
+ * document that has gone wrong should be refused once, not searched slowly.
+ *
+ * Deliberately thin. No blurbs, ideas or pictures: choosing a figure fetches
+ * their pack, which has all three. Layers carry only the rectangle they are
+ * drawn in, since the page already holds their names and years.
+ */
+const Label = z.string().min(1).max(200)
+
+export const SearchIndexSchema = z.object({
+  packs: z
+    .array(
+      z.object({
+        slug: Slug,
+        title: Label,
+        activeOffset: z.number().int().min(0).max(1000),
+        /** The years this pack can show on this region, which both have a say in. */
+        range: z.object({ start: Year, end: Year }),
+        traditions: z.array(z.object({ slug: Slug, label: Label, area: Label })).max(1000),
+        figures: z
+          .array(
+            z.object({
+              slug: Slug,
+              name: Label,
+              /** Another name they are looked up by, where it is a different word. */
+              aka: Label.optional(),
+              start: Year,
+              end: Year,
+              fuzzy: z.literal(true).optional(),
+              lng: z.number().min(-180).max(180),
+              lat: z.number().min(-90).max(90),
+              place: Label,
+              /** Positions in this pack's `traditions`. */
+              traditions: z.array(z.number().int().min(0)).max(50),
+            }),
+          )
+          .max(10_000),
+      }),
+    )
+    .max(100),
+  tours: z
+    .array(z.object({ slug: Slug, title: Label, subtitle: Label, stops: z.number().int().positive() }))
+    .max(1000),
+  layers: z
+    .array(z.object({ slug: Slug, extent: z.tuple([z.number(), z.number(), z.number(), z.number()]) }))
+    .max(1000),
+})
+
+export type SearchIndex = z.infer<typeof SearchIndexSchema>

@@ -31,20 +31,44 @@ function column(side: 'left' | 'right', forced: boolean | undefined): Rect | nul
   const slot = document.querySelector(`[data-layout="${side}"]`)
   if (!slot) return null
   const held = slot.childElementCount > 0 && getComputedStyle(slot).visibility !== 'hidden'
-  return (forced ?? held) ? box(slot) : null
+  if (!(forced ?? held)) return null
+  if (slot.getBoundingClientRect().width < window.innerWidth * SHEET_SHARE) return box(slot)
+
+  // Empty, a sheet has no height yet; its limit is what it may grow to.
+  const r = slot.getBoundingClientRect()
+  const limit = Number.parseFloat(getComputedStyle(slot).maxHeight)
+  const height = r.height > 0 || !Number.isFinite(limit) ? r.height : limit
+  return { left: r.left, top: r.bottom - height, right: r.right, bottom: r.bottom }
 }
+
+/**
+ * How much of the screen's width makes a column a sheet.
+ *
+ * On a phone the columns stand on the dock instead of beside the map
+ * (Atlas.css), so what one takes from the map is height. Counted as a side it
+ * reserved the whole width and none of the height it covers, and every figure
+ * a view opened landed underneath it.
+ */
+const SHEET_SHARE = 0.75
+
+const isSheet = (rect: Rect | null) =>
+  rect !== null && rect.right - rect.left >= window.innerWidth * SHEET_SHARE
 
 export function measureInsets(occupancy: Occupancy = {}): { viewport: Viewport; insets: Insets } {
   const viewport = { width: window.innerWidth, height: window.innerHeight }
   const present = (rects: (Rect | null)[]) => rects.filter((r): r is Rect => r !== null)
 
+  const left = column('left', occupancy.left)
+  const right = column('right', occupancy.right)
+
   const insets = insetsFor(viewport, {
     top: present([...document.querySelectorAll('[data-layout="top"]')].map(box)),
-    left: column('left', occupancy.left),
-    right: column('right', occupancy.right),
-    bottom: present(
-      [...document.querySelectorAll('[data-layout="bottom"] > *')].map(box),
-    ),
+    left: isSheet(left) ? null : left,
+    right: isSheet(right) ? null : right,
+    bottom: present([
+      ...[...document.querySelectorAll('[data-layout="bottom"] > *')].map(box),
+      ...[left, right].filter(isSheet),
+    ]),
   })
 
   return { viewport, insets }

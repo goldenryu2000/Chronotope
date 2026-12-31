@@ -242,6 +242,24 @@ a reader lights it, not before.
   layer that belongs to a reader, and refuses a leg that crosses the
   antimeridian, which the atlas would draw the long way round the world.
 
+## Search
+
+`/` or Ctrl/Cmd+K on any atlas opens a search over everything on that plate:
+figures in every pack, places, traditions, tours, layers, and years typed as
+text. Choosing one is an `AtlasView`, the same thing a tour stop is, so a
+cross-pack jump takes the road a cross-pack stop does.
+
+- **The index is a page.** `/<region>/search.json` is rendered at build from
+  the same rows the atlas opens (`src/read/searchIndex.ts`), about 12 KB
+  gzipped for the world, and fetched the first time a reader opens search. A
+  new figure is findable on the deploy after its publish.
+- **Matching is plain text comparison** (`src/search/match.ts`): marks and case
+  are ignored, and a misspelling is forgiven only when nothing matches as
+  typed. Figures are also found by their Wikipedia article's title, which is
+  how Averroes finds Ibn Rushd.
+- **It stands down during a tour**, whose narration is about where its own stop
+  put the map.
+
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever
