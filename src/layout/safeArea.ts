@@ -74,6 +74,28 @@ function yield2(a: number, b: number, budget: number): [number, number] {
   return [a * scale, b * scale]
 }
 
+/** The least of a half worth framing into; below it the overlay's reserve gives way. */
+export const MIN_HALF = 120
+
+/**
+ * The clear area of one half of a split map.
+ *
+ * The divider is a harder edge than an overlay: a figure pushed under the panel
+ * is hidden, but one pushed over the divider is on another year's map, where
+ * they may never have lived. So the divider's reserve holds in full and the
+ * overlay on the far side yields when the half is too narrow for both.
+ */
+export function halve(
+  insets: Insets, viewport: Viewport, half: 'left' | 'right', divider: number, gap = GAP,
+): Insets {
+  if (half === 'left') {
+    const right = Math.max(insets.right, viewport.width - divider + gap)
+    return { ...insets, right, left: Math.min(insets.left, Math.max(0, viewport.width - right - MIN_HALF)) }
+  }
+  const left = Math.max(insets.left, divider + gap)
+  return { ...insets, left, right: Math.min(insets.right, Math.max(0, viewport.width - left - MIN_HALF)) }
+}
+
 /**
  * How far content must move to sit inside the clear area.
  *

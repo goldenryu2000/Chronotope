@@ -278,6 +278,25 @@ guesses, a clue after each, and a reveal that opens the atlas at that year.
   `src/read/dailyPuzzles.test.ts` checks every figure in the pool.
 - **Games are kept in localStorage** and sent nowhere.
 
+## Two years at once
+
+`Compare` on the timeline splits the map down the middle: one camera, one year
+on each side, and a divider to slide across them. `?year=1914&beside=1920` is
+the address of one. It lives in `src/compare/`.
+
+- **The timeline moves one side.** The store's `year` is still the only year it
+  knows; it belongs to the side in use, and pressing the other side, or its
+  year, swaps the two. The panel, the layers and the timeline never learn there
+  is a second map.
+- **The second map takes no gestures.** It is mounted inside the first one's
+  canvas container and clipped at the divider, so every touch reaches the map
+  that owns the camera and copying goes one way. Two live maps mirroring each
+  other cannot share a pinch with a finger on each side.
+- **The first offer is chosen from the archive.** A tile carries every year, so
+  the map already knows which later year changes something the reader is looking
+  at (`src/compare/suggest.ts`). Two years of one snapshot are called that,
+  rather than drawn as two identical halves with nothing said.
+
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever

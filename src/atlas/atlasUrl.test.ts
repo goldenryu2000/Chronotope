@@ -12,6 +12,13 @@ describe('readAtlasLink', () => {
     expect(readAtlasLink('?year=0')).toEqual({})
   })
 
+  it('reads the second year of a split map, as strictly as the first', () => {
+    expect(readAtlasLink('?year=1914&beside=1920')).toEqual({ year: 1914, beside: 1920 })
+    for (const bad of ['0', '1e3', '19.5', '9999999', ' 1920', '<b>', '']) {
+      expect(readAtlasLink(`?year=1914&beside=${encodeURIComponent(bad)}`)).toEqual({ year: 1914 })
+    }
+  })
+
   it('reads nothing from an empty address', () => {
     expect(readAtlasLink('')).toEqual({})
   })
@@ -25,6 +32,11 @@ describe('atlasHref', () => {
 
   it('writes a bare path when there is nothing to add', () => {
     expect(atlasHref('world', 'philosophy')).toBe('/world/philosophy')
+  })
+
+  it('writes both years of a split map, the left one first', () => {
+    expect(atlasHref('world', 'philosophy', { year: -1, beside: 1920, entity: 'plato' }))
+      .toBe('/world/philosophy?year=-1&beside=1920&entity=plato')
   })
 
   it('round-trips', () => {

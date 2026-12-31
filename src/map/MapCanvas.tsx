@@ -4,38 +4,28 @@ import {
   addProtocol,
   AttributionControl,
   Map as MapLibre,
-  type MapGeoJSONFeature,
   type MapLibreMap,
   NavigationControl,
 } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { Protocol } from 'pmtiles'
 import { useEffect, useRef, useState } from 'react'
-import type { FeatureCollection } from 'geojson'
-import { activeAt, type ActiveEntity } from '../data/entitySpan'
+import type { ActiveEntity } from '../data/entitySpan'
 import { CAMERA_PAD, cameraBounds, hasEdges, type BBox, type Viewport } from '../lib/bbox'
-import { LayerSchema } from '../data/schemas'
 import { configureMaplibreWorker } from '../lib/maplibre-worker'
 import { cameraDuration } from '../lib/motion'
 import { measureInsets } from '../layout/measure'
 import { extentOf, fitPlate, frame, GAP, type Insets } from '../layout/safeArea'
 import { Invitations, type Invite } from './invitation'
-import { addNeatline, repaintNeatline } from './neatline'
-import { EntityMarkers } from './entityMarkers'
-import { addLayerLine, layerLineId } from './layerPaint'
 import type { RegionLayer } from '../read/regionLayers'
 import type { ThemeId } from '../theme/themes'
 import { useAtlas } from '../state/store'
 import './MapCanvas.css'
-import { borderFilter, mappedYear, type BorderYears } from './borderFilter'
-import {
-  applyThemePaint,
-  BORDER_LAYER_IDS,
-  buildStyle,
-  FILL_LAYER_ID,
-  SOURCE_ID,
-  SOURCE_LAYER,
-} from './mapStyle'
+import { mappedYear, type BorderYears } from './borderFilter'
+import { buildStyle } from './mapStyle'
+import PlateNotes from './PlateNotes'
+import { sharedTiles } from './sharedTiles'
+import { usePlate, type PlateHalf } from './usePlate'
 
 // Turbopack does not rewrite `import.meta.url`, so maplibre-gl's own worker
 // resolution returns "" and `new Worker("")` silently loads the page itself —
@@ -57,19 +47,7 @@ configureMaplibreWorker()
  * `addProtocol` is global to maplibre-gl, so registering it twice would leak a
  * second cache; module scope runs once per page.
  */
-addProtocol('pmtiles', new Protocol().tile)
-
-/**
- * Whether a layer belongs on the map right now.
- *
- * One rule, asked from two places: the effect that reacts to a toggle, and the
- * fetch that resolves some time after it. Written once because the two must
- * never disagree — a layer added by a fetch that answered the older question
- * would light itself back up after the reader had put it out.
- */
-function isDrawn(layer: RegionLayer, year: number, lit: readonly string[]): boolean {
-  return lit.includes(layer.slug) && year >= layer.valid.start && year <= layer.valid.end
-}
+addProtocol('pmtiles', sharedTiles(new Protocol().tile))
 
 /** How far inside the clear area a framed pin sits, so its label fits too. */
 const PIN_CLEARANCE = GAP * 2
@@ -119,11 +97,6 @@ function plateCamera(
   return { ...fit, maxBounds: high[0] - low[0] >= 360 ? undefined : [low, high] }
 }
 
-interface Hovered {
-  name: string
-  subjectTo: string
-}
-
 /**
  * Where the camera starts and how far it may travel.
  *
@@ -148,7 +121,7 @@ export interface Camera {
   bounds: BBox
 }
 
-interface Props {
+interface Props extends PlateHalf {
   theme: ThemeId
   camera: Camera
   entities: readonly ActiveEntity[]
@@ -177,18 +150,20 @@ interface Props {
   invitations?: readonly Invite[]
   /** Where accepting one goes. The router's push, handed in. */
   onEnterPlate?: (href: string) => void
+  /** The year to draw, when the timeline is moving the other half of a split map. */
+  shownYear?: number
+  /** Handed the map once it can be asked things, and null when it is gone. */
+  onMap?: (map: MapLibreMap | null) => void
 }
 
 export default function MapCanvas({
   theme, camera, entities, tilesetUrl, borderYears, onReady, layers = [],
-  invitations = [], onEnterPlate,
+  invitations = [], onEnterPlate, shownYear, onMap, half, idle, onTouch, counterpart,
 }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<MapLibreMap | null>(null)
-  const markers = useRef<EntityMarkers | null>(null)
   const invites = useRef<Invitations | null>(null)
 
-  const hoveredFeature = useRef<string | number | null>(null)
   /** Whether the camera is still where the plate opened, untouched by reader or view. */
   const untouched = useRef(true)
   /** Whether the map has drawn once, which is when the curtain lifts. */
@@ -209,23 +184,14 @@ export default function MapCanvas({
   }, [onReady])
   const initialYears = useRef(borderYears)
 
-  const year = useAtlas((state) => state.year)
+  const timelineYear = useAtlas((state) => state.year)
+  const year = shownYear ?? timelineYear
   /** The year the style is built with. Later changes go through `setFilter`. */
   const openingYear = useRef(year)
-  const selectedId = useAtlas((state) => state.selectedId)
-  const select = useAtlas((state) => state.select)
   const focusPair = useAtlas((state) => state.focusPair)
   const focusOn = useAtlas((state) => state.focusOn)
-  const [hovered, setHovered] = useState<Hovered | null>(null)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  /**
-   * A layer that failed to load, kept apart from `error`.
-   *
-   * They used to share one slot, which rendered a missing route as "Could not
-   * load borders", naming the wrong thing: the borders were fine.
-   */
-  const [layerError, setLayerError] = useState<string | null>(null)
 
   // Create the map once. Everything after this mutates it in place.
   useEffect(() => {
@@ -233,7 +199,7 @@ export default function MapCanvas({
 
     const start = initialCamera.current
     // The dock may not have rendered yet; the fit is taken again once it has.
-    const { insets } = measureInsets()
+    const { insets } = measureInsets({ half: null })
     const opening = plateCamera(start, sizeOf(container.current), insets)
 
     const instance = new MapLibre({
@@ -326,7 +292,7 @@ export default function MapCanvas({
     if (!instance) return
 
     const apply = () => {
-      const { insets } = measureInsets()
+      const { insets } = measureInsets({ half: null })
       const bounds = plateCamera(initialCamera.current, sizeOf(container.current), insets).maxBounds
       instance.setMaxBounds(bounds ?? null)
     }
@@ -336,170 +302,16 @@ export default function MapCanvas({
     }
   }, [ready])
 
-  // Hover highlight. Bound once the style exists.
   useEffect(() => {
-    const instance = map.current
-    if (!instance || !ready) return
+    if (!ready) return
+    onMap?.(map.current)
+    return () => onMap?.(null)
+  }, [ready, onMap])
 
-    // Vector-tile feature state is addressed by source *and* source layer;
-    // omitting `sourceLayer` throws rather than silently missing, but only
-    // when a feature is actually hovered.
-    const featureRef = (id: string | number) =>
-      ({ source: SOURCE_ID, sourceLayer: SOURCE_LAYER, id })
-
-    const clear = () => {
-      const previous = hoveredFeature.current
-      if (previous !== null) {
-        instance.setFeatureState(featureRef(previous), { hover: false })
-        hoveredFeature.current = null
-      }
-      setHovered(null)
-      instance.getCanvas().style.cursor = ''
-    }
-
-    const onMove = (event: { features?: MapGeoJSONFeature[]; originalEvent: MouseEvent }) => {
-      // Pins, clusters and the cluster list live inside the map's container,
-      // so a pointer over them still reaches the map, which reports whatever
-      // country lies underneath. What is drawn on top should hide what is
-      // behind it: only the bare canvas highlights.
-      if (event.originalEvent.target !== instance.getCanvas()) {
-        clear()
-        return
-      }
-
-      const feature = event.features?.[0]
-      // Feature ids come from tippecanoe's `--use-attribute-for-id=fid`, which
-      // carries the boundary row's ordinal into the tiles. Without an id there
-      // is nothing to hang feature state on and the fill could not highlight.
-      if (!feature || feature.id === undefined) return
-
-      // Roughly 38% of upstream polygons carry no attributes at all — every
-      // field null, not just the name. There is nothing to say about them, so
-      // they neither highlight nor open a chip. Empty string, not null: MVT
-      // has no null, and the build writes `coalesce(..., '')`.
-      const props = feature.properties as { name?: string | null; subject_to?: string | null }
-      if (!props.name) {
-        clear()
-        return
-      }
-
-      const previous = hoveredFeature.current
-      if (previous === feature.id) return
-      if (previous !== null) instance.setFeatureState(featureRef(previous), { hover: false })
-
-      instance.setFeatureState(featureRef(feature.id), { hover: true })
-      hoveredFeature.current = feature.id
-
-      setHovered({ name: props.name, subjectTo: props.subject_to ?? '' })
-      instance.getCanvas().style.cursor = 'pointer'
-    }
-
-    instance.on('mousemove', FILL_LAYER_ID, onMove)
-    instance.on('mouseleave', FILL_LAYER_ID, clear)
-
-    // Leaving the map for a UI overlay never fires the per-layer mouseleave,
-    // which would otherwise strand the chip on screen.
-    instance.on('mouseout', clear)
-
-    return () => {
-      instance.off('mousemove', FILL_LAYER_ID, onMove)
-      instance.off('mouseleave', FILL_LAYER_ID, clear)
-      instance.off('mouseout', clear)
-    }
-  }, [ready])
-
-  /**
-   * A year change is a repaint.
-   *
-   * Every era is already in the archive, tagged with the interval it is valid
-   * for, so choosing a year is choosing a filter. No fetch, no debounce, no
-   * pair of slots cross-fading while the next file arrives — all of which this
-   * effect used to do, and all of which existed only because a year used to be
-   * a file. `e2e/atlas.spec.ts` holds the falsifiable form of that claim: it
-   * scrubs and asserts no request goes out.
-   */
-  useEffect(() => {
-    const instance = map.current
-    if (!instance || !ready) return
-
-    const filter = borderFilter(mappedYear(year, borderYears))
-    for (const id of BORDER_LAYER_IDS) instance.setFilter(id, filter)
-  }, [year, borderYears, ready])
-
-  const activeLayers = useAtlas((state) => state.activeLayers)
-  /** Which layers have had their geometry fetched and added, by slug. */
-  const addedLayers = useRef(new Set<string>())
-
-  /*
-   * A layer is drawn when the reader has lit it and the cursor is inside its
-   * years.
-   *
-   * Two conditions, not one, and the second is why a lit layer can be invisible:
-   * the Silk Road in 1900 is a claim nobody should be able to make by leaving a
-   * checkbox on. The menu says which it is rather than silently unchecking.
-   *
-   * Geometry is fetched the first time a layer is actually needed and kept
-   * afterwards. Removing the source on the way down would re-fetch on the next
-   * toggle, and a route already in memory is a few kilobytes.
-   */
-  useEffect(() => {
-    const instance = map.current
-    if (!instance || !ready) return
-
-    for (const layer of layers) {
-      const wanted = isDrawn(layer, year, activeLayers)
-
-      if (wanted && !addedLayers.current.has(layer.slug)) {
-        // Marked before the fetch resolves, so a second render while it is in
-        // flight does not start a second one.
-        addedLayers.current.add(layer.slug)
-        void (async () => {
-          try {
-            const response = await fetch(layer.artifactUrl)
-            if (!response.ok) throw new Error(`HTTP ${response.status}`)
-            const artifact = LayerSchema.parse(await response.json())
-            // The map, not the one this run captured: the effect that started
-            // the fetch may be several years out of date by now, and on unmount
-            // there is nothing left to add to.
-            const live = map.current
-            if (!live) return
-            addLayerLine(live, layer, artifact.features as FeatureCollection)
-            // Asked again rather than assumed. The reader can scrub the year or
-            // unlight the layer while its geometry is in flight, and the effect
-            // run that would have corrected it saw no layer to correct.
-            const state = useAtlas.getState()
-            live.setLayoutProperty(
-              layerLineId(layer.slug),
-              'visibility',
-              isDrawn(layer, state.year, state.activeLayers) ? 'visible' : 'none',
-            )
-            // A retry that worked clears the complaint the failure left.
-            setLayerError(null)
-          } catch (cause) {
-            // Forgotten, so lighting it again retries rather than doing nothing.
-            addedLayers.current.delete(layer.slug)
-            setLayerError(`${layer.name} (${(cause as Error).message})`)
-          }
-        })()
-        continue
-      }
-
-      if (instance.getLayer(layerLineId(layer.slug))) {
-        instance.setLayoutProperty(
-          layerLineId(layer.slug), 'visibility', wanted ? 'visible' : 'none',
-        )
-      }
-    }
-  }, [layers, activeLayers, year, ready])
-
-  // Restyle in place on theme change rather than reloading the style, which
-  // would drop the source and re-fetch every tile on screen.
-  useEffect(() => {
-    const instance = map.current
-    if (!instance || !ready) return
-    applyThemePaint(instance)
-    repaintNeatline(instance)
-  }, [theme, ready])
+  const { hovered, layerError } = usePlate(map, ready, {
+    theme, bounds: camera.bounds, entities, layers, borderYears, year,
+    half, idle, onTouch, counterpart,
+  })
 
   /*
    * The ways into the plates inside this one.
@@ -511,14 +323,6 @@ export default function MapCanvas({
   useEffect(() => {
     onEnterRef.current = onEnterPlate
   }, [onEnterPlate])
-
-  // The plate's own edge, added once the style exists. A plate that reaches
-  // all the way round draws none; see `addNeatline`.
-  useEffect(() => {
-    const instance = map.current
-    if (!instance || !ready) return
-    addNeatline(instance, initialCamera.current.bounds)
-  }, [ready])
 
   // The manager outlives what it offers. Recreating it whenever the list
   // changed identity -- which it does on every pack switch, since a
@@ -541,27 +345,6 @@ export default function MapCanvas({
     if (!ready) return
     invites.current?.update(invitations)
   }, [invitations, ready])
-
-  useEffect(() => {
-    const instance = map.current
-    if (!instance || !ready) return
-
-    const entityMarkers = new EntityMarkers(instance, select)
-    markers.current = entityMarkers
-
-    // Clicking bare map dismisses the panel; marker clicks stop propagation.
-    const onClick = () => {
-      select(null)
-      entityMarkers.collapse()
-    }
-    instance.on('click', onClick)
-
-    return () => {
-      instance.off('click', onClick)
-      entityMarkers.destroy()
-      markers.current = null
-    }
-  }, [ready, select])
 
   /**
    * Frame two entities together when a contemporary is chosen.
@@ -619,7 +402,7 @@ export default function MapCanvas({
     refitted.current = true
     if (!untouched.current) return
 
-    const { insets } = measureInsets()
+    const { insets } = measureInsets({ half: null })
     const next = plateCamera(initialCamera.current, sizeOf(container.current), insets)
     instance.setMaxBounds(next.maxBounds ?? null)
     instance.jumpTo({ center: next.center, zoom: next.zoom })
@@ -663,29 +446,11 @@ export default function MapCanvas({
     flyToTarget(null)
   }, [cameraTarget, ready, flyToTarget])
 
-  // `ready` belongs in these deps: when it flips true the manager above is
-  // created, and without it this would not run again to populate the map.
-  useEffect(() => {
-    markers.current?.update(activeAt(entities, year), year, selectedId)
-  }, [entities, year, selectedId, ready])
-
   return (
     <div className="map">
       <div className="map__canvas" ref={container} />
 
-      {hovered && (
-        <div className="map__polity" role="status">
-          <span className="map__polity-name">{hovered.name}</span>
-          {hovered.subjectTo && hovered.subjectTo !== hovered.name && (
-            <span className="map__polity-subject">subject to {hovered.subjectTo}</span>
-          )}
-        </div>
-      )}
-
-      {error && <div className="map__error">Could not load borders: {error}</div>}
-      {layerError && !error && (
-        <div className="map__error">Could not load a layer: {layerError}</div>
-      )}
+      <PlateNotes hovered={hovered} error={error} layerError={layerError} />
     </div>
   )
 }

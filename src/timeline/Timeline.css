@@ -167,6 +167,19 @@
   color: var(--accent);
 }
 
+/* The far corner, for whoever hands the timeline an action. */
+.timeline__action {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+}
+
+/* Which half of a split map this moves, before the era it stands in. */
+.timeline__side::after {
+  content: '·';
+  margin: 0 0.5em;
+}
+
 /* Heard, not seen: the jump already shows on the map and the readout. */
 .timeline__announcement {
   position: absolute;
@@ -436,6 +449,13 @@
   background: var(--accent);
   box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
   pointer-events: none;
+}
+
+/* The other half's year on a split map: there to be seen, not dragged. */
+.timeline__handle--held {
+  border-color: var(--accent);
+  background: var(--paper);
+  box-shadow: none;
 }
 
 /*

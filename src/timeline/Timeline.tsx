@@ -36,9 +36,17 @@ interface Props {
   spans: readonly { slug: string; name: string; from: number; to: number; paletteSlot: number }[]
   /** The years this region's borders redraw, from the region artifact. */
   borderChanges?: readonly number[]
+  /**
+   * On a split map, which half this is moving ("Left side") and the year the
+   * other one is held at, marked on the track so the distance between the two
+   * can be seen.
+   */
+  beside?: { moving: string; year: number }
+  /** A control for the card's far corner. The timeline does not ask what it does. */
+  action?: React.ReactNode
 }
 
-export default function Timeline({ scale, entities, spans, borderChanges = [] }: Props) {
+export default function Timeline({ scale, entities, spans, borderChanges = [], beside, action }: Props) {
   const track = useRef<HTMLDivElement>(null)
   const dragging = useRef(false)
 
@@ -253,6 +261,8 @@ export default function Timeline({ scale, entities, spans, borderChanges = [] }:
         {expanded ? <CollapseIcon /> : <ExpandIcon />}
       </button>
 
+      {action && <div className="timeline__action">{action}</div>}
+
       <div className="timeline__readout">
         <div className="timeline__nav">
           <button
@@ -295,7 +305,10 @@ export default function Timeline({ scale, entities, spans, borderChanges = [] }:
             <JumpIcon direction="forward" />
           </button>
         </div>
-        <p className="timeline__era">{era.label}</p>
+        <p className="timeline__era">
+          {beside && <span className="timeline__side">{beside.moving}</span>}
+          {era.label}
+        </p>
         <p className="timeline__blurb">{era.blurb}</p>
         <p className="timeline__announcement" data-testid="timeline-announcement" aria-live="polite">
           {announcement}
@@ -378,7 +391,7 @@ export default function Timeline({ scale, entities, spans, borderChanges = [] }:
             ref={track}
             role="slider"
             tabIndex={0}
-            aria-label="Year"
+            aria-label={beside ? `Year, ${beside.moving.toLowerCase()}` : 'Year'}
             aria-valuemin={scale.start}
             aria-valuemax={scale.end}
             aria-valuenow={year}
@@ -426,6 +439,12 @@ export default function Timeline({ scale, entities, spans, borderChanges = [] }:
               />
             ))}
             <div className="timeline__fill" style={{ width: `${position * 100}%` }} />
+            {beside && (
+              <div
+                className="timeline__handle timeline__handle--held"
+                style={{ left: `${scale.toPosition(beside.year) * 100}%` }}
+              />
+            )}
             <div className="timeline__handle" style={{ left: `${position * 100}%` }} />
           </div>
         </div>

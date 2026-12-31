@@ -1,6 +1,7 @@
 'use client'
 
 import { create } from 'zustand'
+import type { Comparison } from '../compare/comparison'
 import type { AtlasView } from '../data/schemas'
 
 /**
@@ -28,6 +29,16 @@ interface AtlasState {
    */
   year: number
   setYear: (year: number) => void
+
+  /**
+   * The other year on a split map, or null when there is one map and one year.
+   *
+   * Written together with the year, never after it: turning to the other half
+   * swaps the two, and a frame between the writes would draw both halves in the
+   * same year.
+   */
+  comparison: Comparison | null
+  setComparison: (comparison: Comparison | null, year?: number) => void
 
   /**
    * Which region is on screen, as a slug.
@@ -99,6 +110,9 @@ export const INITIAL_YEAR = -350
 export const useAtlas = create<AtlasState>((set) => ({
   year: INITIAL_YEAR,
   setYear: (year) => set({ year }),
+
+  comparison: null,
+  setComparison: (comparison, year) => set(year === undefined ? { comparison } : { comparison, year }),
 
   regionId: null,
   setRegionId: (regionId) => set({ regionId }),

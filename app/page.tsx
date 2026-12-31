@@ -30,11 +30,10 @@ export const metadata: Metadata = {
  * it is. Anything that ships has to leave this list in the same change and
  * arrive somewhere clickable, or the page describes a real feature as unbuilt.
  */
-type ComingIcon = 'region' | 'tour' | 'compare' | 'life' | 'atlases'
+type ComingIcon = 'region' | 'tour' | 'life' | 'atlases'
 
 const COMING: { title: string; hook: string; status: 'in-works' | 'planned'; icon: ComingIcon }[] = [
   { title: 'Build your own tour', hook: 'Pick the stops, write the story, share the link.', status: 'planned', icon: 'tour' },
-  { title: 'Compare two years', hook: 'Split the map and see 1914 beside 1920.', status: 'planned', icon: 'compare' },
   { title: 'Follow a life', hook: "Trace one person's journey across the map, city by city.", status: 'planned', icon: 'life' },
   { title: 'New atlases', hook: 'Explorers, empires, inventions and languages.', status: 'planned', icon: 'atlases' },
   {
@@ -64,12 +63,6 @@ function ComingGlyph({ icon }: { icon: ComingIcon }) {
         <circle cx="6" cy="18" r="1.8" />
         <circle cx="18" cy="6" r="1.8" />
         <path d="M7.5 17c3-1 2-5 5-6s3.5-3 4-3.5" strokeDasharray="2 2" />
-      </>
-    ),
-    compare: (
-      <>
-        <rect x="3.5" y="5" width="17" height="14" rx="1.5" />
-        <path d="M12 3v18" />
       </>
     ),
     life: (

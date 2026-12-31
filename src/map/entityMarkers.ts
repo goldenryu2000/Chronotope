@@ -1,5 +1,6 @@
 import { Marker, type Map as MapLibreMap } from 'maplibre-gl'
 import { presence, type ActiveEntity } from '../data/entitySpan'
+import type { Side } from '../compare/comparison'
 import { measureInsets, type Occupancy } from '../layout/measure'
 import { GAP, reveal, type Rect } from '../layout/safeArea'
 import { cameraDuration } from '../lib/motion'
@@ -30,6 +31,20 @@ function formatYears(start: number, end: number): string {
   return `${formatYear(start)} – ${formatYear(end)}`
 }
 
+/** How a map that is one half of a split differs from one with the screen to itself. */
+interface Split {
+  /**
+   * The map that owns the camera, when `map` only follows it. Camera moves are
+   * asked of it, and an open list hangs from it: the following map is clipped
+   * at the divider, and a list cut in half is not a list.
+   */
+  host?: MapLibreMap
+  /** The half this map is seen in, which is where whatever it reveals must land. */
+  half?: () => Side | undefined
+  /** Called when a cluster is pressed. A pin says so through `onSelect`. */
+  onTouch?: () => void
+}
+
 /**
  * Draws entity pins as HTML markers and handles clusters with a smart zoom + popover model.
  */
@@ -50,9 +65,14 @@ export class EntityMarkers {
   constructor(
     private readonly map: MapLibreMap,
     private readonly onSelect: (id: string) => void,
+    private readonly split: Split = {},
   ) {
     this.map.on('zoom', this.scheduleRelayout)
     window.addEventListener('keydown', this.onKeyDown)
+  }
+
+  private get camera(): MapLibreMap {
+    return this.split.host ?? this.map
   }
 
   private onKeyDown = (event: KeyboardEvent) => {
@@ -188,15 +208,16 @@ export class EntityMarkers {
 
         element.addEventListener('click', (event) => {
           event.stopPropagation()
+          this.split.onTouch?.()
           // Zoom when more zoom parts the members, list them when nothing
           // the map allows would. See `clusterMove` in declutter.ts.
           const move = clusterMove(cluster.members, this.map.getZoom(), this.map.getMaxZoom())
           if (move.kind === 'zoom') {
             // Framed inside the clear area, so the members it spreads out do
             // not land under the panel or behind the dock.
-            const { insets } = measureInsets()
+            const { insets } = measureInsets({ half: this.split.half?.() })
             const clearance = REVEAL_MARGIN * 2
-            this.map.fitBounds(cluster.bounds, {
+            this.camera.fitBounds(cluster.bounds, {
               padding: {
                 top: insets.top + clearance,
                 right: insets.right + clearance,
@@ -367,7 +388,7 @@ export class EntityMarkers {
     this.popoverElement = container
     this.popoverMarker = new Marker({ element: container, anchor: 'bottom', offset: [0, -18] })
       .setLngLat(cluster.lngLat)
-      .addTo(this.map)
+      .addTo(this.camera)
 
     this.activePopoverClusterId = cluster.id
     this.activePopoverEntityIds = new Set(cluster.members.map((m) => m.id))
@@ -393,7 +414,7 @@ export class EntityMarkers {
       right: box.right - anchor.x,
       bottom: box.bottom - anchor.y,
     }
-    const { viewport, insets } = measureInsets(occupancy)
+    const { viewport, insets } = measureInsets({ ...occupancy, half: this.split.half?.() })
     const center = this.map.getCenter()
     const move = reveal(
       lngLat,
@@ -406,7 +427,7 @@ export class EntityMarkers {
       this.map.getMaxZoom(),
     )
     if (!move) return
-    this.map.easeTo({ ...move, duration: cameraDuration(450) })
+    this.camera.easeTo({ ...move, duration: cameraDuration(450) })
   }
 
   private createPopoverItem(entity: ActiveEntity): HTMLButtonElement {

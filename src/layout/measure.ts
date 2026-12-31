@@ -1,4 +1,5 @@
-import { insetsFor, type Insets, type Rect, type Viewport } from './safeArea'
+import type { Side } from '../compare/comparison'
+import { halve, insetsFor, type Insets, type Rect, type Viewport } from './safeArea'
 
 /**
  * The DOM half of the layout system: reads the regions `Atlas.tsx` tags with
@@ -9,6 +10,8 @@ import { insetsFor, type Insets, type Rect, type Viewport } from './safeArea'
  *   counted while it holds something, so an empty column gives the map back.
  * - `bottom`: the dock. Its children, not the dock, since the dock is a
  *   full-width rail and its flanks are map.
+ * - `divider`: the line down a split map, tagged with the half in use. What is
+ *   framed for one half has to land on its own side of it.
  */
 
 export interface Occupancy {
@@ -20,6 +23,11 @@ export interface Occupancy {
    */
   left?: boolean
   right?: boolean
+  /**
+   * Which half of a split map to measure. The one the timeline is moving when
+   * not said, and `null` for the whole map as if there were no divider.
+   */
+  half?: Side | null
 }
 
 function box(element: Element): Rect | null {
@@ -61,7 +69,7 @@ export function measureInsets(occupancy: Occupancy = {}): { viewport: Viewport; 
   const left = column('left', occupancy.left)
   const right = column('right', occupancy.right)
 
-  const insets = insetsFor(viewport, {
+  const whole = insetsFor(viewport, {
     top: present([...document.querySelectorAll('[data-layout="top"]')].map(box)),
     left: isSheet(left) ? null : left,
     right: isSheet(right) ? null : right,
@@ -71,5 +79,10 @@ export function measureInsets(occupancy: Occupancy = {}): { viewport: Viewport; 
     ]),
   })
 
-  return { viewport, insets }
+  const divider = document.querySelector<HTMLElement>('[data-layout="divider"]')
+  const half = occupancy.half === undefined ? divider?.dataset.active : occupancy.half
+  if (!divider || (half !== 'left' && half !== 'right')) return { viewport, insets: whole }
+
+  const line = divider.getBoundingClientRect()
+  return { viewport, insets: halve(whole, viewport, half, (line.left + line.right) / 2) }
 }

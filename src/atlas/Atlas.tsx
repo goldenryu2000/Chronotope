@@ -2,7 +2,15 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import type { MapLibreMap } from 'maplibre-gl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import CompareDivider from '../compare/CompareDivider'
+import ComparePlate from '../compare/ComparePlate'
+import CompareToggle from '../compare/CompareToggle'
+import { otherSide } from '../compare/comparison'
+import SameBorders from '../compare/SameBorders'
+import { useCompare } from '../compare/useCompare'
+import '../compare/compare.css'
 import { activeAt, isActive, openingYear, withActiveSpan } from '../data/entitySpan'
 import { assetUrl } from '../lib/assetUrl'
 import { contains } from '../lib/bbox'
@@ -147,6 +155,7 @@ export function Atlas({
   const flyToTarget = useAtlas((state) => state.flyToTarget)
   const activeLayers = useAtlas((state) => state.activeLayers)
   const setLayers = useAtlas((state) => state.setLayers)
+  const setComparison = useAtlas((state) => state.setComparison)
 
   const packUrls = useMemo(
     () => new Map(packs.map((entry) => [entry.slug, entry.artifactUrl])),
@@ -286,14 +295,19 @@ export function Atlas({
     if (linked) {
       const subject = entities.find((entity) => entity.id === linked.entity)
       const year = linked.year ?? subject?.from ?? wanted
-      wanted = subject ? clamp(year, subject.from, subject.to) : year
+      // On a split map they may be standing on the other half, which will do.
+      const onOther = subject && linked.beside !== undefined && isActive(subject, linked.beside)
+      wanted = subject && !onOther ? clamp(year, subject.from, subject.to) : year
       if (subject) select(subject.id)
+      if (linked.beside !== undefined) {
+        setComparison({ home: 'left', active: 'left', held: linked.beside })
+      }
       link.current = null
     }
 
     setYear(clamp(wanted, range.start, range.end))
     opened.current = true
-  }, [region, pack, entities, setYear, select])
+  }, [region, pack, entities, setYear, select, setComparison])
 
   /*
    * The route's opening view, parked before anything is fetched.
@@ -306,6 +320,9 @@ export function Atlas({
   useEffect(() => {
     if (parked.current) return
     parked.current = true
+    // Never carried in from the last atlas, for the reason the layers below
+    // are not. A tour has one year at a time and offers no split at all.
+    setComparison(null)
     if (initialView) {
       applyView(initialView)
       return
@@ -325,7 +342,7 @@ export function Atlas({
      * layers are not carried, and this is what keeps them from leaking.
      */
     setLayers([])
-  }, [initialView, applyView, setLayers, writesPackUrl])
+  }, [initialView, applyView, setLayers, setComparison, writesPackUrl])
 
   /*
    * A parked view for another pack switches to it first.
@@ -441,6 +458,15 @@ export function Atlas({
     [region, pack],
   )
 
+  // The other year, when the map is split in two. See src/compare.
+  const range = useMemo(
+    () => (region && pack ? resolveRange(region, pack) : null), [region, pack],
+  )
+  const [map, setMap] = useState<MapLibreMap | null>(null)
+  const compare = useCompare({ region, range, map })
+  const { comparison, years } = compare
+  const heldYear = comparison?.held ?? year
+
   /**
    * The open entity, or null — and null the moment the year leaves their span.
    *
@@ -451,11 +477,16 @@ export function Atlas({
    * up. Clamping where the value is read makes the invalid state
    * unrepresentable instead of correcting it a frame late. Scrubbing back into
    * the span reopens the panel, which is the behaviour the pin already has.
+   *
+   * On a split map a figure standing on either half is on the map. The panel
+   * then speaks from the year they are in, so its contemporaries are too.
    */
   const selected = useMemo(
-    () => entities.find((entity) => entity.id === selectedId && isActive(entity, year)) ?? null,
-    [entities, selectedId, year],
+    () => entities.find((entity) =>
+      entity.id === selectedId && (isActive(entity, year) || isActive(entity, heldYear))) ?? null,
+    [entities, selectedId, year, heldYear],
   )
+  const panelYear = selected && !isActive(selected, year) ? heldYear : year
 
   /*
    * The year and whoever is open follow into the address, so a reload or a
@@ -467,7 +498,7 @@ export function Atlas({
    * `URL_EVERY`, always of the latest state, so the last one is never lost.
    */
   const query = pack && packSlug === active
-    ? atlasQuery({ year, entity: selected?.id })
+    ? atlasQuery({ year: years?.left ?? year, beside: years?.right, entity: selected?.id })
     : null
   const latestQuery = useRef(query)
   const writeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -566,14 +597,15 @@ export function Atlas({
     // Nothing is offered during a tour. A way *out* is never an interruption,
     // which is why the title and the trail stay, but an offer to leave in the
     // middle of somebody's narration is exactly one.
-    () => (children ? [] : childrenOfPlate(plates, regionSlug)).map((child) => ({
+    // Nor on a split map, where the caption would hang across two centuries.
+    () => (children || comparison ? [] : childrenOfPlate(plates, regionSlug)).map((child) => ({
       id: child.slug,
       title: child.title,
       subtitle: child.subtitle,
       bbox: child.bbox,
       href: plateHref(child, active),
     })),
-    [plates, regionSlug, active, children],
+    [plates, regionSlug, active, children, comparison],
   )
 
   const up = useMemo(() => {
@@ -603,6 +635,40 @@ export function Atlas({
           invitations={invitations}
           onEnterPlate={enterPlate}
           onReady={() => setPainted(true)}
+          onMap={setMap}
+          shownYear={comparison && years ? years[comparison.home] : undefined}
+          half={comparison && compare.beside ? comparison.home : undefined}
+          idle={comparison ? comparison.active !== comparison.home : false}
+          onTouch={() => comparison && compare.turn(comparison.home)}
+          counterpart={comparison && compare.beside && years
+            ? { map: compare.beside, year: years[otherSide(comparison.home)] } : null}
+        />
+      )}
+
+      <p className="compare__announcement" aria-live="polite">{compare.announcement}</p>
+      {comparison && years && region && map && tilesetUrl && (
+        <ComparePlate
+          host={map}
+          half={otherSide(comparison.home)}
+          year={years[otherSide(comparison.home)]}
+          idle={comparison.active === comparison.home}
+          onTouch={() => compare.turn(otherSide(comparison.home))}
+          counterpart={{ map, year: years[comparison.home] }}
+          theme={theme}
+          bounds={region.bbox}
+          tilesetUrl={tilesetUrl}
+          borderYears={region.borderYears}
+          entities={entities}
+          layers={layers}
+          shown={compare.beside !== null}
+          onShown={compare.showBeside}
+          onFail={compare.leave}
+        />
+      )}
+      {comparison && years && map && compare.beside && (
+        <CompareDivider
+          host={map} home={comparison.home} active={comparison.active} years={years}
+          onTurn={compare.turn}
         />
       )}
 
@@ -738,9 +804,13 @@ export function Atlas({
             entities={entities}
             traditions={pack.traditions}
             spanLabel={pack.spanLabel}
-            year={year}
+            year={panelYear}
             onSelect={select}
-            onFocusPair={focusOn}
+            onFocusPair={(pair) => {
+              // Framed on the half they were both alive in.
+              if (comparison && panelYear !== year) compare.turn(otherSide(comparison.active))
+              focusOn(pair)
+            }}
             onClose={() => select(null)}
           />
         )}
@@ -751,8 +821,12 @@ export function Atlas({
         {/* An empty map and a broken map look identical, so say which it is —
             but only once there is a pack to be empty of. A tour is already
             answering the question this asks, so it stands down for one. */}
-        {pack && entities.length > 0 && !anyoneHere && !children && (
+        {pack && entities.length > 0 && !anyoneHere && !children && !comparison && (
           <EmptyState entities={entities} year={year} onGoTo={setYear} />
+        )}
+
+        {years && compare.same && (
+          <SameBorders {...years} offer={compare.offer} onGoTo={compare.goTo} />
         )}
 
         {scale && (
@@ -761,6 +835,14 @@ export function Atlas({
             entities={entities}
             spans={layerSpans}
             borderChanges={region?.borderChanges}
+            beside={comparison
+              ? { moving: comparison.active === 'left' ? 'Left side' : 'Right side', year: heldYear }
+              : undefined}
+            action={children || !tilesetUrl ? undefined : (
+              <CompareToggle
+                comparing={comparison !== null} onEnter={compare.enter} onLeave={compare.leave}
+              />
+            )}
           />
         )}
 

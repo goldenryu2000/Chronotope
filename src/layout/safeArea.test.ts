@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extentOf, fitPlate, frame, insetsFor, MIN_SAFE, nudge, project, reveal, unproject } from './safeArea'
+import { extentOf, fitPlate, frame, insetsFor, MIN_SAFE, nudge, project, reveal, unproject, halve, MIN_HALF } from './safeArea'
 
 const viewport = { width: 1440, height: 900 }
 const rect = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom })
@@ -172,5 +172,21 @@ describe('extentOf', () => {
     expect(west).toBeCloseTo(-180)
     expect(east).toBeCloseTo(180)
     expect(south).toBeCloseTo(-north)
+  })
+})
+
+describe('halve', () => {
+  const screen = { width: 1000, height: 800 }
+  const whole = { top: 100, right: 320, bottom: 200, left: 0 }
+
+  it('stops each half at the divider and leaves top and bottom alone', () => {
+    expect(halve(whole, screen, 'left', 500, 16)).toEqual({ ...whole, right: 516 })
+    expect(halve(whole, screen, 'right', 400, 16)).toEqual({ ...whole, left: 416 })
+  })
+
+  it('lets the panel give way before the divider does', () => {
+    const narrow = halve(whole, screen, 'right', 600, 16)
+    expect(narrow.left).toBe(616)
+    expect(screen.width - narrow.left - narrow.right).toBe(MIN_HALF)
   })
 })
