@@ -1,17 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { EB_Garamond, Inter } from "next/font/google";
 import InlineScript from "@/src/lib/InlineScript";
 import { openGraph, SITE_NAME, SITE_URL } from "@/src/lib/site";
 import { DEFAULT_THEME, THEMES } from "@/src/theme/themes";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/*
+ * The two faces the themes are drawn in. Next copies them into the build, so a
+ * reader fetches them from this site and no font service hears about it.
+ *
+ * The themes name these variables first. They used to name only the families,
+ * which nothing served: whoever did not happen to have them installed read the
+ * whole atlas in their system's serif.
+ */
+const display = EB_Garamond({
+  variable: "--font-garamond",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ui = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -79,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // The script below rewrites `data-theme` before hydration, on purpose,
       // so the server's default and the reader's theme differ by design.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${display.variable} ${ui.variable}`}
     >
       <head>
         <InlineScript html={THEME_BOOTSTRAP} />

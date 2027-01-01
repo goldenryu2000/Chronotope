@@ -362,3 +362,35 @@ test.describe('on a phone with a notch', () => {
     }
   })
 })
+
+test('a tour stop on a phone held sideways stands over its subject, and names them', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await opened(page, '/europe/tours/throne-or-chains/2')
+  // The bounds reached exactly 180 west, and the camera went to the Pacific.
+  const at = await page.evaluate(() => (window as unknown as Handles).__map!.getCenter())
+  expect(Math.abs(at.lng - 28.6)).toBeLessThan(8)
+  const pin = page.locator('.pin[data-selected="true"]')
+  await expect(pin.locator('.pin__label')).toBeVisible()
+  expect(await inTheClear(pin)).toBe(true)
+})
+
+test('pins carry their names on a phone held upright', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await opened(page, '/world/philosophy?year=-350')
+  const names = page.locator(':is(.pin:not([data-label="hide"]) .pin__label, .cluster__label):visible')
+  expect(await names.count()).toBeGreaterThan(1)
+})
+
+test('a name with no room at the edge comes back when its pin is dragged in', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await opened(page, '/world/philosophy?year=-350')
+  const overflow = () => page.evaluate(() =>
+    [...document.querySelectorAll('.pin:not([data-label="hide"]) .pin__label, .cluster__label')]
+      .map((name) => name.getBoundingClientRect())
+      .filter((r) => r.width > 0 && r.right > 0 && r.left < innerWidth && (r.left < -2 || r.right > innerWidth + 2)).length)
+  expect(await overflow()).toBe(0)
+  const name = page.locator('.pin', { hasText: 'Mencius' })
+  await page.evaluate(() => (window as unknown as Handles).__map!.jumpTo({ center: [116, 35], zoom: 2.6 }))
+  await expect(name).toHaveAttribute('data-label', 'show')
+  await expect(name.locator('.pin__label')).toBeVisible()
+})

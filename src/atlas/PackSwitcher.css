@@ -44,7 +44,7 @@
   border-radius: 999px;
   background: none;
   font-family: inherit;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-indent: 0.22em;
   text-transform: uppercase;
@@ -76,7 +76,7 @@
 /* One pack is not a choice, so it is set as a label rather than a control. */
 .pack-switcher__solo {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.3em;
   text-indent: 0.3em;
   text-transform: uppercase;
@@ -93,7 +93,13 @@
   max-width: 22rem;
   font-size: 0.72rem;
   text-align: center;
-  color: var(--ink-faint);
+  /* It stands on the map itself, over land and sea alike, so it is set the way
+     the map's own names are: full ink, and a halo of paper. */
+  color: var(--map-label);
+  text-shadow:
+    0 0 3px var(--map-label-halo),
+    0 0 3px var(--map-label-halo),
+    0 0 6px var(--map-label-halo);
 }
 
 @media (prefers-reduced-motion: reduce) {

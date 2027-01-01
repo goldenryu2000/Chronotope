@@ -6,6 +6,7 @@ import { GAP, reveal, type Rect } from '../layout/safeArea'
 import { cameraDuration } from '../lib/motion'
 import { formatYear } from '../lib/year'
 import { clusterCaption, clusterMove, layoutPins, type Cluster, type Placed } from './declutter'
+import { NameWidths } from './nameWidth'
 
 /** How far inside the clear area a revealed pin or popover comes to rest. */
 const REVEAL_MARGIN = GAP
@@ -61,13 +62,17 @@ export class EntityMarkers {
   private year = 0
   private selectedId: string | null = null
   private frame = 0
+  private readonly names: NameWidths
 
   constructor(
     private readonly map: MapLibreMap,
     private readonly onSelect: (id: string) => void,
     private readonly split: Split = {},
   ) {
+    this.names = new NameWidths(map.getContainer(), () => this.scheduleRelayout())
     this.map.on('zoom', this.scheduleRelayout)
+    // A pan brings names in from the edge, where they may have had no room.
+    this.map.on('moveend', this.scheduleRelayout)
     window.addEventListener('keydown', this.onKeyDown)
   }
 
@@ -139,6 +144,8 @@ export class EntityMarkers {
       this.entities,
       (entity) => this.map.project([entity.lng, entity.lat]),
       this.selectedId,
+      this.map.getContainer().clientWidth,
+      this.names.width,
     )
 
     this.syncPins(placed)
@@ -512,6 +519,8 @@ export class EntityMarkers {
   destroy(): void {
     if (this.frame) cancelAnimationFrame(this.frame)
     this.map.off('zoom', this.scheduleRelayout)
+    this.map.off('moveend', this.scheduleRelayout)
+    this.names.destroy()
     window.removeEventListener('keydown', this.onKeyDown)
     this.closePopover()
     for (const { marker } of this.pins.values()) marker.remove()

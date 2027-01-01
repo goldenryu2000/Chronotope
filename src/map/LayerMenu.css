@@ -22,7 +22,7 @@
   background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
   box-shadow: 0 1px 8px rgb(0 0 0 / 8%);
   font-family: inherit;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-indent: 0.22em;
   text-transform: uppercase;
@@ -49,7 +49,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   letter-spacing: 0;
   text-indent: 0;
 }
@@ -87,7 +87,7 @@
 
 .layers__title {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-indent: 0.22em;
   text-transform: uppercase;
@@ -119,7 +119,7 @@
 
 .layers__group-title {
   margin: 0 0 0.45rem;
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-indent: 0.18em;
   text-transform: uppercase;

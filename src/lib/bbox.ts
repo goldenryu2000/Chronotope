@@ -107,6 +107,15 @@ export function hasEdges(bbox: BBox): boolean {
 }
 
 /**
+ * How far east or west the camera's bounds may reach, just short of the seam.
+ *
+ * MapLibre reads a bound at exactly 180 as the other side of the world. Given
+ * `[-180, 122]` for a wide, short screen it held the camera over the Pacific,
+ * and every stop of a tour of Europe opened on empty sea.
+ */
+export const SEAM = 179.9
+
+/**
  * What the camera may travel over, or nothing when there is nothing to hold it
  * inside of.
  *
@@ -158,8 +167,8 @@ export function cameraBounds(
   const midY = (mercatorY(south) + mercatorY(north)) / 2
 
   return [
-    [Math.max(-180, midX - (boxX * 360) / 2), latFromY(Math.min(1, midY + boxY / 2))],
-    [Math.min(180, midX + (boxX * 360) / 2), latFromY(Math.max(0, midY - boxY / 2))],
+    [Math.max(-SEAM, midX - (boxX * 360) / 2), latFromY(Math.min(1, midY + boxY / 2))],
+    [Math.min(SEAM, midX + (boxX * 360) / 2), latFromY(Math.max(0, midY - boxY / 2))],
   ]
 }
 

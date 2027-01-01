@@ -50,6 +50,13 @@ describe('pad', () => {
 })
 
 describe('cameraBounds', () => {
+  it('stops short of the antimeridian, which MapLibre reads as the far side of the world', () => {
+    const bounds = cameraBounds([-60, 20, 20, 60], { width: 1400, height: 300 })
+    const [[west], [east]] = bounds ?? [[-180], [180]]
+    expect(west).toBeGreaterThan(-180)
+    expect(east).toBeLessThan(180)
+  })
+
   /** A wide screen, which is where the aspect problem shows up. */
   const WIDE = { width: 1600, height: 950 }
 

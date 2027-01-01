@@ -28,7 +28,7 @@
   /* Ink */
   --ink: #221b12;
   --ink-soft: #4e412f;
-  --ink-faint: #86765d;
+  --ink-faint: #6b5d47; /* still quiet, and 4.5:1 or better on every surface */
   --rule: #cbb994;
 
   /* Pigments */
@@ -38,11 +38,13 @@
   --tertiary: #b0803a; /* ochre */
 
   /* Type */
-  /* The Variable names are what @fontsource registers; the plain names let a
-     locally installed copy win before anything falls back. */
-  --font-display: 'EB Garamond Variable', 'EB Garamond', 'Iowan Old Style', Palatino,
+  /* The first of each is served with the site: see app/layout.tsx. The rest are
+     for the moment before it arrives. */
+  --font-display: var(--font-garamond), 'EB Garamond', 'Iowan Old Style', Palatino,
     'Palatino Linotype', Georgia, serif;
-  --font-ui: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-ui: var(--font-inter), 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* How much larger the display face is set at reading sizes, for its low x-height. */
+  --display-scale: 1.14;
   --tracking-display: 0.14em;
 
   /* Texture — light enough to read as paper rather than dirt. */

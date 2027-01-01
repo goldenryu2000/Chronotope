@@ -154,6 +154,13 @@ describe('layoutPins labels', () => {
     expect(clusters.find((c) => c.members.some((m) => m.id === 'div'))!.name).toBe('Div, Manticore')
   })
 
+  it('turns a name inward rather than run it off the side of the map', () => {
+    const { placed } = layoutPins([entity('tangaroa', 38, 10), entity('pele', 1, 10)], project, null, 390)
+    expect(placed.map((item) => [item.entity.id, item.label, item.side])).toEqual([
+      ['tangaroa', true, 'left'], ['pele', true, 'right'],
+    ])
+  })
+
   it('never lays one name over another, and hides a name only when every side is taken', () => {
     // A pin boxed in on all four sides by others close enough to cover each side.
     const { placed } = layoutPins(

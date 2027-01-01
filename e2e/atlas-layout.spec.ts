@@ -420,3 +420,20 @@ test('a cluster click parts figures a little apart, and each one shows its name'
     }
   }
 })
+
+for (const width of [560, 660, 768, 880, 1024]) {
+  test(`a long title keeps clear of both corners at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto('/europe/philosophy?year=100')
+    await expect(page.locator('.curtain[data-done="true"]')).toHaveCount(1, { timeout: 30_000 })
+    const meets = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const title = box('.atlas__title')
+      return ['.atlas__trail', '.atlas__chrome'].filter((selector) => {
+        const r = box(selector)
+        return r.left < title.right && r.right > title.left && r.top < title.bottom && r.bottom > title.top
+      })
+    })
+    expect(meets).toEqual([])
+  })
+}

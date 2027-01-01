@@ -417,7 +417,7 @@ html:has(.home) {
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;

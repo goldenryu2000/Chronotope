@@ -204,7 +204,7 @@
   max-width: 44rem;
   margin: 0.5rem auto 0;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--display-scale));
   line-height: 1.45;
   color: var(--ink-soft);
 }
@@ -259,6 +259,7 @@
 }
 
 .timeline__band {
+  container-type: inline-size;
   display: flex;
   min-width: 0;
   padding: 0.2rem 0.1rem;
@@ -266,7 +267,7 @@
   border-left: 1px solid var(--rule);
   background: none;
   color: var(--ink-faint);
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-align: left;
@@ -301,9 +302,24 @@
 }
 
 /*
- * A narrow era's name is cut to "C…". Pointing at it, or tabbing to it, shows
- * the whole name over its neighbours; the last one grows leftward so it stays
- * inside the dock.
+ * A name with room for only a letter or two says nothing, so it is left out:
+ * "C…" read as a fault. The era the year is in is written out above the track.
+ */
+@container (width < 3.5rem) {
+  .timeline__band-label {
+    visibility: hidden;
+  }
+}
+
+.timeline__band:hover,
+.timeline__band:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * Pointing at an era, or tabbing to it, shows its whole name over its
+ * neighbours; the last one grows leftward so it stays inside the dock.
  */
 .timeline__band:hover .timeline__band-label,
 .timeline__band:focus-visible .timeline__band-label {
@@ -311,6 +327,7 @@
   z-index: 1;
   flex-shrink: 0;
   overflow: visible;
+  visibility: visible;
   padding-right: 0.3rem;
   background: var(--surface-raised);
 }
@@ -610,7 +627,7 @@
   left: 0;
   transform: translateX(-50%);
   white-space: nowrap;
-  font-size: 0.56rem;
+  font-size: 0.68rem;
   letter-spacing: 0.04em;
   color: var(--ink-faint);
 }
@@ -651,7 +668,7 @@
   }
 
   .timeline__band-label {
-    font-size: 0.5rem;
+    font-size: 0.68rem;
   }
 }
 

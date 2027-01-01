@@ -38,7 +38,7 @@ const PIN_RADIUS_PX = 16
 /** Half a cluster badge, which is wider than a pin's dot. */
 const CLUSTER_RADIUS_PX = 14
 
-/** Rough label metrics at 0.78rem; exact enough to test for a collision. */
+/** Rough label metrics, for when nothing has measured the face; close enough to test for a collision. */
 const LABEL_CHAR_PX = 6.2
 const LABEL_HEIGHT_PX = 15
 const LABEL_GAP_PX = 10
@@ -86,6 +86,10 @@ export function layoutPins(
   entities: readonly ActiveEntity[],
   project: (entity: ActiveEntity) => Point,
   selectedId: string | null = null,
+  /** How wide the map is, so no name is set running off the side of it. */
+  width = Infinity,
+  /** How wide a name is drawn, which depends on the theme's face. */
+  measure: (text: string) => number = (text) => text.length * LABEL_CHAR_PX,
 ): Layout {
   const points = entities.map((entity) => ({ entity, point: project(entity) }))
 
@@ -166,7 +170,7 @@ export function layoutPins(
     })
   }
 
-  placeLabels(placed, clusters, selectedId)
+  placeLabels(placed, clusters, selectedId, width, measure)
   return { placed, clusters }
 }
 
@@ -231,7 +235,7 @@ export function clusterName(
  * and one name, the other hidden because it would have covered its neighbour.
  * Each name now tries right, left, above, below and then the four corners, and
  * takes the first side
- * that covers no other mark (it would steal that mark's clicks) and no name
+ * on the screen that covers no other mark (it would steal that mark's clicks) and no name
  * already placed (two names over each other read as neither).
  *
  * A cluster whose full list of names fits nowhere tries its short form
@@ -242,13 +246,17 @@ export function clusterName(
  * one figure and a cluster names several, and when the pins went first on the
  * world map at opening, Thessaly's ten and both Iranian pairs had no name at all.
  */
-function placeLabels(placed: Placed[], clusters: Cluster[], selectedId: string | null): void {
+function placeLabels(
+  placed: Placed[], clusters: Cluster[], selectedId: string | null, width: number,
+  measure: (text: string) => number,
+): void {
   type Box = { left: number; right: number; top: number; bottom: number }
   const marks = [
     ...placed.map((item) => ({ owner: item as object, at: item.at, radius: PIN_RADIUS_PX })),
     ...clusters.map((item) => ({ owner: item as object, at: item.at, radius: CLUSTER_RADIUS_PX })),
   ]
   const names: Box[] = []
+  const [left, right] = Number.isFinite(width) ? [0, width] : [-Infinity, Infinity]
 
   const boxFor = (at: Point, side: LabelSide, width: number, gap: number, stack: number): Box => {
     const middle = { top: at.y - LABEL_HEIGHT_PX / 2, bottom: at.y + LABEL_HEIGHT_PX / 2 }
@@ -268,6 +276,7 @@ function placeLabels(placed: Placed[], clusters: Cluster[], selectedId: string |
   }
 
   const free = (owner: object, box: Box) =>
+    box.left >= left && box.right <= right &&
     !marks.some(
       (mark) =>
         mark.owner !== owner &&
@@ -284,9 +293,9 @@ function placeLabels(placed: Placed[], clusters: Cluster[], selectedId: string |
   /** Places the first text that fits on any side, and returns it, or null. */
   const place = (owner: Placed | Cluster, texts: readonly string[], gap: number, stack: number) => {
     for (const text of texts) {
-      const width = text.length * LABEL_CHAR_PX
+      const wide = measure(text)
       for (const side of SIDES) {
-        const box = boxFor(owner.at, side, width, gap, stack)
+        const box = boxFor(owner.at, side, wide, gap, stack)
         if (free(owner, box)) {
           owner.label = true
           owner.side = side

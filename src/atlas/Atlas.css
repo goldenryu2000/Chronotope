@@ -84,7 +84,7 @@
 
 .atlas__subtitle {
   margin: 0.15rem 0 0;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -121,7 +121,7 @@
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -194,7 +194,7 @@
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -351,6 +351,14 @@
     --column-w: 32vw;
   }
 
+  /* Nor is there width for the title between the two corners: a long one ran
+     under the search button. It takes a row of its own below them. */
+  .atlas__header {
+    top: calc(var(--chrome-bottom) + 0.35rem);
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--edge));
+  }
+
   .atlas__column {
     top: calc(var(--top-inset) + var(--gutter));
   }
@@ -504,6 +512,12 @@
  * long to share it puts the packs on the next: none of them may be squeezed out.
  */
 @media (width <= 34rem) {
+  /* The narrowest phones have no room for the letterspacing as well. */
+  .atlas :is(.atlas__home, .atlas__tours, .layers__toggle) {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
   .atlas__header {
     top: calc(3rem + var(--safe-t));
     flex-wrap: wrap;
@@ -552,6 +566,18 @@
 @media (34rem < width <= 44rem) and (height <= 30rem) {
   .atlas__home--up {
     display: none;
+  }
+
+  /* One row for all of it, so the letterspacing goes before the title does. */
+  .atlas :is(.atlas__tours, .layers__toggle) {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .atlas .pack-switcher__option {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.02em;
+    text-indent: 0;
   }
 }
 
