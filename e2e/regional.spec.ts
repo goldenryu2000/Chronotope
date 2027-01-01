@@ -366,16 +366,15 @@ test('east asia\'s tour walks its own plate', async ({ page }) => {
   await expect(page.locator('.pin[data-selected="true"] .pin__label')).toHaveText('Im Yunjidang')
 })
 
-test('a plate near the antimeridian stays in the middle of a wide, short screen', async ({ page }) => {
-  for (const [width, height] of [[1920, 700], [844, 390], [667, 375]]) {
+for (const [width, height] of [[1920, 700], [844, 390], [667, 375]]) {
+  test(`a plate near the antimeridian stays in the middle at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await page.goto('/east-asia/mythology')
     await opened(page)
-    expect((await cameraState(page))!.lng, `${width}x${height}`).toBeCloseTo(120.25, 0)
+    expect((await cameraState(page))!.lng).toBeCloseTo(120.25, 0)
 
     await page.goto('/east-asia/tours/street-full-of-sages/8')
     await opened(page)
-    await expect.poll(async () => Math.abs((await cameraState(page))!.lng - 139.7), { message: `${width}x${height}` })
-      .toBeLessThan(5)
-  }
-})
+    await expect.poll(async () => Math.abs((await cameraState(page))!.lng - 139.7)).toBeLessThan(5)
+  })
+}

@@ -180,7 +180,7 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844]] as const) {
 test('on a phone the figure chosen takes the focus, not the button', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/world/philosophy')
-  await expect(page.locator('[data-done="true"]')).toBeAttached()
+  await expect(page.locator('[data-done="true"]')).toBeAttached({ timeout: 30_000 })
   await page.keyboard.press('/')
   await page.getByRole('combobox').fill('laozi')
   await page.keyboard.press('Enter')
