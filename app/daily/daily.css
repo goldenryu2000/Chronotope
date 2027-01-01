@@ -157,6 +157,11 @@
   color: var(--ink-soft);
 }
 
+.daily__pin-readout {
+  /* Two lines kept for a long name, so that the button below never jumps. */
+  min-height: 2lh;
+}
+
 .daily__question > * + * {
   margin-top: 0.5rem;
 }
