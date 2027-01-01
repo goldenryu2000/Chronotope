@@ -54,7 +54,7 @@ describe('the tour read path', () => {
       stops: 13,
       estimatedMinutes: 10,
     })
-    expect(regions[0].tours).toHaveLength(6)
+    expect(regions[0].tours).toHaveLength(7)
   })
 
   it('leaves out a tour that has never been published', async () => {

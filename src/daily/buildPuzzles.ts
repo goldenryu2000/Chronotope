@@ -42,6 +42,13 @@ export const JOINED = z
   }))
   .parse(joinedFile)
 
+/** The first day a pack had anybody in the calendar: day 0, unless all of it came later. */
+function arrivalOf(pack: string, figures: readonly { id: string }[]): number {
+  const from = (slug: string) => parseDate(
+    JOINED.find((batch) => batch.pack === pack && batch.slugs.includes(slug))?.from ?? '') ?? 0
+  return figures.length === 0 ? 0 : Math.min(...figures.map(({ id }) => from(id)))
+}
+
 /** The pool as the calendar needs it, with the day each newcomer joins. */
 export function poolOf(puzzles: readonly Puzzle[]): PoolEntry[] {
   const days = new Map(JOINED.flatMap(({ from, pack, slugs }) =>
@@ -96,6 +103,7 @@ export async function buildPuzzles(
   const everyone = packs.flatMap((pack) => pack.entities
     .filter((entity) => contains(region.bbox, entity.lng, entity.lat))
     .map((entity) => ({ ...withActiveSpan(entity, pack.activeOffset), pack: pack.id })))
+  const arrivals = new Map(packs.map((pack) => [pack.id, arrivalOf(pack.id, playable(region, pack))]))
 
   return Promise.all(packs.flatMap((pack) => playable(region, pack).map(async (entity) => {
     const moment = momentOf(entity)
@@ -125,7 +133,10 @@ export async function buildPuzzles(
         credit: { credit: image.credit, licence: image.licence, source: image.source },
         moment,
         territory: await territoryAt(entity.lng, entity.lat, moment),
-        company: companyOf(everyone, { ...entity, pack: pack.id }, moment),
+        company: companyOf(
+          everyone.filter((other) => arrivals.get(other.pack)! <= arrivals.get(pack.id)!),
+          { ...entity, pack: pack.id }, moment,
+        ),
       },
     } satisfies Puzzle)
   })))
@@ -141,6 +152,9 @@ type Neighbour = ActiveEntity & { pack: string }
  * figure's own, or the same three gods would keep every classical figure
  * company. Spread out, because the surprise is always who was alive somewhere
  * else.
+ *
+ * `everyone` is without the packs that arrived after the subject's, so that a
+ * new one leaves the answers already given as they were.
  */
 function companyOf(
   everyone: readonly Neighbour[], subject: Neighbour, year: number,

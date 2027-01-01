@@ -32,7 +32,7 @@ export function whereExactly({ km: distance }: Where): string {
 }
 
 export function whenExactly({ years, go }: When): string {
-  if (years === 0) return 'in their time'
+  if (years === 0) return 'in the right time'
   // `go` is null within the generation's grace, where either word would do.
   const side = go === 'earlier' ? ' too late' : go === 'later' ? ' too early' : ' out'
   return `${km(years)} ${years === 1 ? 'year' : 'years'}${side}`

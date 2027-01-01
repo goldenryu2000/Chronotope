@@ -1,0 +1,140 @@
+{
+  "id": "same-idea-twice",
+  "regionSlug": "world",
+  "title": "The Same Idea Twice",
+  "subtitle": "What people thought of without being told",
+  "description": "Some inventions were made once and carried everywhere. Others were made again by people who had never met. This tour tries to tell which is which, from the first accounts in clay to a crystal in New Jersey, and uses paper, which really did walk, to show what being told looks like.",
+  "estimatedMinutes": 6,
+  "stops": [
+    {
+      "pack": "inventions",
+      "year": -3000,
+      "entityId": "cuneiform",
+      "camera": {
+        "center": [
+          45.0,
+          31.9
+        ],
+        "zoom": 4.8
+      },
+      "layers": [],
+      "title": "Counting Sheep",
+      "locationLabel": "Uruk, southern Iraq",
+      "narration": "The temple stores at Uruk have outgrown anybody’s memory. So the clerks press signs into wet clay: this many sheep, this much barley, that name. It takes centuries for the signs to say a whole sentence. A clever thing invented once can be copied, and much of this map will be copying. To catch people having the same idea separately, you have to go somewhere the news could not have reached."
+    },
+    {
+      "pack": "inventions",
+      "year": -1200,
+      "entityId": "chinese-writing",
+      "camera": {
+        "center": [
+          113.6,
+          35.6
+        ],
+        "zoom": 4.8
+      },
+      "layers": [],
+      "title": "Questions for the Dead",
+      "locationLabel": "Anyang, on the Yellow River",
+      "narration": "Two thousand years later, diviners at Anyang cut questions to dead kings into ox bone and turtle shell. Will the harvest be good? Is the toothache sent by an ancestor? The signs look like nothing in Iraq and record a different sort of language. Most scholars think writing was worked out afresh here. But people and metals were crossing Asia by then, so a doubter can always say that somebody might have mentioned it."
+    },
+    {
+      "pack": "inventions",
+      "year": -200,
+      "entityId": "maya-script",
+      "camera": {
+        "center": [
+          -89.9,
+          17.1
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Nobody Could Have Told Them",
+      "locationLabel": "The Petén, Guatemala",
+      "narration": "Here the doubter has to stop. No ship crosses this ocean and comes back. Yet in Mexico and Guatemala people are writing, with signs for syllables and signs for whole words, mixed much as Sumerian scribes mixed them. Nobody lent them the trick. If writing turns up twice with no contact, it is less a stroke of genius than something large, busy societies come to need."
+    },
+    {
+      "pack": "inventions",
+      "year": 640,
+      "entityId": "zero-india",
+      "camera": {
+        "center": [
+          73.6,
+          25.4
+        ],
+        "zoom": 4.8
+      },
+      "layers": [],
+      "title": "Nothing, for Two Reasons",
+      "locationLabel": "Bhinmal, Rajasthan",
+      "narration": "Brahmagupta writes down how to add nothing to a number, take it away, and multiply by it. Dividing by it he gets wrong, and he is not the last. In Mexico and Guatemala scribes have been marking an empty place in their long count of days for some six hundred years. One zero came out of arithmetic and one out of a calendar. The same hole was there to be filled, and it was reached from two sides."
+    },
+    {
+      "pack": "inventions",
+      "year": 750,
+      "entityId": "wheeled-figurines",
+      "camera": {
+        "center": [
+          -96.4,
+          19.0
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "Half an Idea",
+      "locationLabel": "Central Veracruz, Mexico",
+      "narration": "A clay dog, about as long as a hand, on four wheels that turn. So the wheel was invented here as well, and it stayed this size. There is no ox or horse in the Americas to pull a cart, and a good deal of the ground goes up and down. It is easy to call that a failure to see. It is fairer to say that an invention needs somewhere to go."
+    },
+    {
+      "pack": "inventions",
+      "year": 800,
+      "entityId": "paper",
+      "camera": {
+        "center": [
+          104.6,
+          35.6
+        ],
+        "zoom": 4
+      },
+      "layers": [
+        "silk-road"
+      ],
+      "title": "The One That Walked",
+      "locationLabel": "Gansu, on the road west",
+      "narration": "Paper is the other kind of story. It was made in China by the second century BCE and, as far as anyone can show, thought of once. Then it walked. It was in use along this road by the 300s, at Samarkand by the 700s and in Baghdad before 800. Spain had it in the 1100s, England not until the 1490s. Every step has people in it who were shown how. That is what copying looks like: a trail, with dates that run in order."
+    },
+    {
+      "pack": "inventions",
+      "year": 1200,
+      "entityId": "post-mill",
+      "camera": {
+        "center": [
+          -1.0,
+          53.5
+        ],
+        "zoom": 5.4
+      },
+      "layers": [],
+      "title": "The Mill That Turned Sideways",
+      "locationLabel": "Weedley, Yorkshire",
+      "narration": "Mills in Iran had been turning in the wind for three centuries or more when one is written down in Yorkshire, in 1185. Did a crusader bring it home? There is no trail. Nothing shows a windmill on the way, and the two machines are not alike: theirs spins flat, like a revolving door, and this one stands up like a propeller. The case is not closed, but it looks like a second invention."
+    },
+    {
+      "pack": "inventions",
+      "year": 1965,
+      "entityId": "transistor",
+      "camera": {
+        "center": [
+          -75.3,
+          40.9
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Six Months Apart",
+      "locationLabel": "Murray Hill, New Jersey",
+      "narration": "In December 1947 two physicists at Bell Labs get a crystal to amplify. By the next summer two Germans in Paris have done the same and are surprised to read about New Jersey. The gap between writing in Iraq and writing in Mexico was some three thousand years. Here it is a few months, because everyone has read the same papers. The famous name is often only the one who got to the office first."
+    }
+  ]
+}

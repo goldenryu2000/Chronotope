@@ -130,6 +130,67 @@
           "blurb": "Folklorists write down local creatures before they fade, and cryptozoologists go looking for yetis and bunyips in person."
         }
       ]
+    },
+    {
+      "slug": "inventions",
+      "eras": [
+        {
+          "id": "first-cities",
+          "label": "First Cities",
+          "start": -3000,
+          "end": -1200,
+          "weight": 16,
+          "blurb": "Writing starts as a way of counting sheep. Wheels, weights and bronze follow the same few rivers, while people in Mexico, with no news of any of it, are boiling maize with lime and making rubber bounce."
+        },
+        {
+          "id": "iron-and-coin",
+          "label": "Iron & Coin",
+          "start": -1200,
+          "end": -200,
+          "weight": 16,
+          "blurb": "Iron stops being a jewel. China pours it, West Africa smelts it in clay furnaces, and money with a stamp on it appears in Turkey and in Henan within a lifetime of each other. Nobody need have told anybody."
+        },
+        {
+          "id": "roads",
+          "label": "Long Roads",
+          "start": -200,
+          "end": 700,
+          "weight": 18,
+          "blurb": "Paper begins its walk west and takes a thousand years over it. Rome pours concrete under the sea, India gives nothing a number, and the Andes keep their accounts in knots."
+        },
+        {
+          "id": "fire-and-print",
+          "label": "Fire & Print",
+          "start": 700,
+          "end": 1300,
+          "weight": 16,
+          "blurb": "China prints books, prints money, and finds out what saltpetre does. Windmills turn in Iran and then, built quite differently, in Yorkshire. By the end an Italian friar is pleased about spectacles."
+        },
+        {
+          "id": "oceans",
+          "label": "Oceans Meet",
+          "start": 1300,
+          "end": 1700,
+          "weight": 14,
+          "blurb": "Until now the two sides of the Atlantic had invented everything twice or not at all. Ships join them. Presses multiply in Europe, and a good deal of what the Americas knew is burned, banned or left unasked about."
+        },
+        {
+          "id": "coal",
+          "label": "Coal & Wire",
+          "start": 1700,
+          "end": 1900,
+          "weight": 10,
+          "blurb": "Steam pumps water out of coal pits so that more coal can be dug. Messages outrun horses, pain becomes optional, and patent offices make being first worth money, which is when the quarrels about it begin."
+        },
+        {
+          "id": "electronics",
+          "label": "Electric Age",
+          "start": 1900,
+          "end": 2026,
+          "weight": 10,
+          "blurb": "Several people are now close to everything at once, and the prize goes to whoever files. Flight, fertiliser from air, the reactor, the pill and the web are all here. So is a good part of what was invented four thousand years ago."
+        }
+      ]
     }
   ],
   "eras": [

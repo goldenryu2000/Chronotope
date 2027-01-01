@@ -2,9 +2,10 @@
 
 Chronotope is an atlas that renders history as a place and a year at once: a
 map of the world redrawn to match whatever year a timeline is scrubbed to,
-with pins for the people, gods, or creatures who were "there" at that moment.
-The same map engine currently drives three content packs — **philosophy**,
-**mythology**, and **creatures** — all laid over the `world` region.
+with pins for the people, gods, creatures or inventions that were "there" at
+that moment.
+The same map engine currently drives four content packs — **philosophy**,
+**mythology**, **creatures** and **inventions** — all laid over the `world` region.
 
 Content used to live in the repo as JSON; now it lives in Postgres, and the
 browser never talks to Postgres directly. A publish step renders each pack
@@ -66,8 +67,8 @@ commands here, not a replacement for them.
 
 The root of the site is a landing page listing whatever has been published.
 The atlases themselves live at `/<region>/<pack>` — with the committed content
-imported, that is `/world/philosophy`, `/world/mythology`, `/world/creatures`
-and the same three packs read through each regional plate, at `/india/philosophy`,
+imported, that is `/world/philosophy`, `/world/mythology`, `/world/creatures`,
+`/world/inventions` and the same four packs read through each regional plate, at `/india/philosophy`,
 `/europe/philosophy`, `/east-asia/philosophy` and so on. An individual figure
 is a further segment down,
 `/world/philosophy/laozi`.
@@ -90,7 +91,7 @@ A few things about that sequence that are easy to misread:
   silently losing extension provisioning.
 - `scripts/import-legacy.ts --all` reads the previous static build's content
   directory (a machine-local path, set with `LEGACY_CONTENT_DIR`) and imports
-  all three packs, one transaction per pack. It lays them over no region: where
+  all four packs, one transaction per pack. It lays them over no region: where
   a pack is read is the next step's business.
 - `scripts/import-regions.ts` reads `data/regions/` into the `regions` table:
   one file per plate, carrying its edges, its zooms, its periodization, which
@@ -117,10 +118,10 @@ A few things about that sequence that are easy to misread:
   of is refused outright, naming the layer. It runs before `publish-all` for a
   second reason, that a lit stop is validated against the *published* layer to
   check the route actually draws in the year the stop sits in.
-- `scripts/seed-tours.ts` reads the nine guided tours in `data/tours/` into the
+- `scripts/seed-tours.ts` reads the ten guided tours in `data/tours/` into the
   database. It runs *before* `publish-all` because that script publishes packs
   and then tours, and a tour is validated against published packs: seeding
-  afterwards would leave nine tours in the database with no artifact behind them
+  afterwards would leave ten tours in the database with no artifact behind them
   and `/world/tours` empty with nothing to say why.
 - `scripts/publish-all.ts` renders every region and every pack
   into content-hashed JSON files under `public/artifacts/` (gitignored —
@@ -136,7 +137,7 @@ A few things about that sequence that are easy to misread:
 
 ## Importing and publishing content
 
-- `npx tsx scripts/import-legacy.ts --all` imports all three legacy packs.
+- `npx tsx scripts/import-legacy.ts --all` imports all four packs.
   Pass no `--all` for usage help.
 - `npx tsx scripts/import-regions.ts` re-reads `data/regions/` into the
   `regions` table. Safe to re-run; it replaces each plate it finds a file for,
@@ -181,7 +182,7 @@ A few things about that sequence that are easy to misread:
 
 A tour is an ordered walk through views of one region's map: each stop names a
 pack, a year, someone to select and where to put the camera, and carries the
-prose read over it. The nine that ship live in `data/tours/`, are seeded into
+prose read over it. The ten that ship live in `data/tours/`, are seeded into
 Postgres by `scripts/seed-tours.ts`, and are published as content-hashed
 artifacts exactly the way packs are. `/world/tours` lists them; a single stop
 is `/world/tours/gods-grew-quiet/5`, which is a real address that reloads and
@@ -295,7 +296,8 @@ guesses, a clue after each, and a reveal that opens the atlas at that year.
 - **Who can come up** is decided in `src/daily/buildPuzzles.ts`: pictured, and
   with a span no wider than half the timeline. `data/daily/held-back.json`
   leaves out figures whose picture is lettered with their name or whose place
-  is not one place. Look at the picture when adding a figure.
+  is not one place, and inventions still in use,
+  since any recent year would be right. Look at the picture when adding a figure.
 - **The name stays out of the clues.** `src/daily/redact.ts` blanks it, and
   `src/read/dailyPuzzles.test.ts` checks every figure in the pool.
 - **Games are kept in localStorage** and sent nowhere.
@@ -387,7 +389,7 @@ What a plate decides:
 - **Its edges.** `bbox` is what `scripts/build-tiles.ts` clips the boundary
   corpus to, what the camera may travel over, and which figures the atlas
   draws. India shows the ten philosophers, seventeen gods and six creatures who
-  stand inside it, out of the same three published pack artifacts the world
+  stand inside it, out of the same published pack artifacts the world
   atlas reads. Nothing is duplicated per region, and adding a plate republishes
   nothing.
 - **Its depth.** `maxZoom` is how far in the archive is cut. The world stops at

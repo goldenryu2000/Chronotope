@@ -38,7 +38,7 @@ const ui = Inter({
  * them and claim to be the home page.
  */
 const DESCRIPTION =
-  "A historical atlas that redraws the map to match the year, with pins for the people, gods and creatures attested there at that moment.";
+  "A historical atlas that redraws the map to match the year, with pins for the philosophers, gods, creatures and inventions of that moment.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

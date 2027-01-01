@@ -18,7 +18,8 @@
   "packs": [
     "philosophy",
     "mythology",
-    "creatures"
+    "creatures",
+    "inventions"
   ],
   "eras": [
     {

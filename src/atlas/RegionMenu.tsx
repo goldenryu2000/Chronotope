@@ -78,7 +78,7 @@ export default function RegionMenu({ plates, current, activePack, title }: Props
       {open && (
         <div className="regions__popover" role="menu">
           <p className="regions__help">
-            The same figures and the same years, drawn at different scales.
+            The same pins and the same years, drawn at different scales.
           </p>
 
           <ul className="regions__list">

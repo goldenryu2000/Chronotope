@@ -76,7 +76,7 @@ describe('the words', () => {
   it('give the exact figures once it is over', () => {
     expect(whereExactly(judgeWhere(at(-99, 19), philosopher))).toMatch(/^1\d,\d{3} km away$/)
     expect(whenExactly(judgeWhen(at(0, 0, 1500), philosopher))).toBe('1,898 years too late')
-    expect(whenExactly(judgeWhen(at(0, 0, -430), philosopher))).toBe('in their time')
+    expect(whenExactly(judgeWhen(at(0, 0, -430), philosopher))).toBe('in the right time')
     expect(whenExactly(judgeWhen(at(0, 0, -480), philosopher))).toBe('10 years out')
   })
 

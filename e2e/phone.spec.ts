@@ -130,7 +130,7 @@ for (const { name, ...viewport } of SCREENS) {
     test('a long title squeezes out no pack, and its plate opens clear of the dock', async ({ page }) => {
       await opened(page, '/europe/philosophy?year=-400')
       const packs = page.locator('.pack-switcher__option')
-      await expect(packs).toHaveCount(3)
+      await expect(packs).toHaveCount(4)
       for (const pack of await packs.all()) await expectPressable(pack)
       expect(await inTheClear(page.locator('.cluster').first())).toBe(true)
       expect(await fitsAcross(page)).toBe(true)

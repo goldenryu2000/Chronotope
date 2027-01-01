@@ -35,7 +35,7 @@ const shown = (puzzle: Puzzle) => [
 describe('the pool', () => {
   it('is most of a year long and draws on every pack', () => {
     expect(daily.puzzles.length).toBeGreaterThan(180)
-    expect(new Set(daily.puzzles.map((puzzle) => puzzle.pack.slug)).size).toBe(3)
+    expect(new Set(daily.puzzles.map((puzzle) => puzzle.pack.slug)).size).toBe(4)
     expect(new Set(daily.puzzles.map((puzzle) => puzzle.key)).size).toBe(daily.puzzles.length)
   })
 
@@ -56,6 +56,18 @@ describe('the pool', () => {
     const known = all.map(({ pack, slug }) => `${pack}/${slug}`)
     for (const { pack, slugs } of JOINED) {
       expect(known).toEqual(expect.arrayContaining(slugs.map((slug) => `${pack}/${slug}`)))
+    }
+  })
+
+  it('names nothing from a later pack beside a figure that was there before it', () => {
+    const since = new Map(poolOf(daily.puzzles).map(({ key, from = 0 }) => [key, from]))
+    const arrival = (slug: string) => Math.min(...daily.puzzles
+      .filter((puzzle) => puzzle.pack.slug === slug).map((puzzle) => since.get(puzzle.key)!))
+    expect(Math.max(...daily.packs.map((pack) => arrival(pack.slug)))).toBeGreaterThan(0)
+    for (const { pack, answer } of daily.puzzles) {
+      for (const other of answer.company) {
+        expect(arrival(other.pack), `${other.name} beside ${answer.name}`).toBeLessThanOrEqual(arrival(pack.slug))
+      }
     }
   })
 

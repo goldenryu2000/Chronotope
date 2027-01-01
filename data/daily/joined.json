@@ -29,5 +29,34 @@
       "yi-i",
       "zhang-zai"
     ]
+  },
+  {
+    "from": "2027-01-08",
+    "pack": "inventions",
+    "slugs": [
+      "anaesthesia-hanaoka",
+      "astronomical-clock-su-song",
+      "cuneiform",
+      "daguerreotype",
+      "egyptian-hieroglyphs",
+      "electric-telegraph",
+      "ether",
+      "igbo-ukwu-bronze",
+      "indus-script",
+      "indus-weights",
+      "maya-script",
+      "metal-type-korea",
+      "newcomen-engine",
+      "papyrus",
+      "platinum-la-tolita",
+      "post-mill",
+      "quipu",
+      "spade-coins",
+      "stepwell",
+      "stick-chart",
+      "vaccination",
+      "wheeled-figurines",
+      "zero-mesoamerica"
+    ]
   }
 ]

@@ -19,6 +19,9 @@ import type { Entity, Tradition } from '../src/data/schemas'
  */
 export const LEGACY_CONTENT_DIR = requireLegacyContentDir()
 
+/** The folders `--all` imports. A new atlas is a folder there and a name here. */
+export const CONTENT_PACKS = ['philosophy', 'mythology', 'creatures', 'inventions'] as const
+
 function requireLegacyContentDir(): string {
   const dir = process.env.LEGACY_CONTENT_DIR
   if (!dir) {
@@ -188,13 +191,13 @@ if (isMain) {
       await db.delete(tours)
       await db.delete(packs)
 
-      const philosophy = await importPack(`${LEGACY_CONTENT_DIR}/philosophy`)
-      const mythology = await importPack(`${LEGACY_CONTENT_DIR}/mythology`)
-      const creatures = await importPack(`${LEGACY_CONTENT_DIR}/creatures`)
+      const imported: string[] = []
+      for (const slug of CONTENT_PACKS) {
+        const { entities: count } = await importPack(`${LEGACY_CONTENT_DIR}/${slug}`)
+        imported.push(`${slug} (${count} entities)`)
+      }
       console.log(
-        `Imported philosophy (${philosophy.entities} entities), `
-        + `mythology (${mythology.entities} entities), `
-        + `creatures (${creatures.entities} entities). `
+        `Imported ${imported.join(', ')}. `
         + 'Run `npx tsx scripts/import-regions.ts` next to lay them over a region.',
       )
     } else {

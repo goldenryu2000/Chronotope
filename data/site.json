@@ -12,6 +12,12 @@
      "entityCount": 59
     },
     {
+     "slug": "inventions",
+     "title": "Inventions",
+     "subtitle": "what people made, and who had it first",
+     "entityCount": 76
+    },
+    {
      "slug": "mythology",
      "title": "Mythology",
      "subtitle": "who was worshipped, where, and when",
@@ -63,6 +69,12 @@
        "entityCount": 27
       },
       {
+       "slug": "inventions",
+       "title": "Inventions",
+       "subtitle": "what people made, and who had it first",
+       "entityCount": 20
+      },
+      {
        "slug": "mythology",
        "title": "Mythology",
        "subtitle": "who was worshipped, where, and when",
@@ -87,6 +99,12 @@
        "title": "Creatures",
        "subtitle": "what people said was out there",
        "entityCount": 6
+      },
+      {
+       "slug": "inventions",
+       "title": "Inventions",
+       "subtitle": "what people made, and who had it first",
+       "entityCount": 8
       },
       {
        "slug": "mythology",
@@ -120,6 +138,7 @@
    "entryPack": "creatures",
    "packs": [
     "creatures",
+    "inventions",
     "mythology",
     "philosophy"
    ],
@@ -155,6 +174,7 @@
      "entryPack": "creatures",
      "packs": [
       "creatures",
+      "inventions",
       "mythology",
       "philosophy"
      ],
@@ -173,6 +193,7 @@
      "entryPack": "creatures",
      "packs": [
       "creatures",
+      "inventions",
       "mythology",
       "philosophy"
      ],
@@ -213,6 +234,13 @@
      "subtitle": "Athens to Baghdad to Córdoba to Paris, over sixteen centuries",
      "stops": 9,
      "estimatedMinutes": 7
+    },
+    {
+     "slug": "same-idea-twice",
+     "title": "The Same Idea Twice",
+     "subtitle": "What people thought of without being told",
+     "stops": 8,
+     "estimatedMinutes": 6
     },
     {
      "slug": "gods-grew-quiet",
@@ -294,6 +322,10 @@
    "src": "/images/creatures/scylla.jpg",
    "position": "62% 25%"
   },
+  "same-idea-twice": {
+   "name": "Cuneiform",
+   "src": "/images/inventions/cuneiform.jpg"
+  },
   "single-year-1175": {
    "name": "Maimonides",
    "src": "/images/philosophy/maimonides.jpg",
@@ -318,6 +350,11 @@
    "subtitle": "what people said was out there",
    "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
   },
+  "inventions": {
+   "title": "Inventions",
+   "subtitle": "what people made, and who had it first",
+   "artifactUrl": "{artifacts}/packs/inventions/d8db9e974e63043a.json"
+  },
   "mythology": {
    "title": "Mythology",
    "subtitle": "who was worshipped, where, and when",
@@ -339,6 +376,12 @@
      "title": "Creatures",
      "subtitle": "what people said was out there",
      "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
+    },
+    {
+     "slug": "inventions",
+     "title": "Inventions",
+     "subtitle": "what people made, and who had it first",
+     "artifactUrl": "{artifacts}/packs/inventions/d8db9e974e63043a.json"
     },
     {
      "slug": "mythology",
@@ -499,6 +542,15 @@
      "estimatedMinutes": 7,
      "stops": 9,
      "artifactUrl": "{artifacts}/tours/aristotle-in-translation/4209484143dee01a.json"
+    },
+    {
+     "slug": "same-idea-twice",
+     "title": "The Same Idea Twice",
+     "subtitle": "What people thought of without being told",
+     "description": "Some inventions were made once and carried everywhere. Others were made again by people who had never met. This tour tries to tell which is which, from the first accounts in clay to a crystal in New Jersey, and uses paper, which really did walk, to show what being told looks like.",
+     "estimatedMinutes": 6,
+     "stops": 8,
+     "artifactUrl": "{artifacts}/tours/same-idea-twice/ae6357136fddb101.json"
     },
     {
      "slug": "gods-grew-quiet",
@@ -1407,6 +1459,1083 @@
         "place": "Himalayas",
         "traditions": [
          9
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "inventions",
+      "title": "Inventions",
+      "activeOffset": 0,
+      "range": {
+       "start": -3000,
+       "end": 2026
+      },
+      "traditions": [
+       {
+        "slug": "body-medicine",
+        "label": "Body and Medicine",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "food-water",
+        "label": "Food and Water",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "materials",
+        "label": "Materials",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "measuring",
+        "label": "Seeing and Measuring",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "messages",
+        "label": "Messages",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "moving",
+        "label": "Moving",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "number-money",
+        "label": "Number and Money",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "power",
+        "label": "Power",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "writing",
+        "label": "Writing",
+        "area": "Worldwide"
+       }
+      ],
+      "figures": [
+       {
+        "slug": "aeroplane",
+        "name": "Aeroplane",
+        "aka": "Wright Flyer",
+        "start": 1903,
+        "end": 2026,
+        "lng": -75.67,
+        "lat": 36.03,
+        "place": "Kill Devil Hills, North Carolina",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "alphabet",
+        "name": "The alphabet",
+        "aka": "Proto-Sinaitic script",
+        "start": -1850,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 33.46,
+        "lat": 29.04,
+        "place": "Serabit el-Khadim, Sinai",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "anaesthesia-hanaoka",
+        "name": "Hanaoka's anaesthetic",
+        "aka": "Hanaoka Seishū",
+        "start": 1804,
+        "end": 1860,
+        "fuzzy": true,
+        "lng": 135.37,
+        "lat": 34.27,
+        "place": "Kinokawa, Japan",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "antikythera-mechanism",
+        "name": "Antikythera mechanism",
+        "start": -150,
+        "end": -60,
+        "fuzzy": true,
+        "lng": 28.22,
+        "lat": 36.43,
+        "place": "Perhaps Rhodes",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "astrolabe",
+        "name": "Astrolabe",
+        "start": 375,
+        "end": 1800,
+        "fuzzy": true,
+        "lng": 29.89,
+        "lat": 31.2,
+        "place": "Alexandria",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "astronomical-clock-su-song",
+        "name": "Su Song's clock tower",
+        "aka": "Su Song",
+        "start": 1094,
+        "end": 1127,
+        "lng": 114.34,
+        "lat": 34.8,
+        "place": "Kaifeng, Henan",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "banknotes-stockholm",
+        "name": "Banknotes",
+        "aka": "Stockholms Banco",
+        "start": 1661,
+        "end": 2026,
+        "lng": 18.07,
+        "lat": 59.33,
+        "place": "Stockholm",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "cast-iron-china",
+        "name": "Cast iron",
+        "start": -750,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 118.82,
+        "lat": 32.32,
+        "place": "Luhe, near Nanjing",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "cherokee-syllabary",
+        "name": "Cherokee syllabary",
+        "start": 1821,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -85.67,
+        "lat": 34.48,
+        "place": "Willstown, now Alabama",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "chinampa",
+        "name": "Chinampas",
+        "aka": "Chinampa",
+        "start": 1150,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -99.07,
+        "lat": 19.25,
+        "place": "Xochimilco, Valley of Mexico",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "chinese-writing",
+        "name": "Chinese writing",
+        "aka": "Oracle bone script",
+        "start": -1250,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 114.32,
+        "lat": 36.12,
+        "place": "Yinxu, Anyang",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "coinage",
+        "name": "Coins",
+        "aka": "Coin",
+        "start": -630,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 28.04,
+        "lat": 38.49,
+        "place": "Sardis, Lydia",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "compass",
+        "name": "Magnetic compass",
+        "start": 1044,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 114.34,
+        "lat": 34.8,
+        "place": "Kaifeng, Henan",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "contraceptive-pill",
+        "name": "The pill",
+        "aka": "Combined oral contraceptive pill",
+        "start": 1951,
+        "end": 2026,
+        "lng": -99.13,
+        "lat": 19.43,
+        "place": "Mexico City",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "cuneiform",
+        "name": "Cuneiform",
+        "start": -3300,
+        "end": 80,
+        "fuzzy": true,
+        "lng": 45.64,
+        "lat": 31.32,
+        "place": "Uruk, southern Iraq",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "daguerreotype",
+        "name": "Daguerreotype",
+        "start": 1839,
+        "end": 1860,
+        "fuzzy": true,
+        "lng": 2.35,
+        "lat": 48.86,
+        "place": "Paris",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "egyptian-hieroglyphs",
+        "name": "Hieroglyphs",
+        "aka": "Egyptian hieroglyphs",
+        "start": -3250,
+        "end": 394,
+        "fuzzy": true,
+        "lng": 31.91,
+        "lat": 26.18,
+        "place": "Umm el-Qa'ab, Abydos",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "electric-telegraph",
+        "name": "Electric telegraph",
+        "aka": "Electrical telegraph",
+        "start": 1837,
+        "end": 2013,
+        "lng": -0.13,
+        "lat": 51.53,
+        "place": "Euston, London",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "ether",
+        "name": "Ether",
+        "aka": "Ether Dome",
+        "start": 1846,
+        "end": 1970,
+        "fuzzy": true,
+        "lng": -71.07,
+        "lat": 42.36,
+        "place": "Boston",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "flight-recorder",
+        "name": "Flight recorder",
+        "start": 1958,
+        "end": 2026,
+        "lng": 144.92,
+        "lat": -37.83,
+        "place": "Fishermans Bend, Melbourne",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "glassblowing",
+        "name": "Glassblowing",
+        "start": -50,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 35.23,
+        "lat": 31.78,
+        "place": "Jerusalem",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "gunpowder",
+        "name": "Gunpowder",
+        "start": 808,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 112.45,
+        "lat": 34.62,
+        "place": "Luoyang and the Tang courts",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "haber-bosch",
+        "name": "Fertiliser from air",
+        "aka": "Haber–Bosch process",
+        "start": 1909,
+        "end": 2026,
+        "lng": 8.4,
+        "lat": 49.01,
+        "place": "Karlsruhe",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "hangul",
+        "name": "Hangul",
+        "start": 1443,
+        "end": 2026,
+        "lng": 126.98,
+        "lat": 37.58,
+        "place": "Gyeongbokgung, Seoul",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "haya-steel",
+        "name": "Haya steel",
+        "aka": "Haya people",
+        "start": -300,
+        "end": 1925,
+        "fuzzy": true,
+        "lng": 31.77,
+        "lat": -1.46,
+        "place": "Kemondo Bay, Tanzania",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "igbo-ukwu-bronze",
+        "name": "Igbo-Ukwu bronzes",
+        "aka": "Archaeology of Igbo-Ukwu",
+        "start": 850,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": 7.02,
+        "lat": 6.02,
+        "place": "Igbo-Ukwu, Nigeria",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "indus-script",
+        "name": "Indus signs",
+        "aka": "Indus script",
+        "start": -2600,
+        "end": -1900,
+        "fuzzy": true,
+        "lng": 68.14,
+        "lat": 27.33,
+        "place": "Mohenjo-daro",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "indus-weights",
+        "name": "Standard weights",
+        "aka": "Indus Valley Civilisation",
+        "start": -2600,
+        "end": -1900,
+        "fuzzy": true,
+        "lng": 72.86,
+        "lat": 30.63,
+        "place": "Harappa",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "inoculation",
+        "name": "Inoculation",
+        "aka": "Variolation",
+        "start": 1549,
+        "end": 1900,
+        "fuzzy": true,
+        "lng": 115.4,
+        "lat": 30.78,
+        "place": "Luotian, Hubei, China",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "iron-anatolia",
+        "name": "Smelted iron",
+        "aka": "Ferrous metallurgy",
+        "start": -1500,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 34.62,
+        "lat": 40.02,
+        "place": "Hattusa, Anatolia",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "iron-nok",
+        "name": "West African iron",
+        "aka": "Iron metallurgy in Africa",
+        "start": -750,
+        "end": 1950,
+        "fuzzy": true,
+        "lng": 8.02,
+        "lat": 9.49,
+        "place": "Nok, Nigeria",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "lost-wax-casting",
+        "name": "Lost-wax casting",
+        "start": -4000,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 67.62,
+        "lat": 29.38,
+        "place": "Mehrgarh, Balochistan",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "maya-script",
+        "name": "Maya writing",
+        "aka": "Maya script",
+        "start": -300,
+        "end": 1600,
+        "fuzzy": true,
+        "lng": -89.64,
+        "lat": 17.39,
+        "place": "The Petén, Guatemala",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "mechanical-clock",
+        "name": "Mechanical clock",
+        "aka": "Dunstable Priory",
+        "start": 1283,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -0.52,
+        "lat": 51.89,
+        "place": "Dunstable Priory, England",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "metal-type-korea",
+        "name": "Metal movable type",
+        "aka": "Jikji",
+        "start": 1377,
+        "end": 1900,
+        "fuzzy": true,
+        "lng": 127.47,
+        "lat": 36.64,
+        "place": "Heungdeok Temple, Cheongju",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "movable-type-china",
+        "name": "Ceramic movable type",
+        "aka": "Bi Sheng",
+        "start": 1041,
+        "end": 1844,
+        "fuzzy": true,
+        "lng": 115.68,
+        "lat": 30.73,
+        "place": "Yingshan, Hubei",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "newcomen-engine",
+        "name": "Newcomen's steam engine",
+        "aka": "Newcomen atmospheric engine",
+        "start": 1712,
+        "end": 1923,
+        "lng": -2.08,
+        "lat": 52.53,
+        "place": "Tipton, near Dudley",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "nixtamalization",
+        "name": "Nixtamal",
+        "aka": "Nixtamalization",
+        "start": -1500,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -92.15,
+        "lat": 14.55,
+        "place": "Pacific coast of Guatemala",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "nuclear-reactor",
+        "name": "Nuclear reactor",
+        "aka": "Chicago Pile-1",
+        "start": 1942,
+        "end": 2026,
+        "lng": -87.6,
+        "lat": 41.79,
+        "place": "University of Chicago",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "paper",
+        "name": "Paper",
+        "aka": "History of paper",
+        "start": -150,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 106.1,
+        "lat": 34.4,
+        "place": "Fangmatan, Gansu",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "paper-money",
+        "name": "Paper money",
+        "aka": "Jiaozi",
+        "start": 1024,
+        "end": 1450,
+        "fuzzy": true,
+        "lng": 104.06,
+        "lat": 30.66,
+        "place": "Chengdu, Sichuan",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "papyrus",
+        "name": "Papyrus",
+        "start": -3000,
+        "end": 1087,
+        "fuzzy": true,
+        "lng": 32.66,
+        "lat": 28.89,
+        "place": "Egypt; oldest written rolls from Wadi al-Jarf",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "penicillin",
+        "name": "Penicillin",
+        "start": 1928,
+        "end": 2026,
+        "lng": -0.17,
+        "lat": 51.52,
+        "place": "St Mary's Hospital, London",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "photography-brazil",
+        "name": "Photography in Brazil",
+        "aka": "Hércules Florence",
+        "start": 1833,
+        "end": 1839,
+        "lng": -47.06,
+        "lat": -22.91,
+        "place": "Campinas, Brazil",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "platinum-la-tolita",
+        "name": "Platinum working",
+        "aka": "Tumaco-La Tolita culture",
+        "start": -350,
+        "end": 400,
+        "fuzzy": true,
+        "lng": -79.05,
+        "lat": 1.1,
+        "place": "La Tolita, Ecuador",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "post-mill",
+        "name": "Post mill",
+        "start": 1185,
+        "end": 1900,
+        "fuzzy": true,
+        "lng": -0.6,
+        "lat": 53.77,
+        "place": "Weedley, Yorkshire",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "pound-lock",
+        "name": "Canal lock",
+        "start": 984,
+        "end": 2026,
+        "lng": 119.11,
+        "lat": 33.55,
+        "place": "Huai'an, Grand Canal",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "printing-press",
+        "name": "The printing press",
+        "start": 1452,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 8.27,
+        "lat": 50,
+        "place": "Mainz",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "puquios",
+        "name": "Puquios",
+        "start": 500,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -74.91,
+        "lat": -14.83,
+        "place": "Cantalloc, Nazca",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "qanat",
+        "name": "Qanat",
+        "start": -700,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 58.68,
+        "lat": 34.33,
+        "place": "Gonabad, Iran",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "quipu",
+        "name": "Khipu",
+        "aka": "Quipu",
+        "start": 600,
+        "end": 1920,
+        "fuzzy": true,
+        "lng": -74.2,
+        "lat": -13.06,
+        "place": "Wari, Peru",
+        "traditions": [
+         6,
+         8
+        ]
+       },
+       {
+        "slug": "rhinoplasty",
+        "name": "Nose reconstruction",
+        "aka": "Rhinoplasty",
+        "start": -100,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 83.01,
+        "lat": 25.32,
+        "place": "Varanasi, by tradition",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "roman-concrete",
+        "name": "Roman concrete",
+        "start": -150,
+        "end": 500,
+        "fuzzy": true,
+        "lng": 14.09,
+        "lat": 40.84,
+        "place": "Pozzuoli, Bay of Naples",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "rope-bridge",
+        "name": "Grass rope bridges",
+        "aka": "Inca rope bridge",
+        "start": 1400,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -71.48,
+        "lat": -14.38,
+        "place": "Q'eswachaka, Peru",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "rubber",
+        "name": "Rubber",
+        "aka": "Mesoamerican rubber balls",
+        "start": -1600,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -94.64,
+        "lat": 17.62,
+        "place": "El Manatí, Veracruz",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "silk",
+        "name": "Silk",
+        "aka": "History of silk",
+        "start": -3600,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 113.38,
+        "lat": 34.79,
+        "place": "Qingtai, Xingyang",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "snow-goggles",
+        "name": "Snow goggles",
+        "start": 100,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -171.7,
+        "lat": 63.78,
+        "place": "St Lawrence Island, Bering Sea",
+        "traditions": [
+         0,
+         3
+        ]
+       },
+       {
+        "slug": "spade-coins",
+        "name": "Spade money",
+        "start": -600,
+        "end": -221,
+        "fuzzy": true,
+        "lng": 113.65,
+        "lat": 34.75,
+        "place": "Guanzhuang, Xingyang",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "spectacles",
+        "name": "Spectacles",
+        "aka": "Glasses",
+        "start": 1290,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 10.4,
+        "lat": 43.72,
+        "place": "Pisa",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "stepwell",
+        "name": "Stepwells",
+        "aka": "Stepwell",
+        "start": 600,
+        "end": 1870,
+        "fuzzy": true,
+        "lng": 70.12,
+        "lat": 21.78,
+        "place": "Dhank, Gujarat",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "stick-chart",
+        "name": "Stick charts",
+        "aka": "Marshall Islands stick chart",
+        "start": 1800,
+        "end": 1950,
+        "fuzzy": true,
+        "lng": 171.38,
+        "lat": 7.08,
+        "place": "Marshall Islands",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "stirrup",
+        "name": "Stirrups",
+        "aka": "Stirrup",
+        "start": 271,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 118.78,
+        "lat": 32.06,
+        "place": "Nanjing",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "sugar",
+        "name": "Granulated sugar",
+        "aka": "History of sugar",
+        "start": 350,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 85.14,
+        "lat": 25.59,
+        "place": "The Ganges plain, India",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "telescope",
+        "name": "Telescope",
+        "start": 1608,
+        "end": 2026,
+        "lng": 3.62,
+        "lat": 51.5,
+        "place": "Middelburg, Zeeland",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "transistor",
+        "name": "Transistor",
+        "start": 1947,
+        "end": 2026,
+        "lng": -74.4,
+        "lat": 40.7,
+        "place": "Murray Hill, New Jersey",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "vaccination",
+        "name": "Smallpox vaccine",
+        "start": 1796,
+        "end": 1980,
+        "lng": -2.46,
+        "lat": 51.69,
+        "place": "Berkeley, Gloucestershire",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "vai-syllabary",
+        "name": "Vai syllabary",
+        "start": 1833,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -11.37,
+        "lat": 6.75,
+        "place": "Grand Cape Mount, Liberia",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "voyaging-canoe",
+        "name": "Double-hulled canoe",
+        "aka": "Polynesian navigation",
+        "start": -900,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -175.13,
+        "lat": -21.15,
+        "place": "Tongatapu, Tonga",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "wheel",
+        "name": "The wheel",
+        "start": -3500,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 20.36,
+        "lat": 50.34,
+        "place": "Bronocice, Poland",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "wheeled-figurines",
+        "name": "Wheels without carts",
+        "aka": "Remojadas",
+        "start": 550,
+        "end": 900,
+        "fuzzy": true,
+        "lng": -96.06,
+        "lat": 18.8,
+        "place": "Central Veracruz, Mexico",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "windmill-sistan",
+        "name": "Upright-axle windmills",
+        "aka": "Panemone windmill",
+        "start": 850,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 61.49,
+        "lat": 31.03,
+        "place": "Sistan, on the Iranian and Afghan border",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "woodblock-printing",
+        "name": "Woodblock printing",
+        "start": 660,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 108.94,
+        "lat": 34.26,
+        "place": "Chang'an, now Xi'an",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "wootz-steel",
+        "name": "Wootz steel",
+        "start": -500,
+        "end": 1900,
+        "fuzzy": true,
+        "lng": 77.51,
+        "lat": 11.11,
+        "place": "Kodumanal, Tamil Nadu",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "world-wide-web",
+        "name": "World Wide Web",
+        "start": 1990,
+        "end": 2026,
+        "lng": 6.06,
+        "lat": 46.23,
+        "place": "CERN, Geneva",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "zero-india",
+        "name": "Zero as a number",
+        "aka": "0",
+        "start": 628,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 72.25,
+        "lat": 25,
+        "place": "Bhinmal, Rajasthan",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "zero-mesoamerica",
+        "name": "Zero in the Long Count",
+        "aka": "Maya numerals",
+        "start": -36,
+        "end": 1600,
+        "fuzzy": true,
+        "lng": -93,
+        "lat": 16.7,
+        "place": "Chiapa de Corzo, Mexico",
+        "traditions": [
+         6
         ]
        }
       ]
@@ -5333,6 +6462,12 @@
       "stops": 9
      },
      {
+      "slug": "same-idea-twice",
+      "title": "The Same Idea Twice",
+      "subtitle": "What people thought of without being told",
+      "stops": 8
+     },
+     {
       "slug": "gods-grew-quiet",
       "title": "When the Gods Grew Quiet",
       "subtitle": "How explaining the world stopped being a story about someone",
@@ -5875,6 +7010,378 @@
      "lat": 28,
      "src": "/images/creatures/yeti.jpg",
      "position": "50% 10%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "lost-wax-casting",
+     "name": "Lost-wax casting",
+     "start": -4000,
+     "end": 2026,
+     "lng": 67.617,
+     "lat": 29.383,
+     "src": "/images/inventions/lost-wax-casting.jpg",
+     "position": "45% 15%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "silk",
+     "name": "Silk",
+     "start": -3600,
+     "end": 2026,
+     "lng": 113.384,
+     "lat": 34.7875,
+     "src": "/images/inventions/silk.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "cuneiform",
+     "name": "Cuneiform",
+     "start": -3300,
+     "end": 80,
+     "lng": 45.637,
+     "lat": 31.324,
+     "src": "/images/inventions/cuneiform.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "egyptian-hieroglyphs",
+     "name": "Hieroglyphs",
+     "start": -3250,
+     "end": 394,
+     "lng": 31.908,
+     "lat": 26.175,
+     "src": "/images/inventions/egyptian-hieroglyphs.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "papyrus",
+     "name": "Papyrus",
+     "start": -3000,
+     "end": 1087,
+     "lng": 32.658,
+     "lat": 28.892,
+     "src": "/images/inventions/papyrus.jpg",
+     "position": "50% 30%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "indus-script",
+     "name": "Indus signs",
+     "start": -2600,
+     "end": -1900,
+     "lng": 68.139,
+     "lat": 27.329,
+     "src": "/images/inventions/indus-script.jpg",
+     "position": "26% 50%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "alphabet",
+     "name": "The alphabet",
+     "start": -1850,
+     "end": 2026,
+     "lng": 33.459,
+     "lat": 29.037,
+     "src": "/images/inventions/alphabet.jpg",
+     "position": "45% 60%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "nixtamalization",
+     "name": "Nixtamal",
+     "start": -1500,
+     "end": 2026,
+     "lng": -92.15,
+     "lat": 14.55,
+     "src": "/images/inventions/nixtamalization.jpg",
+     "position": "50% 65%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "voyaging-canoe",
+     "name": "Double-hulled canoe",
+     "start": -900,
+     "end": 2026,
+     "lng": -175.126,
+     "lat": -21.151,
+     "src": "/images/inventions/voyaging-canoe.jpg",
+     "position": "35% 60%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "platinum-la-tolita",
+     "name": "Platinum working",
+     "start": -350,
+     "end": 400,
+     "lng": -79.05,
+     "lat": 1.1,
+     "src": "/images/inventions/platinum-la-tolita.jpg",
+     "position": "50% 45%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "maya-script",
+     "name": "Maya writing",
+     "start": -300,
+     "end": 1600,
+     "lng": -89.635,
+     "lat": 17.395,
+     "src": "/images/inventions/maya-script.jpg",
+     "position": "68% 35%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "paper",
+     "name": "Paper",
+     "start": -150,
+     "end": 2026,
+     "lng": 106.1,
+     "lat": 34.4,
+     "src": "/images/inventions/paper.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "zero-mesoamerica",
+     "name": "Zero in the Long Count",
+     "start": -36,
+     "end": 1600,
+     "lng": -93.004,
+     "lat": 16.703,
+     "src": "/images/inventions/zero-mesoamerica.jpg",
+     "position": "70% 45%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "quipu",
+     "name": "Khipu",
+     "start": 600,
+     "end": 1920,
+     "lng": -74.199,
+     "lat": -13.061,
+     "src": "/images/inventions/quipu.jpg",
+     "position": "50% 60%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "woodblock-printing",
+     "name": "Woodblock printing",
+     "start": 660,
+     "end": 2026,
+     "lng": 108.942,
+     "lat": 34.261,
+     "src": "/images/inventions/woodblock-printing.jpg",
+     "position": "55% 40%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "gunpowder",
+     "name": "Gunpowder",
+     "start": 808,
+     "end": 2026,
+     "lng": 112.454,
+     "lat": 34.62,
+     "src": "/images/inventions/gunpowder.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "compass",
+     "name": "Magnetic compass",
+     "start": 1044,
+     "end": 2026,
+     "lng": 114.345,
+     "lat": 34.795,
+     "src": "/images/inventions/compass.jpg",
+     "position": "55% 35%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "astronomical-clock-su-song",
+     "name": "Su Song's clock tower",
+     "start": 1094,
+     "end": 1127,
+     "lng": 114.345,
+     "lat": 34.795,
+     "src": "/images/inventions/astronomical-clock-su-song.jpg",
+     "position": "50% 55%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "post-mill",
+     "name": "Post mill",
+     "start": 1185,
+     "end": 1900,
+     "lng": -0.6,
+     "lat": 53.77,
+     "src": "/images/inventions/post-mill.jpg",
+     "position": "50% 45%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "spectacles",
+     "name": "Spectacles",
+     "start": 1290,
+     "end": 2026,
+     "lng": 10.4,
+     "lat": 43.717,
+     "src": "/images/inventions/spectacles.jpg",
+     "position": "38% 25%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "metal-type-korea",
+     "name": "Metal movable type",
+     "start": 1377,
+     "end": 1900,
+     "lng": 127.472,
+     "lat": 36.644,
+     "src": "/images/inventions/metal-type-korea.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "hangul",
+     "name": "Hangul",
+     "start": 1443,
+     "end": 2026,
+     "lng": 126.977,
+     "lat": 37.58,
+     "src": "/images/inventions/hangul.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "telescope",
+     "name": "Telescope",
+     "start": 1608,
+     "end": 2026,
+     "lng": 3.617,
+     "lat": 51.5,
+     "src": "/images/inventions/telescope.jpg",
+     "position": "72% 30%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "banknotes-stockholm",
+     "name": "Banknotes",
+     "start": 1661,
+     "end": 2026,
+     "lng": 18.071,
+     "lat": 59.325,
+     "src": "/images/inventions/banknotes-stockholm.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "newcomen-engine",
+     "name": "Newcomen's steam engine",
+     "start": 1712,
+     "end": 1923,
+     "lng": -2.075,
+     "lat": 52.526,
+     "src": "/images/inventions/newcomen-engine.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "anaesthesia-hanaoka",
+     "name": "Hanaoka's anaesthetic",
+     "start": 1804,
+     "end": 1860,
+     "lng": 135.365,
+     "lat": 34.266,
+     "src": "/images/inventions/anaesthesia-hanaoka.jpg",
+     "position": "45% 35%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "cherokee-syllabary",
+     "name": "Cherokee syllabary",
+     "start": 1821,
+     "end": 2026,
+     "lng": -85.667,
+     "lat": 34.483,
+     "src": "/images/inventions/cherokee-syllabary.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "photography-brazil",
+     "name": "Photography in Brazil",
+     "start": 1833,
+     "end": 1839,
+     "lng": -47.061,
+     "lat": -22.906,
+     "src": "/images/inventions/photography-brazil.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "vai-syllabary",
+     "name": "Vai syllabary",
+     "start": 1833,
+     "end": 2026,
+     "lng": -11.367,
+     "lat": 6.75,
+     "src": "/images/inventions/vai-syllabary.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "daguerreotype",
+     "name": "Daguerreotype",
+     "start": 1839,
+     "end": 1860,
+     "lng": 2.352,
+     "lat": 48.857,
+     "src": "/images/inventions/daguerreotype.jpg",
+     "position": "40% 50%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "ether",
+     "name": "Ether",
+     "start": 1846,
+     "end": 1970,
+     "lng": -71.0679,
+     "lat": 42.3635,
+     "src": "/images/inventions/ether.jpg",
+     "position": "50% 50%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "aeroplane",
+     "name": "Aeroplane",
+     "start": 1903,
+     "end": 2026,
+     "lng": -75.67,
+     "lat": 36.026,
+     "src": "/images/inventions/aeroplane.jpg",
+     "position": "55% 45%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "nuclear-reactor",
+     "name": "Nuclear reactor",
+     "start": 1942,
+     "end": 2026,
+     "lng": -87.601,
+     "lat": 41.7925,
+     "src": "/images/inventions/nuclear-reactor.jpg",
+     "position": "40% 50%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "transistor",
+     "name": "Transistor",
+     "start": 1947,
+     "end": 2026,
+     "lng": -74.401,
+     "lat": 40.695,
+     "src": "/images/inventions/transistor.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "flight-recorder",
+     "name": "Flight recorder",
+     "start": 1958,
+     "end": 2026,
+     "lng": 144.917,
+     "lat": -37.827,
+     "src": "/images/inventions/flight-recorder.jpg",
+     "position": "50% 60%"
     },
     {
      "pack": "mythology",
@@ -9266,6 +10773,12 @@
      "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
     },
     {
+     "slug": "inventions",
+     "title": "Inventions",
+     "subtitle": "what people made, and who had it first",
+     "artifactUrl": "{artifacts}/packs/inventions/d8db9e974e63043a.json"
+    },
+    {
      "slug": "mythology",
      "title": "Mythology",
      "subtitle": "who was worshipped, where, and when",
@@ -9779,6 +11292,324 @@
         "place": "Europe",
         "traditions": [
          2
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "inventions",
+      "title": "Inventions",
+      "activeOffset": 0,
+      "range": {
+       "start": -3000,
+       "end": 2026
+      },
+      "traditions": [
+       {
+        "slug": "body-medicine",
+        "label": "Body and Medicine",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "food-water",
+        "label": "Food and Water",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "materials",
+        "label": "Materials",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "measuring",
+        "label": "Seeing and Measuring",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "messages",
+        "label": "Messages",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "moving",
+        "label": "Moving",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "number-money",
+        "label": "Number and Money",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "power",
+        "label": "Power",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "writing",
+        "label": "Writing",
+        "area": "Worldwide"
+       }
+      ],
+      "figures": [
+       {
+        "slug": "antikythera-mechanism",
+        "name": "Antikythera mechanism",
+        "start": -150,
+        "end": -60,
+        "fuzzy": true,
+        "lng": 28.22,
+        "lat": 36.43,
+        "place": "Perhaps Rhodes",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "astrolabe",
+        "name": "Astrolabe",
+        "start": 375,
+        "end": 1800,
+        "fuzzy": true,
+        "lng": 29.89,
+        "lat": 31.2,
+        "place": "Alexandria",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "banknotes-stockholm",
+        "name": "Banknotes",
+        "aka": "Stockholms Banco",
+        "start": 1661,
+        "end": 2026,
+        "lng": 18.07,
+        "lat": 59.33,
+        "place": "Stockholm",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "coinage",
+        "name": "Coins",
+        "aka": "Coin",
+        "start": -630,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 28.04,
+        "lat": 38.49,
+        "place": "Sardis, Lydia",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "daguerreotype",
+        "name": "Daguerreotype",
+        "start": 1839,
+        "end": 1860,
+        "fuzzy": true,
+        "lng": 2.35,
+        "lat": 48.86,
+        "place": "Paris",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "electric-telegraph",
+        "name": "Electric telegraph",
+        "aka": "Electrical telegraph",
+        "start": 1837,
+        "end": 2013,
+        "lng": -0.13,
+        "lat": 51.53,
+        "place": "Euston, London",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "glassblowing",
+        "name": "Glassblowing",
+        "start": -50,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 35.23,
+        "lat": 31.78,
+        "place": "Jerusalem",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "haber-bosch",
+        "name": "Fertiliser from air",
+        "aka": "Haber–Bosch process",
+        "start": 1909,
+        "end": 2026,
+        "lng": 8.4,
+        "lat": 49.01,
+        "place": "Karlsruhe",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "iron-anatolia",
+        "name": "Smelted iron",
+        "aka": "Ferrous metallurgy",
+        "start": -1500,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 34.62,
+        "lat": 40.02,
+        "place": "Hattusa, Anatolia",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "mechanical-clock",
+        "name": "Mechanical clock",
+        "aka": "Dunstable Priory",
+        "start": 1283,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -0.52,
+        "lat": 51.89,
+        "place": "Dunstable Priory, England",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "newcomen-engine",
+        "name": "Newcomen's steam engine",
+        "aka": "Newcomen atmospheric engine",
+        "start": 1712,
+        "end": 1923,
+        "lng": -2.08,
+        "lat": 52.53,
+        "place": "Tipton, near Dudley",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "penicillin",
+        "name": "Penicillin",
+        "start": 1928,
+        "end": 2026,
+        "lng": -0.17,
+        "lat": 51.52,
+        "place": "St Mary's Hospital, London",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "post-mill",
+        "name": "Post mill",
+        "start": 1185,
+        "end": 1900,
+        "fuzzy": true,
+        "lng": -0.6,
+        "lat": 53.77,
+        "place": "Weedley, Yorkshire",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "printing-press",
+        "name": "The printing press",
+        "start": 1452,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 8.27,
+        "lat": 50,
+        "place": "Mainz",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "roman-concrete",
+        "name": "Roman concrete",
+        "start": -150,
+        "end": 500,
+        "fuzzy": true,
+        "lng": 14.09,
+        "lat": 40.84,
+        "place": "Pozzuoli, Bay of Naples",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "spectacles",
+        "name": "Spectacles",
+        "aka": "Glasses",
+        "start": 1290,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 10.4,
+        "lat": 43.72,
+        "place": "Pisa",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "telescope",
+        "name": "Telescope",
+        "start": 1608,
+        "end": 2026,
+        "lng": 3.62,
+        "lat": 51.5,
+        "place": "Middelburg, Zeeland",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "vaccination",
+        "name": "Smallpox vaccine",
+        "start": 1796,
+        "end": 1980,
+        "lng": -2.46,
+        "lat": 51.69,
+        "place": "Berkeley, Gloucestershire",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "wheel",
+        "name": "The wheel",
+        "start": -3500,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 20.36,
+        "lat": 50.34,
+        "place": "Bronocice, Poland",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "world-wide-web",
+        "name": "World Wide Web",
+        "start": 1990,
+        "end": 2026,
+        "lng": 6.06,
+        "lat": 46.23,
+        "place": "CERN, Geneva",
+        "traditions": [
+         4
         ]
        }
       ]
@@ -11675,6 +13506,70 @@
      "src": "/images/creatures/kelpie.jpg"
     },
     {
+     "pack": "inventions",
+     "slug": "post-mill",
+     "name": "Post mill",
+     "start": 1185,
+     "end": 1900,
+     "lng": -0.6,
+     "lat": 53.77,
+     "src": "/images/inventions/post-mill.jpg",
+     "position": "50% 45%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "spectacles",
+     "name": "Spectacles",
+     "start": 1290,
+     "end": 2026,
+     "lng": 10.4,
+     "lat": 43.717,
+     "src": "/images/inventions/spectacles.jpg",
+     "position": "38% 25%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "telescope",
+     "name": "Telescope",
+     "start": 1608,
+     "end": 2026,
+     "lng": 3.617,
+     "lat": 51.5,
+     "src": "/images/inventions/telescope.jpg",
+     "position": "72% 30%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "banknotes-stockholm",
+     "name": "Banknotes",
+     "start": 1661,
+     "end": 2026,
+     "lng": 18.071,
+     "lat": 59.325,
+     "src": "/images/inventions/banknotes-stockholm.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "newcomen-engine",
+     "name": "Newcomen's steam engine",
+     "start": 1712,
+     "end": 1923,
+     "lng": -2.075,
+     "lat": 52.526,
+     "src": "/images/inventions/newcomen-engine.jpg"
+    },
+    {
+     "pack": "inventions",
+     "slug": "daguerreotype",
+     "name": "Daguerreotype",
+     "start": 1839,
+     "end": 1860,
+     "lng": 2.352,
+     "lat": 48.857,
+     "src": "/images/inventions/daguerreotype.jpg",
+     "position": "40% 50%"
+    },
+    {
      "pack": "mythology",
      "slug": "ptah",
      "name": "Ptah",
@@ -12358,6 +14253,12 @@
      "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
     },
     {
+     "slug": "inventions",
+     "title": "Inventions",
+     "subtitle": "what people made, and who had it first",
+     "artifactUrl": "{artifacts}/packs/inventions/d8db9e974e63043a.json"
+    },
+    {
      "slug": "mythology",
      "title": "Mythology",
      "subtitle": "who was worshipped, where, and when",
@@ -12541,6 +14442,154 @@
         "place": "Himalayas",
         "traditions": [
          2
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "inventions",
+      "title": "Inventions",
+      "activeOffset": 0,
+      "range": {
+       "start": -3000,
+       "end": 2026
+      },
+      "traditions": [
+       {
+        "slug": "body-medicine",
+        "label": "Body and Medicine",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "food-water",
+        "label": "Food and Water",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "materials",
+        "label": "Materials",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "number-money",
+        "label": "Number and Money",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "writing",
+        "label": "Writing",
+        "area": "Worldwide"
+       }
+      ],
+      "figures": [
+       {
+        "slug": "indus-script",
+        "name": "Indus signs",
+        "aka": "Indus script",
+        "start": -2600,
+        "end": -1900,
+        "fuzzy": true,
+        "lng": 68.14,
+        "lat": 27.33,
+        "place": "Mohenjo-daro",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "indus-weights",
+        "name": "Standard weights",
+        "aka": "Indus Valley Civilisation",
+        "start": -2600,
+        "end": -1900,
+        "fuzzy": true,
+        "lng": 72.86,
+        "lat": 30.63,
+        "place": "Harappa",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "lost-wax-casting",
+        "name": "Lost-wax casting",
+        "start": -4000,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 67.62,
+        "lat": 29.38,
+        "place": "Mehrgarh, Balochistan",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "rhinoplasty",
+        "name": "Nose reconstruction",
+        "aka": "Rhinoplasty",
+        "start": -100,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 83.01,
+        "lat": 25.32,
+        "place": "Varanasi, by tradition",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "stepwell",
+        "name": "Stepwells",
+        "aka": "Stepwell",
+        "start": 600,
+        "end": 1870,
+        "fuzzy": true,
+        "lng": 70.12,
+        "lat": 21.78,
+        "place": "Dhank, Gujarat",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "sugar",
+        "name": "Granulated sugar",
+        "aka": "History of sugar",
+        "start": 350,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 85.14,
+        "lat": 25.59,
+        "place": "The Ganges plain, India",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "wootz-steel",
+        "name": "Wootz steel",
+        "start": -500,
+        "end": 1900,
+        "fuzzy": true,
+        "lng": 77.51,
+        "lat": 11.11,
+        "place": "Kodumanal, Tamil Nadu",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "zero-india",
+        "name": "Zero as a number",
+        "aka": "0",
+        "start": 628,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 72.25,
+        "lat": 25,
+        "place": "Bhinmal, Rajasthan",
+        "traditions": [
+         3
         ]
        }
       ]
@@ -13085,6 +15134,28 @@
      "lat": 28,
      "src": "/images/creatures/yeti.jpg",
      "position": "50% 10%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "lost-wax-casting",
+     "name": "Lost-wax casting",
+     "start": -4000,
+     "end": 2026,
+     "lng": 67.617,
+     "lat": 29.383,
+     "src": "/images/inventions/lost-wax-casting.jpg",
+     "position": "45% 15%"
+    },
+    {
+     "pack": "inventions",
+     "slug": "indus-script",
+     "name": "Indus signs",
+     "start": -2600,
+     "end": -1900,
+     "lng": 68.139,
+     "lat": 27.329,
+     "src": "/images/inventions/indus-script.jpg",
+     "position": "26% 50%"
     },
     {
      "pack": "mythology",
@@ -13800,6 +15871,129 @@
      "entityId": "thomas-aquinas",
      "layers": [],
      "stops": 9
+    }
+   ]
+  },
+  "same-idea-twice": {
+   "region": "world",
+   "title": "The Same Idea Twice",
+   "subtitle": "What people thought of without being told",
+   "description": "Some inventions were made once and carried everywhere. Others were made again by people who had never met. This tour tries to tell which is which, from the first accounts in clay to a crystal in New Jersey, and uses paper, which really did walk, to show what being told looks like.",
+   "artifactUrl": "{artifacts}/tours/same-idea-twice/ae6357136fddb101.json",
+   "stops": [
+    {
+     "pack": "inventions",
+     "year": -3000,
+     "camera": {
+      "zoom": 4.8,
+      "center": [
+       45,
+       31.9
+      ]
+     },
+     "entityId": "cuneiform",
+     "layers": [],
+     "stops": 8
+    },
+    {
+     "pack": "inventions",
+     "year": -1200,
+     "camera": {
+      "zoom": 4.8,
+      "center": [
+       113.6,
+       35.6
+      ]
+     },
+     "entityId": "chinese-writing",
+     "layers": [],
+     "stops": 8
+    },
+    {
+     "pack": "inventions",
+     "year": -200,
+     "camera": {
+      "zoom": 5,
+      "center": [
+       -89.9,
+       17.1
+      ]
+     },
+     "entityId": "maya-script",
+     "layers": [],
+     "stops": 8
+    },
+    {
+     "pack": "inventions",
+     "year": 640,
+     "camera": {
+      "zoom": 4.8,
+      "center": [
+       73.6,
+       25.4
+      ]
+     },
+     "entityId": "zero-india",
+     "layers": [],
+     "stops": 8
+    },
+    {
+     "pack": "inventions",
+     "year": 750,
+     "camera": {
+      "zoom": 5.2,
+      "center": [
+       -96.4,
+       19
+      ]
+     },
+     "entityId": "wheeled-figurines",
+     "layers": [],
+     "stops": 8
+    },
+    {
+     "pack": "inventions",
+     "year": 800,
+     "camera": {
+      "zoom": 4,
+      "center": [
+       104.6,
+       35.6
+      ]
+     },
+     "entityId": "paper",
+     "layers": [
+      "silk-road"
+     ],
+     "stops": 8
+    },
+    {
+     "pack": "inventions",
+     "year": 1200,
+     "camera": {
+      "zoom": 5.4,
+      "center": [
+       -1,
+       53.5
+      ]
+     },
+     "entityId": "post-mill",
+     "layers": [],
+     "stops": 8
+    },
+    {
+     "pack": "inventions",
+     "year": 1965,
+     "camera": {
+      "zoom": 5,
+      "center": [
+       -75.3,
+       40.9
+      ]
+     },
+     "entityId": "transistor",
+     "layers": [],
+     "stops": 8
     }
    ]
   },
@@ -16084,6 +18278,2092 @@
     "packSlug": "creatures",
     "traditions": [
      "Himalayan"
+    ]
+   }
+  },
+  "inventions": {
+   "aeroplane": {
+    "name": "Aeroplane",
+    "place": "Kill Devil Hills, North Carolina",
+    "start": 1903,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Others had engines. The Wrights, who mended bicycles, had worked out how to steer. The first flight covered 37 metres. New Zealand, Brazil and Connecticut each have a rival to put forward.",
+    "ideas": [
+     "control before power",
+     "twelve seconds",
+     "other claimants"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Wright_Flyer",
+    "image": {
+     "file": "aeroplane.jpg",
+     "focus": [
+      55,
+      45
+     ],
+     "credit": "John T. Daniels",
+     "source": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "alphabet": {
+    "name": "The alphabet",
+    "place": "Serabit el-Khadim, Sinai",
+    "start": -1850,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Semitic speakers around the Egyptian mines took a few dozen hieroglyphs and used each for one sound of their own language. Most alphabets alive today descend from that shortcut.",
+    "ideas": [
+     "signs for sounds alone",
+     "borrowed pictures",
+     "parent of most alphabets"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Proto-Sinaitic_script",
+    "image": {
+     "file": "alphabet.jpg",
+     "focus": [
+      45,
+      60
+     ],
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:Ba%60alat.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "anaesthesia-hanaoka": {
+    "name": "Hanaoka's anaesthetic",
+    "place": "Kinokawa, Japan",
+    "start": 1804,
+    "end": 1860,
+    "fuzzy": true,
+    "blurb": "Forty-two years before Boston, Hanaoka Seishu put a woman to sleep with a herbal drink and removed a breast tumour. Testing it had cost his wife her sight. His pupils swore not to give away the recipe.",
+    "ideas": [
+     "a herbal drink",
+     "tested on his family",
+     "kept secret"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Hanaoka_Seish%C5%AB",
+    "image": {
+     "file": "anaesthesia-hanaoka.jpg",
+     "focus": [
+      45,
+      35
+     ],
+     "credit": "Hanaoka Seishū",
+     "source": "https://commons.wikimedia.org/wiki/File:Image_from_%22Surgical_Casebook%22_by_Hanaoka_Seishu.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine"
+    ]
+   },
+   "antikythera-mechanism": {
+    "name": "Antikythera mechanism",
+    "place": "Perhaps Rhodes",
+    "start": -150,
+    "end": -60,
+    "fuzzy": true,
+    "blurb": "A box of bronze gears that showed the Moon, the calendar and coming eclipses. It is known from one shipwreck. Where it was made is a guess. It cannot have been the first of its kind, or the only one.",
+    "ideas": [
+     "bronze gears",
+     "eclipses ahead of time",
+     "nothing like it for a thousand years"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+    "image": {
+     "file": "antikythera-mechanism.jpg",
+     "credit": "Marsyas",
+     "source": "https://commons.wikimedia.org/wiki/File:NAMA_Machine_d%27Anticyth%C3%A8re_1.jpg",
+     "licence": "CC BY 2.5"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "astrolabe": {
+    "name": "Astrolabe",
+    "place": "Alexandria",
+    "start": 375,
+    "end": 1800,
+    "fuzzy": true,
+    "blurb": "A map of the sky flat enough to hang from a thumb. Theon of Alexandria wrote about one in the 300s; his daughter Hypatia often gets the credit, from a misread letter. The oldest that survives is from 927.",
+    "ideas": [
+     "the sky laid flat",
+     "time from a star",
+     "perfected in Baghdad"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Astrolabe",
+    "image": {
+     "file": "astrolabe.jpg",
+     "credit": "Ragesoss",
+     "source": "https://commons.wikimedia.org/wiki/File:Yale%27s_Hartmann_astrolabe.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "astronomical-clock-su-song": {
+    "name": "Su Song's clock tower",
+    "place": "Kaifeng, Henan",
+    "start": 1094,
+    "end": 1127,
+    "fuzzy": false,
+    "blurb": "A tower with a water wheel, a star globe and wooden figures that came out to tell the hours. Invaders carried it north in 1127 and could not put it together again. Su Song's drawings survive, which is how we know.",
+    "ideas": [
+     "driven by water",
+     "a wheel that stops and starts",
+     "taken apart by invaders"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Su_Song",
+    "image": {
+     "file": "astronomical-clock-su-song.jpg",
+     "focus": [
+      50,
+      55
+     ],
+     "credit": "Su Song",
+     "source": "https://commons.wikimedia.org/wiki/File:Clock_Tower_from_Su_Song%27s_Book_desmear.JPG",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "banknotes-stockholm": {
+    "name": "Banknotes",
+    "place": "Stockholm",
+    "start": 1661,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Sweden's largest copper coin weighed nearly 20 kilos, which was Sichuan's trouble over again, and a bank came to the same answer six centuries later. It lent too freely and folded within a few years. The idea did not.",
+    "ideas": [
+     "copper money too heavy",
+     "lent more than it held",
+     "first bank to fail this way"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Stockholms_Banco",
+    "image": {
+     "file": "banknotes-stockholm.jpg",
+     "credit": "Sveriges Riksbank",
+     "source": "https://commons.wikimedia.org/wiki/File:Kreditivsedel_1661.png",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money"
+    ]
+   },
+   "cast-iron-china": {
+    "name": "Cast iron",
+    "place": "Luhe, near Nanjing",
+    "start": -750,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Chinese furnaces ran hot enough to melt iron and pour it like bronze. By the fifth century BCE it was making ploughshares. Europe went on hammering its iron until late in the Middle Ages.",
+    "ideas": [
+     "furnaces hot enough to pour",
+     "cheap ploughs and pots",
+     "Europe much later"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Cast_iron",
+    "image": {
+     "file": "cast-iron-china.jpg",
+     "focus": [
+      60,
+      35
+     ],
+     "credit": "Rolfmueller",
+     "source": "https://commons.wikimedia.org/wiki/File:Iron_Lion_of_Cangzhou_2007.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "cherokee-syllabary": {
+    "name": "Cherokee syllabary",
+    "place": "Willstown, now Alabama",
+    "start": 1821,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Sequoyah could not read English, but he had seen that marks could hold speech, and worked out a sign for every syllable of Cherokee. Within a few years most of the nation could read.",
+    "ideas": [
+     "one person's work",
+     "eighty-odd signs",
+     "spread in a few years"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Cherokee_syllabary",
+    "image": {
+     "file": "cherokee-syllabary.jpg",
+     "credit": "Sequoyah",
+     "source": "https://commons.wikimedia.org/wiki/File:Original_Cherokee_Syllabary.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "chinampa": {
+    "name": "Chinampas",
+    "place": "Xochimilco, Valley of Mexico",
+    "start": 1150,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Called floating gardens, though they do not float. Farmers piled lake mud into long beds edged with willows and cropped them all year. Mexico City drained most of the lake; a few are still worked.",
+    "ideas": [
+     "fields built in a lake",
+     "several crops a year",
+     "fed the Aztec capital"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Chinampa",
+    "image": {
+     "file": "chinampa.jpg",
+     "credit": "Jflo23",
+     "source": "https://commons.wikimedia.org/wiki/File:Chinampa.JPG",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Food and Water"
+    ]
+   },
+   "chinese-writing": {
+    "name": "Chinese writing",
+    "place": "Yinxu, Anyang",
+    "start": -1250,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "The first long texts are questions put to royal ancestors, cut beside the cracks that gave the answer. The signs are already fully worked out, so the script must be older than anything found.",
+    "ideas": [
+     "questions to ancestors",
+     "cut into bone and shell",
+     "still in use"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Oracle_bone_script",
+    "image": {
+     "file": "chinese-writing.jpg",
+     "focus": [
+      50,
+      40
+     ],
+     "credit": "BabelStone",
+     "source": "https://commons.wikimedia.org/wiki/File:Shang_dynasty_inscribed_tortoise_plastron.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "coinage": {
+    "name": "Coins",
+    "place": "Sardis, Lydia",
+    "start": -630,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Lydia stamped lumps of a gold and silver mix so that nobody had to weigh them. Even the small ones were probably worth weeks of food, so they were not for the market stall. Greek cities nearby soon struck their own.",
+    "ideas": [
+     "electrum lumps with a stamp",
+     "the state vouches",
+     "Greeks copied it quickly"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Coin",
+    "image": {
+     "file": "coinage.jpg",
+     "focus": [
+      26,
+      50
+     ],
+     "credit": "Classical Numismatic Group",
+     "source": "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes_II,_Lydia,_610-560_BC.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money"
+    ]
+   },
+   "compass": {
+    "name": "Magnetic compass",
+    "place": "Kaifeng, Henan",
+    "start": 1044,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Lodestone was for reading fate and siting graves before it was for travel. An army manual of 1044 floats an iron fish to find south at night. Europe has a needle by 1190, with no record of how.",
+    "ideas": [
+     "first for telling fortunes",
+     "a floating iron fish",
+     "Europe by 1190"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Compass",
+    "image": {
+     "file": "compass.jpg",
+     "focus": [
+      55,
+      35
+     ],
+     "credit": "Gary Todd",
+     "source": "https://commons.wikimedia.org/wiki/File:Southern_Song_Figure_Holding_Land_Compass_(9872744925).jpg",
+     "licence": "CC0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "contraceptive-pill": {
+    "name": "The pill",
+    "place": "Mexico City",
+    "start": 1951,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Luis Miramontes, a 26-year-old student, made a hormone that still worked when swallowed. The first pill on sale used a close cousin of it, tried out on women in Puerto Rico who were not told it was a trial.",
+    "ideas": [
+     "made in a student project",
+     "tested in Puerto Rico",
+     "approved in 1960"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Combined_oral_contraceptive_pill",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine"
+    ]
+   },
+   "cuneiform": {
+    "name": "Cuneiform",
+    "place": "Uruk, southern Iraq",
+    "start": -3300,
+    "end": 80,
+    "fuzzy": true,
+    "blurb": "The first tablets count barley, beer and sheep. Nobody set out to write literature; they wanted to know who had been paid. The last one that can be dated, from 79 or 80 CE, is about the stars.",
+    "ideas": [
+     "began as bookkeeping",
+     "reeds pressed into clay",
+     "three thousand years of use"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Cuneiform",
+    "image": {
+     "file": "cuneiform.jpg",
+     "credit": "The Metropolitan Museum of Art",
+     "source": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure,_hunting_dogs,_and_boars_MET_DT847.jpg",
+     "licence": "CC0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "daguerreotype": {
+    "name": "Daguerreotype",
+    "place": "Paris",
+    "start": 1839,
+    "end": 1860,
+    "fuzzy": true,
+    "blurb": "A picture on a silver plate that could not be copied. France paid Daguerre a pension and gave the method away. Paper prints were cheaper and had replaced it within about twenty years.",
+    "ideas": [
+     "one picture, no copies",
+     "silver and mercury",
+     "bought for the public"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Daguerreotype",
+    "image": {
+     "file": "daguerreotype.jpg",
+     "focus": [
+      40,
+      50
+     ],
+     "credit": "Louis Daguerre",
+     "source": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "egyptian-hieroglyphs": {
+    "name": "Hieroglyphs",
+    "place": "Umm el-Qa'ab, Abydos",
+    "start": -3250,
+    "end": 394,
+    "fuzzy": true,
+    "blurb": "Small labels in a tomb at Abydos carry signs about as old as the first Mesopotamian tablets. Whether Egypt had heard that writing was possible, or thought of it alone, is still argued.",
+    "ideas": [
+     "ivory labels",
+     "borrowed idea or separate one",
+     "last carved at Philae"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+    "image": {
+     "file": "egyptian-hieroglyphs.jpg",
+     "credit": "Günter Dreyer",
+     "source": "https://commons.wikimedia.org/wiki/File:Design_of_the_Abydos_token_glyphs_dated_to_3400-3200_BCE.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "electric-telegraph": {
+    "name": "Electric telegraph",
+    "place": "Euston, London",
+    "start": 1837,
+    "end": 2013,
+    "fuzzy": false,
+    "blurb": "Cooke and Wheatstone ran a line out of Euston in 1837. Morse was building his own in New York that same year. A message no longer had to be carried by anyone. India sent its last telegram in 2013.",
+    "ideas": [
+     "needles and wires",
+     "Morse separately the same year",
+     "the railway paid"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Electrical_telegraph",
+    "image": {
+     "file": "electric-telegraph.jpg",
+     "focus": [
+      50,
+      35
+     ],
+     "credit": "Geni",
+     "source": "https://commons.wikimedia.org/wiki/File:Cooke_and_Wheatstone_electric_telegraph.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Messages"
+    ]
+   },
+   "ether": {
+    "name": "Ether",
+    "place": "Boston",
+    "start": 1846,
+    "end": 1970,
+    "fuzzy": true,
+    "blurb": "A dentist, William Morton, put a patient under before an audience of surgeons. Crawford Long had used ether in Georgia in 1842 and not got round to saying so. Safer gases took over in the 1960s.",
+    "ideas": [
+     "pain made optional",
+     "a dentist's show",
+     "someone had done it already"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Ether_Dome",
+    "image": {
+     "file": "ether.jpg",
+     "focus": [
+      50,
+      50
+     ],
+     "credit": "Robert Cutler Hinckley",
+     "source": "https://commons.wikimedia.org/wiki/File:The_First_Operation_Under_Ether_-_Robert_Hinckley.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine"
+    ]
+   },
+   "flight-recorder": {
+    "name": "Flight recorder",
+    "place": "Fishermans Bend, Melbourne",
+    "start": 1958,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "David Warren's idea was to record the pilots talking as well as the instruments. Australia was not interested; a British visitor was. A French recorder from 1939 had kept only the dials, on film.",
+    "ideas": [
+     "voices as well as dials",
+     "refused at home",
+     "orange, not black"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Flight_recorder",
+    "image": {
+     "file": "flight-recorder.jpg",
+     "focus": [
+      50,
+      60
+     ],
+     "credit": "Defence Science and Technology Organisation, Australia",
+     "source": "https://commons.wikimedia.org/wiki/File:Dave_Warren_with_BlackBox_Prototype.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Messages"
+    ]
+   },
+   "glassblowing": {
+    "name": "Glassblowing",
+    "place": "Jerusalem",
+    "start": -50,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Glass was old and costly when somebody on this coast found it could be blown like a bubble. The oldest waste comes from Jerusalem. Within decades, Strabo says, a glass cup in Rome cost one copper coin.",
+    "ideas": [
+     "a bubble on a tube",
+     "seconds instead of hours",
+     "made glass cheap"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Glassblowing",
+    "image": {
+     "file": "glassblowing.jpg",
+     "focus": [
+      50,
+      65
+     ],
+     "credit": "Prof saxx",
+     "source": "https://commons.wikimedia.org/wiki/File:Roman_glass_2nd_cent.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "gunpowder": {
+    "name": "Gunpowder",
+    "place": "Luoyang and the Tang courts",
+    "start": 808,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Alchemists hunting for an elixir warned of a mix that burned their hands, their faces and the house. Soldiers read it differently. The army printed recipes in 1044, and by 1300 half the world had it.",
+    "ideas": [
+     "sought long life, found fire",
+     "printed recipe 1044",
+     "west in the 1200s"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Gunpowder",
+    "image": {
+     "file": "gunpowder.jpg",
+     "credit": "Zeng Gongliang and others",
+     "source": "https://commons.wikimedia.org/wiki/File:Chinese_Gunpowder_Formula.JPG",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Power"
+    ]
+   },
+   "haber-bosch": {
+    "name": "Fertiliser from air",
+    "place": "Karlsruhe",
+    "start": 1909,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Fritz Haber pulled ammonia out of air, and Carl Bosch made it a factory. About half the nitrogen in a human body now comes this way. It also kept Germany in shells through the First World War.",
+    "ideas": [
+     "nitrogen under pressure",
+     "fed billions",
+     "also made explosives"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Haber%E2%80%93Bosch_process",
+    "image": {
+     "file": "haber-bosch.jpg",
+     "focus": [
+      50,
+      30
+     ],
+     "credit": "Drahkrub",
+     "source": "https://commons.wikimedia.org/wiki/File:Ammoniak_Reaktor_BASF.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Food and Water"
+    ]
+   },
+   "hangul": {
+    "name": "Hangul",
+    "place": "Gyeongbokgung, Seoul",
+    "start": 1443,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "One of the few scripts with a known date and a published manual. King Sejong's letters show the shape the tongue makes. Scholars attached to Chinese characters objected, and were right to worry.",
+    "ideas": [
+     "letters drawn from the mouth",
+     "made on purpose",
+     "resisted by the learned"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Hangul",
+    "image": {
+     "file": "hangul.jpg",
+     "credit": "Government of Joseon",
+     "source": "https://commons.wikimedia.org/wiki/File:Hunminjeongeum_Haerye_Kansong_copy_pages.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "haya-steel": {
+    "name": "Haya steel",
+    "place": "Kemondo Bay, Tanzania",
+    "start": -300,
+    "end": 1925,
+    "fuzzy": true,
+    "blurb": "Smiths by Lake Victoria pushed their clay pipes deep into the furnace, so the blast went in hot and steel came out. In 1976 elders who remembered it built one again.",
+    "ideas": [
+     "preheated air",
+     "one furnace, steel straight out",
+     "rebuilt from memory"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Haya_people",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "igbo-ukwu-bronze": {
+    "name": "Igbo-Ukwu bronzes",
+    "place": "Igbo-Ukwu, Nigeria",
+    "start": 850,
+    "end": 1200,
+    "fuzzy": true,
+    "blurb": "Found in 1938 by Isaiah Anozie, digging in his own compound. The metal is local and the style is like nothing else, so early claims that the skill came from abroad have not worn well. Newer dates may move it a century or more later.",
+    "ideas": [
+     "local metal",
+     "cast to look like rope and basket",
+     "dates now debated"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Archaeology_of_Igbo-Ukwu",
+    "image": {
+     "file": "igbo-ukwu-bronze.jpg",
+     "credit": "Ochiwar",
+     "source": "https://commons.wikimedia.org/wiki/File:Intricate_bronze_ceremonial_pot,_9th_century,_Igbo-Ukwu,_Nigeria.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "indus-script": {
+    "name": "Indus signs",
+    "place": "Mohenjo-daro",
+    "start": -2600,
+    "end": -1900,
+    "fuzzy": true,
+    "blurb": "Short rows of signs on thousands of seals, five or so at a time. Nobody can read them, and some scholars doubt they record a language at all. When the cities emptied, the signs stopped.",
+    "ideas": [
+     "undeciphered",
+     "mostly on seals",
+     "perhaps not writing"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Indus_script",
+    "image": {
+     "file": "indus-script.jpg",
+     "focus": [
+      26,
+      50
+     ],
+     "credit": "The Metropolitan Museum of Art",
+     "source": "https://commons.wikimedia.org/wiki/File:Stamp_seal_and_modern_impression-_unicorn_and_incense_burner_(%3F)_MET_DP23101_(cropped).jpg",
+     "licence": "CC0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "indus-weights": {
+    "name": "Standard weights",
+    "place": "Harappa",
+    "start": -2600,
+    "end": -1900,
+    "fuzzy": true,
+    "blurb": "Small stone cubes, each about double the one before, agree across cities hundreds of kilometres apart. Somebody was keeping them true, though no palace or king has been identified.",
+    "ideas": [
+     "cubes of polished stone",
+     "doubling sizes",
+     "the same from city to city"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+    "image": {
+     "file": "indus-weights.jpg",
+     "focus": [
+      40,
+      45
+     ],
+     "credit": "Zunkir",
+     "source": "https://commons.wikimedia.org/wiki/File:Poids_cubiques_harapp%C3%A9ens_-_BM.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money"
+    ]
+   },
+   "inoculation": {
+    "name": "Inoculation",
+    "place": "Luotian, Hubei, China",
+    "start": 1549,
+    "end": 1900,
+    "fuzzy": true,
+    "blurb": "Blow a little smallpox up the nose, and the patient is ill once, mildly, if all goes well. China wrote it down in the 1500s. Boston learned a version in 1721 from Onesimus, an enslaved West African.",
+    "ideas": [
+     "a small dose on purpose",
+     "also in India, Turkey and Africa",
+     "risky but better"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Variolation",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine"
+    ]
+   },
+   "iron-anatolia": {
+    "name": "Smelted iron",
+    "place": "Hattusa, Anatolia",
+    "start": -1500,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Iron was once dearer than silver, and some of it fell from the sky. Smelted iron grows common here after about 1500 BCE, but also in its neighbours. The old story of a Hittite secret has been given up.",
+    "ideas": [
+     "first a jewel, then a tool",
+     "no secret Hittite monopoly",
+     "no single birthplace"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Ferrous_metallurgy",
+    "image": {
+     "file": "iron-anatolia.jpg",
+     "focus": [
+      20,
+      50
+     ],
+     "credit": "Stipich Béla",
+     "source": "https://commons.wikimedia.org/wiki/File:Alaca_H%C3%BCy%C3%BCk_dagger.jpg",
+     "licence": "CC BY 2.5"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "iron-nok": {
+    "name": "West African iron",
+    "place": "Nok, Nigeria",
+    "start": -750,
+    "end": 1950,
+    "fuzzy": true,
+    "blurb": "Nok smiths smelted iron without a long copper age before it, which is not the usual order. Whether the craft crossed the Sahara or began here is disputed, and some much older dates are too.",
+    "ideas": [
+     "no bronze age first",
+     "clay furnaces",
+     "origin disputed"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Iron_metallurgy_in_Africa",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "lost-wax-casting": {
+    "name": "Lost-wax casting",
+    "place": "Mehrgarh, Balochistan",
+    "start": -4000,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Shape it in wax, cover it in clay, melt the wax and pour in metal. A copper amulet from Mehrgarh is among the oldest known, with rivals in Bulgaria and Israel. It is still how much sculpture is cast.",
+    "ideas": [
+     "a model that melts away",
+     "one cast per mould",
+     "found again and again"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Lost-wax_casting",
+    "image": {
+     "file": "lost-wax-casting.jpg",
+     "focus": [
+      45,
+      15
+     ],
+     "credit": "Gary Todd",
+     "source": "https://commons.wikimedia.org/wiki/File:Dancing_girl_of_Mohenjo-daro.jpg",
+     "licence": "CC0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "maya-script": {
+    "name": "Maya writing",
+    "place": "The Petén, Guatemala",
+    "start": -300,
+    "end": 1600,
+    "fuzzy": true,
+    "blurb": "Writing was worked out in Mesoamerica by people who had never heard of Iraq or China. Maya scribes could spell anything they could say. A bishop burned the books; four are known to survive.",
+    "ideas": [
+     "invented with no Old World contact",
+     "syllables and whole words",
+     "books burned in the conquest"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Maya_script",
+    "image": {
+     "file": "maya-script.jpg",
+     "focus": [
+      68,
+      35
+     ],
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:Dresden_codex,_page_2.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "mechanical-clock": {
+    "name": "Mechanical clock",
+    "place": "Dunstable Priory, England",
+    "start": 1283,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Prayers had to be said on time, even at night. The canons of Dunstable built a clock in 1283, and it is among the first that sounds like a machine with weights. Who made the first one is not known.",
+    "ideas": [
+     "falling weight, ticking stop",
+     "made for prayers",
+     "maker unknown"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Dunstable_Priory",
+    "image": {
+     "file": "mechanical-clock.jpg",
+     "focus": [
+      55,
+      55
+     ],
+     "credit": "Rwendland",
+     "source": "https://commons.wikimedia.org/wiki/File:Salisbury_Cathedral,_medieval_clock.JPG",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "metal-type-korea": {
+    "name": "Metal movable type",
+    "place": "Heungdeok Temple, Cheongju",
+    "start": 1377,
+    "end": 1900,
+    "fuzzy": true,
+    "blurb": "The Jikji was printed from cast metal type 78 years before Gutenberg's Bible, and Korean records put the method in the 1230s. China may have cast bronze type earlier. No link to Mainz has been shown.",
+    "ideas": [
+     "oldest surviving book in metal type",
+     "cast like temple bronze",
+     "no press"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Jikji",
+    "image": {
+     "file": "metal-type-korea.jpg",
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:Jikji_pages.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "movable-type-china": {
+    "name": "Ceramic movable type",
+    "place": "Yingshan, Hubei",
+    "start": 1041,
+    "end": 1844,
+    "fuzzy": true,
+    "blurb": "A commoner named Bi Sheng baked single characters in clay and set them in wax. We know because Shen Kuo thought it worth a page. It was used on and off until the 1840s, but carved blocks usually won.",
+    "ideas": [
+     "baked clay characters",
+     "known from one account",
+     "four centuries before Mainz"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Bi_Sheng",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "newcomen-engine": {
+    "name": "Newcomen's steam engine",
+    "place": "Tipton, near Dudley",
+    "start": 1712,
+    "end": 1923,
+    "fuzzy": false,
+    "blurb": "Watt improved it; he did not invent it. Thomas Newcomen sold ironware in Devon, and his engine pumped a coal pit here in 1712. It wasted most of its coal, which at a coal pit did not matter. One ran until 1923.",
+    "ideas": [
+     "worked by air pressure",
+     "drained mines",
+     "half a century before Watt"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine",
+    "image": {
+     "file": "newcomen-engine.jpg",
+     "credit": "Newton Henry Black and Harvey Nathaniel Davis",
+     "source": "https://commons.wikimedia.org/wiki/File:Newcomen6325.png",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Power"
+    ]
+   },
+   "nixtamalization": {
+    "name": "Nixtamal",
+    "place": "Pacific coast of Guatemala",
+    "start": -1500,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Maize cooked with lime or ash makes dough, and releases a vitamin. Europe took the plant and not the recipe, and the poor of Italy, and later of the American South, sickened and died for want of it.",
+    "ideas": [
+     "maize boiled with lime",
+     "frees a vitamin",
+     "left behind by Europe"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Nixtamalization",
+    "image": {
+     "file": "nixtamalization.jpg",
+     "focus": [
+      50,
+      65
+     ],
+     "credit": "Carl Nebel",
+     "source": "https://commons.wikimedia.org/wiki/File:Tortilleras_Nebel.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Food and Water"
+    ]
+   },
+   "nuclear-reactor": {
+    "name": "Nuclear reactor",
+    "place": "University of Chicago",
+    "start": 1942,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "A stack of graphite and uranium under the seats of a disused sports ground, in a crowded city. It gave half a watt. Enrico Fermi checked the sums on a slide rule, and broke off for lunch.",
+    "ideas": [
+     "graphite blocks, stacked by hand",
+     "in a squash court",
+     "built for the bomb"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Chicago_Pile-1",
+    "image": {
+     "file": "nuclear-reactor.jpg",
+     "focus": [
+      40,
+      50
+     ],
+     "credit": "Melvin A. Miller, Argonne National Laboratory",
+     "source": "https://commons.wikimedia.org/wiki/File:Stagg_Field_reactor.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Power"
+    ]
+   },
+   "paper": {
+    "name": "Paper",
+    "place": "Fangmatan, Gansu",
+    "start": -150,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Cai Lun gets the credit for 105 CE, but a scrap of map on paper was in a grave here more than two centuries before. Paper reached Samarkand by the 700s, Spain by the 1100s and England in the 1490s.",
+    "ideas": [
+     "older than its named inventor",
+     "rags and bark",
+     "slow road west"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/History_of_paper",
+    "image": {
+     "file": "paper.jpg",
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:Fangmatan_paper_map.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "paper-money": {
+    "name": "Paper money",
+    "place": "Chengdu, Sichuan",
+    "start": 1024,
+    "end": 1450,
+    "fuzzy": true,
+    "blurb": "Sichuan paid in iron coins, which were heavy for what they bought. Merchants traded deposit slips instead, and the state took the business over. Later dynasties printed too many, and China went back to silver.",
+    "ideas": [
+     "deposit slips for iron coins",
+     "taken over by the state",
+     "printed into ruin"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Jiaozi_(currency)",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money"
+    ]
+   },
+   "papyrus": {
+    "name": "Papyrus",
+    "place": "Egypt; oldest written rolls from Wadi al-Jarf",
+    "start": -3000,
+    "end": 1087,
+    "fuzzy": true,
+    "blurb": "The oldest rolls with writing on them include the log of a crew shipping stone for the Great Pyramid. Popes still used papyrus in the eleventh century, by when Egypt itself had gone over to paper.",
+    "ideas": [
+     "strips of marsh reed",
+     "light enough to post",
+     "replaced by paper"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Papyrus",
+    "image": {
+     "file": "papyrus.jpg",
+     "focus": [
+      50,
+      30
+     ],
+     "credit": "Mystharion, son of Heron",
+     "source": "https://commons.wikimedia.org/wiki/File:Papyrus_bill_of_sale_donkey.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "penicillin": {
+    "name": "Penicillin",
+    "place": "St Mary's Hospital, London",
+    "start": 1928,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Alexander Fleming noticed the mould, named it and moved on. A team in Oxford turned it into medicine from 1939, growing it in bedpans. He had given up on it by then, and is the one people remember.",
+    "ideas": [
+     "a mould on a dish",
+     "ten years on a shelf",
+     "made a drug in Oxford"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Penicillin",
+    "image": {
+     "file": "penicillin.jpg",
+     "credit": "Science Museum, London",
+     "source": "https://commons.wikimedia.org/wiki/File:Sample_of_penicillin_mould_presented_by_Alexander_Fleming_to_Douglas_Macleod,_1935_(9672239344).jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine"
+    ]
+   },
+   "photography-brazil": {
+    "name": "Photography in Brazil",
+    "place": "Campinas, Brazil",
+    "start": 1833,
+    "end": 1839,
+    "fuzzy": false,
+    "blurb": "Hercule Florence, far from any laboratory, fixed images with silver salts and soon wrote the word photographie in his notes. He was six years ahead of the announcement in Paris, and hardly anyone heard of it.",
+    "ideas": [
+     "alone with a chemist friend",
+     "printed bottle labels",
+     "used the word first"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/H%C3%A9rcules_Florence",
+    "image": {
+     "file": "photography-brazil.jpg",
+     "credit": "Hércules Florence",
+     "source": "https://commons.wikimedia.org/wiki/File:H%C3%A9rcules_Florence_photo_diploma.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "platinum-la-tolita": {
+    "name": "Platinum working",
+    "place": "La Tolita, Ecuador",
+    "start": -350,
+    "end": 400,
+    "fuzzy": true,
+    "blurb": "No furnace here could melt platinum. Smiths mixed its grains with a little gold, heated and hammered until they held. Europe met the metal in the 1700s and was baffled by it.",
+    "ideas": [
+     "a metal they could not melt",
+     "grains bound with gold",
+     "Europe 1700s"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Tumaco-La_Tolita_culture",
+    "image": {
+     "file": "platinum-la-tolita.jpg",
+     "focus": [
+      50,
+      45
+     ],
+     "credit": "FA2010",
+     "source": "https://commons.wikimedia.org/wiki/File:Ecuador_Maske_aus_Platin_EthnM.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "post-mill": {
+    "name": "Post mill",
+    "place": "Weedley, Yorkshire",
+    "start": 1185,
+    "end": 1900,
+    "fuzzy": true,
+    "blurb": "The first sure mention of a windmill in Europe is from Yorkshire in 1185. Its sails turn like a propeller where a Persian mill turns like a door. Many historians think it was a separate idea.",
+    "ideas": [
+     "the whole mill turns",
+     "sails like a propeller",
+     "perhaps no Persian parent"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Post_mill",
+    "image": {
+     "file": "post-mill.jpg",
+     "focus": [
+      50,
+      45
+     ],
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:14th_century_post_mill.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Power"
+    ]
+   },
+   "pound-lock": {
+    "name": "Canal lock",
+    "place": "Huai'an, Grand Canal",
+    "start": 984,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Barges were being dragged up slipways, where they broke and were robbed. Qiao Weiyue put two gates close together and let the water do the lifting. The Low Countries got there in the late 1300s.",
+    "ideas": [
+     "two gates and a pool",
+     "less theft, less wreckage",
+     "Europe four centuries later"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "printing-press": {
+    "name": "The printing press",
+    "place": "Mainz",
+    "start": 1452,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Gutenberg invented neither printing nor movable type. His was a system: a mould for casting letters fast, an ink that stuck to them and a screw press of the kind used for wine. He lost the business to his lender.",
+    "ideas": [
+     "type, ink and screw press together",
+     "a small alphabet",
+     "fast spread"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Printing_press",
+    "image": {
+     "file": "printing-press.jpg",
+     "credit": "NYC Wanderer (Kevin Eng)",
+     "source": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg",
+     "licence": "CC BY-SA 2.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "puquios": {
+    "name": "Puquios",
+    "place": "Cantalloc, Nazca",
+    "start": 500,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Water led through the desert underground, much as in Iran, by people with no way to have heard of Iran. That is the usual view. Some think the Spanish brought the idea, and the dating is not secure.",
+    "ideas": [
+     "spiral wells",
+     "wind and light to the channel",
+     "builders disputed"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Puquios",
+    "image": {
+     "file": "puquios.jpg",
+     "focus": [
+      45,
+      45
+     ],
+     "credit": "PsamatheM",
+     "source": "https://commons.wikimedia.org/wiki/File:02-Aqueductos_de_Cantalloc-nX-32.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Food and Water"
+    ]
+   },
+   "qanat": {
+    "name": "Qanat",
+    "place": "Gonabad, Iran",
+    "start": -700,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "A tunnel that slopes more gently than the hill, so water walks out by itself. Gonabad's still runs, from a main well said to be over 300 metres deep. South-east Arabia may have had them first.",
+    "ideas": [
+     "a well laid on its side",
+     "no pump",
+     "spread from Spain to Xinjiang"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Qanat",
+    "image": {
+     "file": "qanat.jpg",
+     "credit": "Tavasoli mohsen",
+     "source": "https://commons.wikimedia.org/wiki/File:Ghasabe_Qanats_of_Gonabad2.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Food and Water"
+    ]
+   },
+   "quipu": {
+    "name": "Khipu",
+    "place": "Wari, Peru",
+    "start": 600,
+    "end": 1920,
+    "fuzzy": true,
+    "blurb": "Records kept in knots instead of marks. The Inca ran an empire on them, but the Wari were tying them centuries earlier. The numbers can be read. Whether some cords also hold words is an open question.",
+    "ideas": [
+     "knotted cords",
+     "numbers by place",
+     "perhaps names and stories"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Quipu",
+    "image": {
+     "file": "quipu.jpg",
+     "focus": [
+      50,
+      60
+     ],
+     "credit": "The Cleveland Museum of Art",
+     "source": "https://commons.wikimedia.org/wiki/File:Peru,_Inca_Period,_15th-16th_Century_-_Inka_Khipu_(Fiber_Recording_Device)_-_1940.469_-_Cleveland_Museum_of_Art.tif",
+     "licence": "CC0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money",
+     "Writing"
+    ]
+   },
+   "rhinoplasty": {
+    "name": "Nose reconstruction",
+    "place": "Varanasi, by tradition",
+    "start": -100,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "The Sushruta Samhita, built up over some centuries, tells how to make a new nose from living skin. In 1794 a London magazine described Indian surgeons still doing it, and English ones began to try.",
+    "ideas": [
+     "skin turned down to grow in place",
+     "noses cut off as punishment",
+     "copied by London"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Rhinoplasty",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine"
+    ]
+   },
+   "roman-concrete": {
+    "name": "Roman concrete",
+    "place": "Pozzuoli, Bay of Naples",
+    "start": -150,
+    "end": 500,
+    "fuzzy": true,
+    "blurb": "Volcanic ash from around this bay made a mortar that hardened even in the sea. It built harbours and the dome of the Pantheon. After Rome the recipe was still in books, but few built with it.",
+    "ideas": [
+     "volcanic ash",
+     "sets under water",
+     "mostly forgotten"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Roman_concrete",
+    "image": {
+     "file": "roman-concrete.jpg",
+     "credit": "Livioandronico2013",
+     "source": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Dome_interior.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "rope-bridge": {
+    "name": "Grass rope bridges",
+    "place": "Q'eswachaka, Peru",
+    "start": 1400,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "The Inca road crossed gorges on plaited grass. Such bridges probably began before the Inca, and this one is still rebuilt by its villages each June. It is centuries old and never more than a year old.",
+    "ideas": [
+     "hung cables of plaited grass",
+     "renewed each year",
+     "older than the Inca"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Inca_rope_bridge",
+    "image": {
+     "file": "rope-bridge.jpg",
+     "credit": "Aga Khan (IT)",
+     "source": "https://commons.wikimedia.org/wiki/File:Inka_suspension_bridge_Qeswachaka_DSC_2730.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "rubber": {
+    "name": "Rubber",
+    "place": "El Manatí, Veracruz",
+    "start": -1600,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "People here mixed tree sap with the juice of a vine and got something that bounced. The balls lay in a bog beside other offerings. Goodyear patented a treatment of his own some 3,400 years later.",
+    "ideas": [
+     "sap and morning glory juice",
+     "balls, sandals, handles",
+     "kept by a bog"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Mesoamerican_rubber_balls",
+    "image": {
+     "file": "rubber.jpg",
+     "focus": [
+      70,
+      75
+     ],
+     "credit": "Madman2001",
+     "source": "https://commons.wikimedia.org/wiki/File:Mesoamerica_-_manopla_and_ball.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "silk": {
+    "name": "Silk",
+    "place": "Qingtai, Xingyang",
+    "start": -3600,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Scraps from a grave here are among the oldest silk known. China sold the cloth for centuries and kept quiet about the worm. Two monks are said to have carried eggs to Byzantium in hollow canes.",
+    "ideas": [
+     "unwound from cocoons",
+     "a guarded secret",
+     "smuggled out in the end"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/History_of_silk",
+    "image": {
+     "file": "silk.jpg",
+     "credit": "drs2biz",
+     "source": "https://commons.wikimedia.org/wiki/File:Silk_from_Mawangdui.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "snow-goggles": {
+    "name": "Snow goggles",
+    "place": "St Lawrence Island, Bering Sea",
+    "start": 100,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Spring sun on snow can blind a hunter. A narrow slit in ivory or wood cuts the glare and sharpens the view as well. The oldest, from around the Bering Strait, may be two thousand years old.",
+    "ideas": [
+     "a slit, no glass",
+     "stops snow blindness",
+     "cut to fit one face"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Snow_goggles",
+    "image": {
+     "file": "snow-goggles.jpg",
+     "focus": [
+      50,
+      26
+     ],
+     "credit": "Jaredzimmerman (WMF)",
+     "source": "https://commons.wikimedia.org/wiki/File:Inuit_Snow_goggles_from_Alaska._Made_from_carved_wood,_1880-1890CE_(top)_and_Caribou_antler_1000-1800_CE_(bottom).jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine",
+     "Seeing and Measuring"
+    ]
+   },
+   "spade-coins": {
+    "name": "Spade money",
+    "place": "Guanzhuang, Xingyang",
+    "start": -600,
+    "end": -221,
+    "fuzzy": true,
+    "blurb": "A foundry here was casting small bronze spades as money at about the time Lydia struck its first coins, and perhaps before. There is no sign that either had heard of the other.",
+    "ideas": [
+     "bronze tools too thin to dig",
+     "cast, not struck",
+     "ended by the Qin"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Spade_money",
+    "image": {
+     "file": "spade-coins.jpg",
+     "focus": [
+      50,
+      30
+     ],
+     "credit": "Davidhartill",
+     "source": "https://commons.wikimedia.org/wiki/File:Square_Shoulder_Spade.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money"
+    ]
+   },
+   "spectacles": {
+    "name": "Spectacles",
+    "place": "Pisa",
+    "start": 1290,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "A friar preaching in 1306 said the art was not twenty years old and that he had met the man who found it. He did not say the name. Florence later supplied one, and it was made up.",
+    "ideas": [
+     "two lenses, one rivet",
+     "for reading, not distance",
+     "inventor kept quiet"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Glasses",
+    "image": {
+     "file": "spectacles.jpg",
+     "focus": [
+      38,
+      25
+     ],
+     "credit": "Tommaso da Modena",
+     "source": "https://commons.wikimedia.org/wiki/File:Tommaso_da_modena,_ritratti_di_domenicani_(Ugo_di_Provenza)_1352_150cm,_treviso,_ex_convento_di_san_niccol%C3%B2,_sala_del_capitolo.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "stepwell": {
+    "name": "Stepwells",
+    "place": "Dhank, Gujarat",
+    "start": 600,
+    "end": 1870,
+    "fuzzy": true,
+    "blurb": "Where the water table drops ten metres between seasons, build stairs. Plain at first, they became temples turned upside down, with shade on every landing. British officials preferred pipes.",
+    "ideas": [
+     "stairs down to the water",
+     "cool rooms",
+     "closed as unhygienic"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Stepwell",
+    "image": {
+     "file": "stepwell.jpg",
+     "credit": "Bernard Gagnon",
+     "source": "https://commons.wikimedia.org/wiki/File:Rani_ki_vav_02.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Food and Water"
+    ]
+   },
+   "stick-chart": {
+    "name": "Stick charts",
+    "place": "Marshall Islands",
+    "start": 1800,
+    "end": 1950,
+    "fuzzy": true,
+    "blurb": "A map of waves, not land: sticks show how islands bend the swell, and shells mark the islands. Outsiders first described them in the 1860s. How much older they are, nobody wrote down.",
+    "ideas": [
+     "maps of the swell",
+     "learned, then left ashore",
+     "older than any record"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Marshall_Islands_stick_chart",
+    "image": {
+     "file": "stick-chart.jpg",
+     "credit": "Cullen328",
+     "source": "https://commons.wikimedia.org/wiki/File:Micronesian_navigational_chart.jpg",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "stirrup": {
+    "name": "Stirrups",
+    "place": "Nanjing",
+    "start": 271,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Clay riders in a general's tomb of 271 CE have one, on one side, for climbing up. Pairs follow within decades. Indian riders had looped a big toe in a cord long before. That stirrups gave Europe its knights is now much doubted.",
+    "ideas": [
+     "a step, then a seat",
+     "metal pairs",
+     "Europe by the 700s"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Stirrup",
+    "image": {
+     "file": "stirrup.jpg",
+     "focus": [
+      30,
+      60
+     ],
+     "credit": "Augusthaiho",
+     "source": "https://commons.wikimedia.org/wiki/File:%E9%8E%8F%E9%87%91%E6%9C%A8%E8%8A%AF%E9%A9%AC%E9%95%AB06337.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "sugar": {
+    "name": "Granulated sugar",
+    "place": "The Ganges plain, India",
+    "start": 350,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Chewing cane is ancient. Boiling the juice until it turned to crystals meant sugar could be carried and sold. China sent envoys in 647 to learn how. What the demand for it did later is another story.",
+    "ideas": [
+     "juice boiled to crystals",
+     "keeps and travels",
+     "the word candy"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/History_of_sugar",
+    "image": {
+     "file": "sugar.jpg",
+     "focus": [
+      45,
+      40
+     ],
+     "credit": "Amarvirbilkhu",
+     "source": "https://commons.wikimedia.org/wiki/File:Making_Jaggery_(Gur)_in_Punjab.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Food and Water"
+    ]
+   },
+   "telescope": {
+    "name": "Telescope",
+    "place": "Middelburg, Zeeland",
+    "start": 1608,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Hans Lipperhey asked for a patent in October 1608. Two others said they had it too, so he was refused. Galileo heard of it the next year and built his own, and is often given the credit.",
+    "ideas": [
+     "spectacle lenses in a tube",
+     "three claimants in weeks",
+     "Galileo a year later"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Telescope",
+    "image": {
+     "file": "telescope.jpg",
+     "focus": [
+      72,
+      30
+     ],
+     "credit": "Adriaen van de Venne",
+     "source": "https://commons.wikimedia.org/wiki/File:Emblemata_1624.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Seeing and Measuring"
+    ]
+   },
+   "transistor": {
+    "name": "Transistor",
+    "place": "Murray Hill, New Jersey",
+    "start": 1947,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Two gold contacts pressed on a crystal at Bell Labs in December 1947. Two Germans working in Paris built nearly the same thing within months, before they had heard. Most people now own billions of them.",
+    "ideas": [
+     "an amplifier with no glass tube",
+     "made twice",
+     "now mostly invisible"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Transistor",
+    "image": {
+     "file": "transistor.jpg",
+     "credit": "Federal employee",
+     "source": "https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Messages"
+    ]
+   },
+   "vaccination": {
+    "name": "Smallpox vaccine",
+    "place": "Berkeley, Gloucestershire",
+    "start": 1796,
+    "end": 1980,
+    "fuzzy": false,
+    "blurb": "Milkmaids said they could not catch smallpox. A farmer, Benjamin Jesty, acted on that in 1774. Edward Jenner tested it in 1796 and published. The disease was declared gone in 1980, so this pin goes out.",
+    "ideas": [
+     "cowpox against smallpox",
+     "a farmer did it first",
+     "job finished"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Smallpox_vaccine",
+    "image": {
+     "file": "vaccination.jpg",
+     "credit": "Wellcome Collection",
+     "source": "https://commons.wikimedia.org/wiki/File:The_hand_of_Sarah_Nelmes_infected_with_the_cowpox._Wellcome_M0009446.jpg",
+     "licence": "CC BY 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Body and Medicine"
+    ]
+   },
+   "vai-syllabary": {
+    "name": "Vai syllabary",
+    "place": "Grand Cape Mount, Liberia",
+    "start": 1833,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Momolu Duwalu Bukele said a man in a dream showed him the signs. A Cherokee settler lived nearby and may have brought the idea of a syllabary, though nobody has shown that he did.",
+    "ideas": [
+     "shown in a dream",
+     "used for letters and accounts",
+     "perhaps a Cherokee echo"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Vai_syllabary",
+    "image": {
+     "file": "vai-syllabary.jpg",
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:Qur_an_Vai.gif",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "voyaging-canoe": {
+    "name": "Double-hulled canoe",
+    "place": "Tongatapu, Tonga",
+    "start": -900,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Two hulls lashed under one deck could carry families, pigs and seedlings for weeks. Wood rots, so the first ones are guessed from where people got to. Long voyages had mostly ended by the 1800s. Hawaii launched a new canoe in 1975.",
+    "ideas": [
+     "two hulls, one deck",
+     "sailed against the wind",
+     "star paths by heart"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Polynesian_navigation",
+    "image": {
+     "file": "voyaging-canoe.jpg",
+     "focus": [
+      35,
+      60
+     ],
+     "credit": "Alexander Dalrymple, after Abel Tasman",
+     "source": "https://commons.wikimedia.org/wiki/File:Tasman_engraving_of_Tongan_tongiaki.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "wheel": {
+    "name": "The wheel",
+    "place": "Bronocice, Poland",
+    "start": -3500,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "A pot from here seems to show a wagon, and it is about as old as the first wheel signs at Uruk and a real wheel from a Slovenian bog. The dates are too close together to say who had it first.",
+    "ideas": [
+     "everywhere at once",
+     "useless without a good axle",
+     "first home unknown"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Wheel",
+    "image": {
+     "file": "wheel.jpg",
+     "credit": "Silar",
+     "source": "https://commons.wikimedia.org/wiki/File:0854_Ein_Krug_aus_Bronocice,_3.550_v._Chr..JPG",
+     "licence": "CC BY-SA 3.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "wheeled-figurines": {
+    "name": "Wheels without carts",
+    "place": "Central Veracruz, Mexico",
+    "start": 550,
+    "end": 900,
+    "fuzzy": true,
+    "blurb": "Clay dogs on axles and wheels, made by people who never had a wheel from anyone else. They built no carts, and with no oxen or horses it is hard to see why they would have.",
+    "ideas": [
+     "toys or offerings",
+     "no animals to pull",
+     "an idea left small"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Remojadas",
+    "image": {
+     "file": "wheeled-figurines.jpg",
+     "credit": "Madman2001",
+     "source": "https://commons.wikimedia.org/wiki/File:Remojadas_Wheeled_Figurine.jpg",
+     "licence": "CC BY 2.5"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Moving"
+    ]
+   },
+   "windmill-sistan": {
+    "name": "Upright-axle windmills",
+    "place": "Sistan, on the Iranian and Afghan border",
+    "start": 850,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Sistan has a wind that blows for months. Mills here turned like a revolving door, grinding flour by the ninth century at the latest. A few at Nashtifan still have a miller.",
+    "ideas": [
+     "reed or wood sails",
+     "a wall to shade one side",
+     "a wind you can rely on"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Panemone_windmill",
+    "image": {
+     "file": "windmill-sistan.jpg",
+     "focus": [
+      40,
+      50
+     ],
+     "credit": "Hadidehghanpour",
+     "source": "https://commons.wikimedia.org/wiki/File:Ancient_Windmills_of_Nashtifan_2021-07-17.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Power"
+    ]
+   },
+   "woodblock-printing": {
+    "name": "Woodblock printing",
+    "place": "Chang'an, now Xi'an",
+    "start": 660,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "The earliest prints are Buddhist charms, where copies earned merit, so more was better. Korea and Japan were printing within a century. For Chinese, one carved block a page was often cheaper than type.",
+    "ideas": [
+     "a whole page per block",
+     "Buddhist charms",
+     "millions of copies"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Woodblock_printing",
+    "image": {
+     "file": "woodblock-printing.jpg",
+     "focus": [
+      55,
+      40
+     ],
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Writing"
+    ]
+   },
+   "wootz-steel": {
+    "name": "Wootz steel",
+    "place": "Kodumanal, Tamil Nadu",
+    "start": -500,
+    "end": 1900,
+    "fuzzy": true,
+    "blurb": "South Indian smiths sealed iron in a clay pot with leaves or wood and made steel cakes that were traded across the Indian Ocean. The blades Europeans called Damascus were often made from them.",
+    "ideas": [
+     "sealed in a crucible",
+     "sold as small cakes",
+     "the pattern in Damascus blades"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Wootz_steel",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Materials"
+    ]
+   },
+   "world-wide-web": {
+    "name": "World Wide Web",
+    "place": "CERN, Geneva",
+    "start": 1990,
+    "end": 2026,
+    "fuzzy": false,
+    "blurb": "Made so that physicists could find each other's papers. Tim Berners-Lee had it running on one computer by the end of 1990. CERN let anyone use it free of charge from 1993, which is much of why you are reading this on it.",
+    "ideas": [
+     "built for physicists",
+     "given away free",
+     "not the internet"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/World_Wide_Web",
+    "image": {
+     "file": "world-wide-web.jpg",
+     "focus": [
+      65,
+      65
+     ],
+     "credit": "Peter Arnold",
+     "source": "https://commons.wikimedia.org/wiki/File:The_world%E2%80%99s_first_web_server,_exhibited_at_CERN_in_Geneva._DSC03299.jpg",
+     "licence": "CC BY-SA 4.0"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Messages"
+    ]
+   },
+   "zero-india": {
+    "name": "Zero as a number",
+    "place": "Bhinmal, Rajasthan",
+    "start": 628,
+    "end": 2026,
+    "fuzzy": true,
+    "blurb": "Brahmagupta gave rules for adding and multiplying with nothing, which makes it a number and not just a gap. An older manuscript may show the dot already; its date is disputed.",
+    "ideas": [
+     "rules for nothing",
+     "part of the decimal digits",
+     "west through Baghdad"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/0",
+    "image": null,
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money"
+    ]
+   },
+   "zero-mesoamerica": {
+    "name": "Zero in the Long Count",
+    "place": "Chiapa de Corzo, Mexico",
+    "start": -36,
+    "end": 1600,
+    "fuzzy": true,
+    "blurb": "The Long Count calendar needs a sign for an empty place, so people here had one, or the thought of one, long before India wrote its rules. The Maya later drew it as a shell.",
+    "ideas": [
+     "needed for the calendar",
+     "a shell for nothing",
+     "no Old World contact"
+    ],
+    "wikipedia": "https://en.wikipedia.org/wiki/Maya_numerals",
+    "image": {
+     "file": "zero-mesoamerica.jpg",
+     "focus": [
+      70,
+      45
+     ],
+     "credit": "Unknown author",
+     "source": "https://commons.wikimedia.org/wiki/File:Dresden_Codex_f8461796.png",
+     "licence": "Public domain"
+    },
+    "spanLabel": "in use",
+    "packTitle": "Inventions",
+    "packSlug": "inventions",
+    "traditions": [
+     "Number and Money"
     ]
    }
   },
@@ -23307,6 +27587,84 @@
     "werewolf",
     "yeti"
    ],
+   "inventions": [
+    "aeroplane",
+    "alphabet",
+    "anaesthesia-hanaoka",
+    "antikythera-mechanism",
+    "astrolabe",
+    "astronomical-clock-su-song",
+    "banknotes-stockholm",
+    "cast-iron-china",
+    "cherokee-syllabary",
+    "chinampa",
+    "chinese-writing",
+    "coinage",
+    "compass",
+    "contraceptive-pill",
+    "cuneiform",
+    "daguerreotype",
+    "egyptian-hieroglyphs",
+    "electric-telegraph",
+    "ether",
+    "flight-recorder",
+    "glassblowing",
+    "gunpowder",
+    "haber-bosch",
+    "hangul",
+    "haya-steel",
+    "igbo-ukwu-bronze",
+    "indus-script",
+    "indus-weights",
+    "inoculation",
+    "iron-anatolia",
+    "iron-nok",
+    "lost-wax-casting",
+    "maya-script",
+    "mechanical-clock",
+    "metal-type-korea",
+    "movable-type-china",
+    "newcomen-engine",
+    "nixtamalization",
+    "nuclear-reactor",
+    "paper",
+    "paper-money",
+    "papyrus",
+    "penicillin",
+    "photography-brazil",
+    "platinum-la-tolita",
+    "post-mill",
+    "pound-lock",
+    "printing-press",
+    "puquios",
+    "qanat",
+    "quipu",
+    "rhinoplasty",
+    "roman-concrete",
+    "rope-bridge",
+    "rubber",
+    "silk",
+    "snow-goggles",
+    "spade-coins",
+    "spectacles",
+    "stepwell",
+    "stick-chart",
+    "stirrup",
+    "sugar",
+    "telescope",
+    "transistor",
+    "vaccination",
+    "vai-syllabary",
+    "voyaging-canoe",
+    "wheel",
+    "wheeled-figurines",
+    "windmill-sistan",
+    "woodblock-printing",
+    "wootz-steel",
+    "world-wide-web",
+    "zero-india",
+    "zero-mesoamerica"
+   ],
    "mythology": [
     "agni",
     "ahura-mazda",
@@ -23683,6 +28041,28 @@
     "vampire",
     "werewolf"
    ],
+   "inventions": [
+    "antikythera-mechanism",
+    "astrolabe",
+    "banknotes-stockholm",
+    "coinage",
+    "daguerreotype",
+    "electric-telegraph",
+    "glassblowing",
+    "haber-bosch",
+    "iron-anatolia",
+    "mechanical-clock",
+    "newcomen-engine",
+    "penicillin",
+    "post-mill",
+    "printing-press",
+    "roman-concrete",
+    "spectacles",
+    "telescope",
+    "vaccination",
+    "wheel",
+    "world-wide-web"
+   ],
    "mythology": [
     "anahit",
     "anat",
@@ -23805,6 +28185,16 @@
     "rakshasa",
     "unicorn",
     "yeti"
+   ],
+   "inventions": [
+    "indus-script",
+    "indus-weights",
+    "lost-wax-casting",
+    "rhinoplasty",
+    "stepwell",
+    "sugar",
+    "wootz-steel",
+    "zero-india"
    ],
    "mythology": [
     "agni",
@@ -24082,7 +28472,70 @@
       "weight": 15,
       "blurb": "Folklorists write down local creatures before they fade, and cryptozoologists go looking for yetis and bunyips in person."
      }
-    ]
+    ],
+    "joins": 0
+   },
+   {
+    "slug": "inventions",
+    "eras": [
+     {
+      "id": "first-cities",
+      "label": "First Cities",
+      "start": -3000,
+      "end": -1200,
+      "weight": 16,
+      "blurb": "Writing starts as a way of counting sheep. Wheels, weights and bronze follow the same few rivers, while people in Mexico, with no news of any of it, are boiling maize with lime and making rubber bounce."
+     },
+     {
+      "id": "iron-and-coin",
+      "label": "Iron & Coin",
+      "start": -1200,
+      "end": -200,
+      "weight": 16,
+      "blurb": "Iron stops being a jewel. China pours it, West Africa smelts it in clay furnaces, and money with a stamp on it appears in Turkey and in Henan within a lifetime of each other. Nobody need have told anybody."
+     },
+     {
+      "id": "roads",
+      "label": "Long Roads",
+      "start": -200,
+      "end": 700,
+      "weight": 18,
+      "blurb": "Paper begins its walk west and takes a thousand years over it. Rome pours concrete under the sea, India gives nothing a number, and the Andes keep their accounts in knots."
+     },
+     {
+      "id": "fire-and-print",
+      "label": "Fire & Print",
+      "start": 700,
+      "end": 1300,
+      "weight": 16,
+      "blurb": "China prints books, prints money, and finds out what saltpetre does. Windmills turn in Iran and then, built quite differently, in Yorkshire. By the end an Italian friar is pleased about spectacles."
+     },
+     {
+      "id": "oceans",
+      "label": "Oceans Meet",
+      "start": 1300,
+      "end": 1700,
+      "weight": 14,
+      "blurb": "Until now the two sides of the Atlantic had invented everything twice or not at all. Ships join them. Presses multiply in Europe, and a good deal of what the Americas knew is burned, banned or left unasked about."
+     },
+     {
+      "id": "coal",
+      "label": "Coal & Wire",
+      "start": 1700,
+      "end": 1900,
+      "weight": 10,
+      "blurb": "Steam pumps water out of coal pits so that more coal can be dug. Messages outrun horses, pain becomes optional, and patent offices make being first worth money, which is when the quarrels about it begin."
+     },
+     {
+      "id": "electronics",
+      "label": "Electric Age",
+      "start": 1900,
+      "end": 2026,
+      "weight": 10,
+      "blurb": "Several people are now close to everything at once, and the prize goes to whoever files. Flight, fertiliser from air, the reactor, the pill and the web are all here. So is a good part of what was invented four thousand years ago."
+     }
+    ],
+    "joins": 15
    },
    {
     "slug": "mythology",
@@ -24135,7 +28588,8 @@
       "weight": 15,
       "blurb": "Folklorists, nationalists and novelists. Myth is catalogued as heritage and simultaneously rewritten as entertainment."
      }
-    ]
+    ],
+    "joins": 0
    },
    {
     "slug": "philosophy",
@@ -24228,7 +28682,8 @@
       "weight": 4,
       "blurb": "The map fills in outside Europe again. Ethics goes practical (minds, machines, climate, justice) and the old regional boundaries start to look accidental."
      }
-    ]
+    ],
+    "joins": 0
    }
   ],
   "puzzles": [
@@ -26723,6 +31178,1666 @@
     }
    },
    {
+    "key": "6570cfef6d",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/anaesthesia-hanaoka.jpg",
+    "creditWhilePlaying": null,
+    "span": "In use for about 56 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "A herbal drink"
+     },
+     {
+      "label": "Also known for",
+      "text": "Tested on his family; kept secret"
+     },
+     {
+      "label": "Tradition",
+      "text": "Body and Medicine (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Forty-two years before Boston, […] put a woman to sleep with a herbal drink and removed a breast tumour. Testing it had cost his wife her sight. His pupils swore not to give away the recipe."
+     },
+     {
+      "label": "Place and time",
+      "text": "Kinokawa, Japan. In use from the 19th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "anaesthesia-hanaoka",
+     "name": "Hanaoka's anaesthetic",
+     "start": 1804,
+     "end": 1860,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 135.365,
+     "lat": 34.266,
+     "place": "Kinokawa, Japan",
+     "blurb": "Forty-two years before Boston, Hanaoka Seishu put a woman to sleep with a herbal drink and removed a breast tumour. Testing it had cost his wife her sight. His pupils swore not to give away the recipe.",
+     "ideas": [
+      "a herbal drink",
+      "tested on his family",
+      "kept secret"
+     ],
+     "credit": {
+      "credit": "Hanaoka Seishū",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Image_from_%22Surgical_Casebook%22_by_Hanaoka_Seishu.jpg"
+     },
+     "moment": 1832,
+     "territory": "Japan",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "mill",
+       "name": "John Stuart Mill",
+       "place": "London, United Kingdom"
+      },
+      {
+       "pack": "creatures",
+       "slug": "naga",
+       "name": "Nāga",
+       "place": "India and Southeast Asia"
+      },
+      {
+       "pack": "inventions",
+       "slug": "glassblowing",
+       "name": "Glassblowing",
+       "place": "Jerusalem"
+      },
+      {
+       "pack": "inventions",
+       "slug": "gunpowder",
+       "name": "Gunpowder",
+       "place": "Luoyang and the Tang courts"
+      }
+     ]
+    }
+   },
+   {
+    "key": "baf3a1dd02",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/astronomical-clock-su-song.jpg",
+    "creditWhilePlaying": null,
+    "span": "In use for 33 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Driven by water"
+     },
+     {
+      "label": "Also known for",
+      "text": "A wheel that stops and starts; taken apart by invaders"
+     },
+     {
+      "label": "Tradition",
+      "text": "Seeing and Measuring (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "A […] with a water wheel, a star globe and wooden figures that came out to tell the hours. Invaders carried it north in 1127 and could not put it together again. […]'s drawings survive, which is how we know."
+     },
+     {
+      "label": "Place and time",
+      "text": "Kaifeng, Henan. In use from the 11th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "astronomical-clock-su-song",
+     "name": "Su Song's clock tower",
+     "start": 1094,
+     "end": 1127,
+     "fuzzy": false,
+     "spanLabel": "in use",
+     "lng": 114.345,
+     "lat": 34.795,
+     "place": "Kaifeng, Henan",
+     "blurb": "A tower with a water wheel, a star globe and wooden figures that came out to tell the hours. Invaders carried it north in 1127 and could not put it together again. Su Song's drawings survive, which is how we know.",
+     "ideas": [
+      "driven by water",
+      "a wheel that stops and starts",
+      "taken apart by invaders"
+     ],
+     "credit": {
+      "credit": "Su Song",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Clock_Tower_from_Su_Song%27s_Book_desmear.JPG"
+     },
+     "moment": 1111,
+     "territory": "Song Empire",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "al-ghazali",
+       "name": "Al-Ghazālī",
+       "place": "Tus, Khorasan"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "ramanuja",
+       "name": "Rāmānuja",
+       "place": "Sriperumbudur, Chola empire"
+      },
+      {
+       "pack": "mythology",
+       "slug": "yemoja",
+       "name": "Yemọja",
+       "place": "Ogun River region, Yorubaland"
+      },
+      {
+       "pack": "inventions",
+       "slug": "haya-steel",
+       "name": "Haya steel",
+       "place": "Kemondo Bay, Tanzania"
+      }
+     ]
+    }
+   },
+   {
+    "key": "a830c5e082",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/daguerreotype.jpg",
+    "creditWhilePlaying": "Louis Daguerre",
+    "span": "In use for about 21 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "One picture, no copies"
+     },
+     {
+      "label": "Also known for",
+      "text": "Silver and mercury; bought for the public"
+     },
+     {
+      "label": "Tradition",
+      "text": "Seeing and Measuring (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "A picture on a silver plate that could not be copied. France paid Daguerre a pension and gave the method away. Paper prints were cheaper and had replaced it within about twenty years."
+     },
+     {
+      "label": "Place and time",
+      "text": "Paris. In use from the 19th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "daguerreotype",
+     "name": "Daguerreotype",
+     "start": 1839,
+     "end": 1860,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 2.352,
+     "lat": 48.857,
+     "place": "Paris",
+     "blurb": "A picture on a silver plate that could not be copied. France paid Daguerre a pension and gave the method away. Paper prints were cheaper and had replaced it within about twenty years.",
+     "ideas": [
+      "one picture, no copies",
+      "silver and mercury",
+      "bought for the public"
+     ],
+     "credit": {
+      "credit": "Louis Daguerre",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg"
+     },
+     "moment": 1850,
+     "territory": "France",
+     "company": [
+      {
+       "pack": "inventions",
+       "slug": "anaesthesia-hanaoka",
+       "name": "Hanaoka's anaesthetic",
+       "place": "Kinokawa, Japan"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "kierkegaard",
+       "name": "Søren Kierkegaard",
+       "place": "Copenhagen, Denmark"
+      },
+      {
+       "pack": "creatures",
+       "slug": "bunyip",
+       "name": "Bunyip",
+       "place": "southeastern Australia"
+      },
+      {
+       "pack": "inventions",
+       "slug": "cherokee-syllabary",
+       "name": "Cherokee syllabary",
+       "place": "Willstown, now Alabama"
+      }
+     ]
+    }
+   },
+   {
+    "key": "31ef8bb2cd",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/electric-telegraph.jpg",
+    "creditWhilePlaying": "Geni",
+    "span": "In use for 176 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Needles and wires"
+     },
+     {
+      "label": "Also known for",
+      "text": "Morse separately the same year; the railway paid"
+     },
+     {
+      "label": "Tradition",
+      "text": "Messages (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Cooke and Wheatstone ran a line out of Euston in 1837. Morse was building his own in New York that same year. A message no longer had to be carried by anyone. India sent its last […] in 2013."
+     },
+     {
+      "label": "Place and time",
+      "text": "Euston, London. In use from the 19th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "electric-telegraph",
+     "name": "Electric telegraph",
+     "start": 1837,
+     "end": 2013,
+     "fuzzy": false,
+     "spanLabel": "in use",
+     "lng": -0.133,
+     "lat": 51.528,
+     "place": "Euston, London",
+     "blurb": "Cooke and Wheatstone ran a line out of Euston in 1837. Morse was building his own in New York that same year. A message no longer had to be carried by anyone. India sent its last telegram in 2013.",
+     "ideas": [
+      "needles and wires",
+      "Morse separately the same year",
+      "the railway paid"
+     ],
+     "credit": {
+      "credit": "Geni",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cooke_and_Wheatstone_electric_telegraph.jpg"
+     },
+     "moment": 1925,
+     "territory": "United Kingdom of Great Britain and Ireland",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "nishida-kitaro",
+       "name": "Nishida Kitarō",
+       "place": "Kahoku, Ishikawa, Japan"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "wittgenstein",
+       "name": "Ludwig Wittgenstein",
+       "place": "Vienna, Austria-Hungary"
+      },
+      {
+       "pack": "inventions",
+       "slug": "puquios",
+       "name": "Puquios",
+       "place": "Cantalloc, Nazca"
+      },
+      {
+       "pack": "inventions",
+       "slug": "chinese-writing",
+       "name": "Chinese writing",
+       "place": "Yinxu, Anyang"
+      }
+     ]
+    }
+   },
+   {
+    "key": "80554c285c",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/ether.jpg",
+    "creditWhilePlaying": "Robert Cutler Hinckley",
+    "span": "In use for about 124 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Pain made optional"
+     },
+     {
+      "label": "Also known for",
+      "text": "A dentist's show; someone had done it already"
+     },
+     {
+      "label": "Tradition",
+      "text": "Body and Medicine (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "A dentist, William Morton, put a patient under before an audience of surgeons. Crawford Long had used […] in Georgia in 1842 and not got round to saying so. Safer gases took over in the 1960s."
+     },
+     {
+      "label": "Place and time",
+      "text": "Boston. In use from the 19th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "ether",
+     "name": "Ether",
+     "start": 1846,
+     "end": 1970,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": -71.0679,
+     "lat": 42.3635,
+     "place": "Boston",
+     "blurb": "A dentist, William Morton, put a patient under before an audience of surgeons. Crawford Long had used ether in Georgia in 1842 and not got round to saying so. Safer gases took over in the 1960s.",
+     "ideas": [
+      "pain made optional",
+      "a dentist's show",
+      "someone had done it already"
+     ],
+     "credit": {
+      "credit": "Robert Cutler Hinckley",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:The_First_Operation_Under_Ether_-_Robert_Hinckley.jpg"
+     },
+     "moment": 1908,
+     "territory": "United States of America",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "nishida-kitaro",
+       "name": "Nishida Kitarō",
+       "place": "Kahoku, Ishikawa, Japan"
+      },
+      {
+       "pack": "mythology",
+       "slug": "durga",
+       "name": "Durga",
+       "place": "Bengal"
+      },
+      {
+       "pack": "inventions",
+       "slug": "quipu",
+       "name": "Khipu",
+       "place": "Wari, Peru"
+      },
+      {
+       "pack": "mythology",
+       "slug": "angra-mainyu",
+       "name": "Angra Mainyu",
+       "place": "the Iranian plateau"
+      }
+     ]
+    }
+   },
+   {
+    "key": "15f5d3b764",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/igbo-ukwu-bronze.jpg",
+    "creditWhilePlaying": "Ochiwar",
+    "span": "In use for about 400 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Local metal"
+     },
+     {
+      "label": "Also known for",
+      "text": "Cast to look like rope and basket; dates now debated"
+     },
+     {
+      "label": "Tradition",
+      "text": "Materials (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Found in 1938 by Isaiah Anozie, digging in his own compound. The metal is local and the style is like nothing else, so early claims that the skill came from abroad have not worn well. Newer dates may move it a century or more later."
+     },
+     {
+      "label": "Place and time",
+      "text": "[…], Nigeria. In use from the 9th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "igbo-ukwu-bronze",
+     "name": "Igbo-Ukwu bronzes",
+     "start": 850,
+     "end": 1200,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 7.017,
+     "lat": 6.017,
+     "place": "Igbo-Ukwu, Nigeria",
+     "blurb": "Found in 1938 by Isaiah Anozie, digging in his own compound. The metal is local and the style is like nothing else, so early claims that the skill came from abroad have not worn well. Newer dates may move it a century or more later.",
+     "ideas": [
+      "local metal",
+      "cast to look like rope and basket",
+      "dates now debated"
+     ],
+     "credit": {
+      "credit": "Ochiwar",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Intricate_bronze_ceremonial_pot,_9th_century,_Igbo-Ukwu,_Nigeria.jpg"
+     },
+     "moment": 1025,
+     "territory": "West African cereal farmers",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "ibn-sina",
+       "name": "Ibn Sīnā",
+       "place": "Afshana, near Bukhara"
+      },
+      {
+       "pack": "inventions",
+       "slug": "nixtamalization",
+       "name": "Nixtamal",
+       "place": "Pacific coast of Guatemala"
+      },
+      {
+       "pack": "inventions",
+       "slug": "coinage",
+       "name": "Coins",
+       "place": "Sardis, Lydia"
+      },
+      {
+       "pack": "mythology",
+       "slug": "lakshmi",
+       "name": "Lakshmi",
+       "place": "the Ganges plain"
+      }
+     ]
+    }
+   },
+   {
+    "key": "f191a68f9a",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/indus-script.jpg",
+    "creditWhilePlaying": "The Metropolitan Museum of Art",
+    "span": "In use for about 700 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Undeciphered"
+     },
+     {
+      "label": "Also known for",
+      "text": "Mostly on seals; perhaps not writing"
+     },
+     {
+      "label": "Tradition",
+      "text": "Writing (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Short rows of […] on thousands of seals, five or so at a time. Nobody can read them, and some scholars doubt they record a language at all. When the cities emptied, the […] stopped."
+     },
+     {
+      "label": "Place and time",
+      "text": "Mohenjo-daro. In use from the 26th century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "indus-script",
+     "name": "Indus signs",
+     "start": -2600,
+     "end": -1900,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 68.139,
+     "lat": 27.329,
+     "place": "Mohenjo-daro",
+     "blurb": "Short rows of signs on thousands of seals, five or so at a time. Nobody can read them, and some scholars doubt they record a language at all. When the cities emptied, the signs stopped.",
+     "ideas": [
+      "undeciphered",
+      "mostly on seals",
+      "perhaps not writing"
+     ],
+     "credit": {
+      "credit": "The Metropolitan Museum of Art",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stamp_seal_and_modern_impression-_unicorn_and_incense_burner_(%3F)_MET_DP23101_(cropped).jpg"
+     },
+     "moment": -2250,
+     "territory": "Indus valley civilization",
+     "company": [
+      {
+       "pack": "inventions",
+       "slug": "wheel",
+       "name": "The wheel",
+       "place": "Bronocice, Poland"
+      },
+      {
+       "pack": "mythology",
+       "slug": "horus",
+       "name": "Horus",
+       "place": "Nekhen and all Egypt"
+      },
+      {
+       "pack": "inventions",
+       "slug": "silk",
+       "name": "Silk",
+       "place": "Qingtai, Xingyang"
+      },
+      {
+       "pack": "mythology",
+       "slug": "rainbow-serpent",
+       "name": "Rainbow Serpent",
+       "place": "Arnhem Land"
+      }
+     ]
+    }
+   },
+   {
+    "key": "b0e89383f7",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/indus-weights.jpg",
+    "creditWhilePlaying": "Zunkir",
+    "span": "In use for about 700 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Cubes of polished stone"
+     },
+     {
+      "label": "Also known for",
+      "text": "Doubling sizes; the same from city to city"
+     },
+     {
+      "label": "Tradition",
+      "text": "Number and Money (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Small stone cubes, each about double the one before, agree across cities hundreds of kilometres apart. Somebody was keeping them true, though no palace or king has been identified."
+     },
+     {
+      "label": "Place and time",
+      "text": "Harappa. In use from the 26th century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "indus-weights",
+     "name": "Standard weights",
+     "start": -2600,
+     "end": -1900,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 72.864,
+     "lat": 30.629,
+     "place": "Harappa",
+     "blurb": "Small stone cubes, each about double the one before, agree across cities hundreds of kilometres apart. Somebody was keeping them true, though no palace or king has been identified.",
+     "ideas": [
+      "cubes of polished stone",
+      "doubling sizes",
+      "the same from city to city"
+     ],
+     "credit": {
+      "credit": "Zunkir",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Poids_cubiques_harapp%C3%A9ens_-_BM.jpg"
+     },
+     "moment": -2250,
+     "territory": "Indus valley civilization",
+     "company": [
+      {
+       "pack": "mythology",
+       "slug": "osiris",
+       "name": "Osiris",
+       "place": "Abydos, Egypt"
+      },
+      {
+       "pack": "mythology",
+       "slug": "enlil",
+       "name": "Enlil",
+       "place": "Nippur, Sumer"
+      },
+      {
+       "pack": "inventions",
+       "slug": "silk",
+       "name": "Silk",
+       "place": "Qingtai, Xingyang"
+      },
+      {
+       "pack": "inventions",
+       "slug": "wheel",
+       "name": "The wheel",
+       "place": "Bronocice, Poland"
+      }
+     ]
+    }
+   },
+   {
+    "key": "b18e8f0cd0",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/maya-script.jpg",
+    "creditWhilePlaying": "Unknown author",
+    "span": "In use for about 1,900 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Invented with no Old World contact"
+     },
+     {
+      "label": "Also known for",
+      "text": "Syllables and whole words; books burned in the conquest"
+     },
+     {
+      "label": "Tradition",
+      "text": "Worldwide"
+     },
+     {
+      "label": "In short",
+      "text": "[…] was worked out in Mesoamerica by people who had never heard of Iraq or China. […] scribes could spell anything they could say. A bishop burned the books; four are known to survive."
+     },
+     {
+      "label": "Place and time",
+      "text": "The Petén, Guatemala. In use from the 3rd century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "maya-script",
+     "name": "Maya writing",
+     "start": -300,
+     "end": 1600,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": -89.635,
+     "lat": 17.395,
+     "place": "The Petén, Guatemala",
+     "blurb": "Writing was worked out in Mesoamerica by people who had never heard of Iraq or China. Maya scribes could spell anything they could say. A bishop burned the books; four are known to survive.",
+     "ideas": [
+      "invented with no Old World contact",
+      "syllables and whole words",
+      "books burned in the conquest"
+     ],
+     "credit": {
+      "credit": "Unknown author",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Dresden_codex,_page_2.jpg"
+     },
+     "moment": 650,
+     "territory": "Maya states",
+     "company": [
+      {
+       "pack": "mythology",
+       "slug": "baiame",
+       "name": "Baiame",
+       "place": "south-eastern Australia"
+      },
+      {
+       "pack": "mythology",
+       "slug": "perun",
+       "name": "Perun",
+       "place": "Kiev and the Slavic lands"
+      },
+      {
+       "pack": "mythology",
+       "slug": "saraswati",
+       "name": "Saraswati",
+       "place": "the Sarasvati river country"
+      },
+      {
+       "pack": "inventions",
+       "slug": "silk",
+       "name": "Silk",
+       "place": "Qingtai, Xingyang"
+      }
+     ]
+    }
+   },
+   {
+    "key": "5e42afed15",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/metal-type-korea.jpg",
+    "creditWhilePlaying": "Unknown author",
+    "span": "In use for about 500 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Oldest surviving book in […] type"
+     },
+     {
+      "label": "Also known for",
+      "text": "Cast like temple bronze; no press"
+     },
+     {
+      "label": "Tradition",
+      "text": "Writing (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "The […] was printed from cast […] type 78 years before Gutenberg's Bible, and […] records put the method in the 1230s. China may have cast bronze type earlier. No link to Mainz has been shown."
+     },
+     {
+      "label": "Place and time",
+      "text": "Heungdeok Temple, Cheongju. In use from the 14th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "metal-type-korea",
+     "name": "Metal movable type",
+     "start": 1377,
+     "end": 1900,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 127.472,
+     "lat": 36.644,
+     "place": "Heungdeok Temple, Cheongju",
+     "blurb": "The Jikji was printed from cast metal type 78 years before Gutenberg's Bible, and Korean records put the method in the 1230s. China may have cast bronze type earlier. No link to Mainz has been shown.",
+     "ideas": [
+      "oldest surviving book in metal type",
+      "cast like temple bronze",
+      "no press"
+     ],
+     "credit": {
+      "credit": "Unknown author",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jikji_pages.jpg"
+     },
+     "moment": 1639,
+     "territory": "Korea",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "hobbes",
+       "name": "Thomas Hobbes",
+       "place": "Westport, Kingdom of England"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "mulla-sadra",
+       "name": "Mullā Ṣadrā",
+       "place": "Shiraz, Safavid Persia"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "zera-yacob",
+       "name": "Zera Yacob",
+       "place": "Aksum, Ethiopian Empire"
+      },
+      {
+       "pack": "inventions",
+       "slug": "chinese-writing",
+       "name": "Chinese writing",
+       "place": "Yinxu, Anyang"
+      }
+     ]
+    }
+   },
+   {
+    "key": "f8fd1b1ada",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/newcomen-engine.jpg",
+    "creditWhilePlaying": "Newton Henry Black and Harvey Nathaniel Davis",
+    "span": "In use for about 200 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Worked by air pressure"
+     },
+     {
+      "label": "Also known for",
+      "text": "Drained mines; half a century before Watt"
+     },
+     {
+      "label": "Tradition",
+      "text": "Power (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Watt improved it; he did not invent it. Thomas […] sold ironware in Devon, and his […] pumped a coal pit here in 1712. It wasted most of its coal, which at a coal pit did not matter. One ran until 1923."
+     },
+     {
+      "label": "Place and time",
+      "text": "Tipton, near Dudley. In use from the 18th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "newcomen-engine",
+     "name": "Newcomen's steam engine",
+     "start": 1712,
+     "end": 1923,
+     "fuzzy": false,
+     "spanLabel": "in use",
+     "lng": -2.075,
+     "lat": 52.526,
+     "place": "Tipton, near Dudley",
+     "blurb": "Watt improved it; he did not invent it. Thomas Newcomen sold ironware in Devon, and his engine pumped a coal pit here in 1712. It wasted most of its coal, which at a coal pit did not matter. One ran until 1923.",
+     "ideas": [
+      "worked by air pressure",
+      "drained mines",
+      "half a century before Watt"
+     ],
+     "credit": {
+      "credit": "Newton Henry Black and Harvey Nathaniel Davis",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Newcomen6325.png"
+     },
+     "moment": 1818,
+     "territory": "United Kingdom of Great Britain and Ireland",
+     "company": [
+      {
+       "pack": "inventions",
+       "slug": "anaesthesia-hanaoka",
+       "name": "Hanaoka's anaesthetic",
+       "place": "Kinokawa, Japan"
+      },
+      {
+       "pack": "mythology",
+       "slug": "rangi-and-papa",
+       "name": "Rangi and Papa",
+       "place": "Aotearoa"
+      },
+      {
+       "pack": "mythology",
+       "slug": "lac-long-quan",
+       "name": "Lạc Long Quân",
+       "place": "the Red River delta"
+      },
+      {
+       "pack": "mythology",
+       "slug": "hanuman",
+       "name": "Hanuman",
+       "place": "the Gangetic plain"
+      }
+     ]
+    }
+   },
+   {
+    "key": "258edf511a",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/platinum-la-tolita.jpg",
+    "creditWhilePlaying": "FA2010",
+    "span": "In use for about 700 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "A metal they could not melt"
+     },
+     {
+      "label": "Also known for",
+      "text": "Grains bound with gold; Europe 1700s"
+     },
+     {
+      "label": "Tradition",
+      "text": "Materials (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "No furnace here could melt […]. Smiths mixed its grains with a little gold, heated and hammered until they held. Europe met the metal in the 1700s and was baffled by it."
+     },
+     {
+      "label": "Place and time",
+      "text": "La […], Ecuador. In use from the 4th century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "platinum-la-tolita",
+     "name": "Platinum working",
+     "start": -350,
+     "end": 400,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": -79.05,
+     "lat": 1.1,
+     "place": "La Tolita, Ecuador",
+     "blurb": "No furnace here could melt platinum. Smiths mixed its grains with a little gold, heated and hammered until they held. Europe met the metal in the 1700s and was baffled by it.",
+     "ideas": [
+      "a metal they could not melt",
+      "grains bound with gold",
+      "Europe 1700s"
+     ],
+     "credit": {
+      "credit": "FA2010",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ecuador_Maske_aus_Platin_EthnM.jpg"
+     },
+     "moment": 25,
+     "territory": null,
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "philo-of-alexandria",
+       "name": "Philo of Alexandria",
+       "place": "Alexandria, Roman Egypt"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "seneca",
+       "name": "Seneca the Younger",
+       "place": "Corduba, Hispania Baetica"
+      },
+      {
+       "pack": "inventions",
+       "slug": "cuneiform",
+       "name": "Cuneiform",
+       "place": "Uruk, southern Iraq"
+      },
+      {
+       "pack": "creatures",
+       "slug": "cyclops",
+       "name": "Cyclops",
+       "place": "Sicily and the Greek world"
+      }
+     ]
+    }
+   },
+   {
+    "key": "e685338eef",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/post-mill.jpg",
+    "creditWhilePlaying": "Unknown author",
+    "span": "In use for about 700 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "The whole mill turns"
+     },
+     {
+      "label": "Also known for",
+      "text": "Sails like a propeller; perhaps no Persian parent"
+     },
+     {
+      "label": "Tradition",
+      "text": "Power (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "The first sure mention of a windmill in Europe is from Yorkshire in 1185. Its sails turn like a propeller where a Persian mill turns like a door. Many historians think it was a separate idea."
+     },
+     {
+      "label": "Place and time",
+      "text": "Weedley, Yorkshire. In use from the 12th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "post-mill",
+     "name": "Post mill",
+     "start": 1185,
+     "end": 1900,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": -0.6,
+     "lat": 53.77,
+     "place": "Weedley, Yorkshire",
+     "blurb": "The first sure mention of a windmill in Europe is from Yorkshire in 1185. Its sails turn like a propeller where a Persian mill turns like a door. Many historians think it was a separate idea.",
+     "ideas": [
+      "the whole mill turns",
+      "sails like a propeller",
+      "perhaps no Persian parent"
+     ],
+     "credit": {
+      "credit": "Unknown author",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:14th_century_post_mill.jpg"
+     },
+     "moment": 1543,
+     "territory": "England and Ireland",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "yi-hwang",
+       "name": "Yi Hwang",
+       "place": "Andong, Joseon Korea"
+      },
+      {
+       "pack": "mythology",
+       "slug": "varuna",
+       "name": "Varuna",
+       "place": "the Punjab"
+      },
+      {
+       "pack": "creatures",
+       "slug": "kraken",
+       "name": "Kraken",
+       "place": "Norwegian Sea"
+      },
+      {
+       "pack": "inventions",
+       "slug": "compass",
+       "name": "Magnetic compass",
+       "place": "Kaifeng, Henan"
+      }
+     ]
+    }
+   },
+   {
+    "key": "4c78557d1c",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/quipu.jpg",
+    "creditWhilePlaying": "The Cleveland Museum of Art",
+    "span": "In use for about 1,300 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Knotted cords"
+     },
+     {
+      "label": "Also known for",
+      "text": "Numbers by place; perhaps names and stories"
+     },
+     {
+      "label": "Tradition",
+      "text": "Number and Money, Writing (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Records kept in knots instead of marks. The Inca ran an empire on them, but the Wari were tying them centuries earlier. The numbers can be read. Whether some cords also hold words is an open question."
+     },
+     {
+      "label": "Place and time",
+      "text": "Wari, Peru. In use from the 7th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "quipu",
+     "name": "Khipu",
+     "start": 600,
+     "end": 1920,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": -74.199,
+     "lat": -13.061,
+     "place": "Wari, Peru",
+     "blurb": "Records kept in knots instead of marks. The Inca ran an empire on them, but the Wari were tying them centuries earlier. The numbers can be read. Whether some cords also hold words is an open question.",
+     "ideas": [
+      "knotted cords",
+      "numbers by place",
+      "perhaps names and stories"
+     ],
+     "credit": {
+      "credit": "The Cleveland Museum of Art",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peru,_Inca_Period,_15th-16th_Century_-_Inka_Khipu_(Fiber_Recording_Device)_-_1940.469_-_Cleveland_Museum_of_Art.tif"
+     },
+     "moment": 1260,
+     "territory": "Huari Empire",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "thomas-aquinas",
+       "name": "Thomas Aquinas",
+       "place": "Roccasecca, Kingdom of Sicily"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "madhvacharya",
+       "name": "Madhva",
+       "place": "Pajaka, Hoysala country"
+      },
+      {
+       "pack": "inventions",
+       "slug": "cast-iron-china",
+       "name": "Cast iron",
+       "place": "Luhe, near Nanjing"
+      },
+      {
+       "pack": "inventions",
+       "slug": "nixtamalization",
+       "name": "Nixtamal",
+       "place": "Pacific coast of Guatemala"
+      }
+     ]
+    }
+   },
+   {
+    "key": "aa305aef9f",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/spade-coins.jpg",
+    "creditWhilePlaying": "Davidhartill",
+    "span": "In use for about 400 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Bronze tools too thin to dig"
+     },
+     {
+      "label": "Also known for",
+      "text": "Cast, not struck; ended by the Qin"
+     },
+     {
+      "label": "Tradition",
+      "text": "Worldwide"
+     },
+     {
+      "label": "In short",
+      "text": "A foundry here was casting small bronze […] as […] at about the time Lydia struck its first […], and perhaps before. There is no sign that either had heard of the other."
+     },
+     {
+      "label": "Place and time",
+      "text": "Guanzhuang, Xingyang. In use from the 6th century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "spade-coins",
+     "name": "Spade money",
+     "start": -600,
+     "end": -221,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 113.65,
+     "lat": 34.75,
+     "place": "Guanzhuang, Xingyang",
+     "blurb": "A foundry here was casting small bronze spades as money at about the time Lydia struck its first coins, and perhaps before. There is no sign that either had heard of the other.",
+     "ideas": [
+      "bronze tools too thin to dig",
+      "cast, not struck",
+      "ended by the Qin"
+     ],
+     "credit": {
+      "credit": "Davidhartill",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Square_Shoulder_Spade.jpg"
+     },
+     "moment": -410,
+     "territory": "Zhou states",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "socrates",
+       "name": "Socrates",
+       "place": "Athens"
+      },
+      {
+       "pack": "mythology",
+       "slug": "baal",
+       "name": "Baal",
+       "place": "Ugarit, Canaan"
+      },
+      {
+       "pack": "mythology",
+       "slug": "indra",
+       "name": "Indra",
+       "place": "Sapta Sindhu, Vedic north India"
+      },
+      {
+       "pack": "mythology",
+       "slug": "ra",
+       "name": "Ra",
+       "place": "Heliopolis and Upper Egypt"
+      }
+     ]
+    }
+   },
+   {
+    "key": "d4d8d23c7b",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/stepwell.jpg",
+    "creditWhilePlaying": "Bernard Gagnon",
+    "span": "In use for about 1,300 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Stairs down to the water"
+     },
+     {
+      "label": "Also known for",
+      "text": "Cool rooms; closed as unhygienic"
+     },
+     {
+      "label": "Tradition",
+      "text": "Food and Water (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Where the water table drops ten metres between seasons, build stairs. Plain at first, they became temples turned upside down, with shade on every landing. British officials preferred pipes."
+     },
+     {
+      "label": "Place and time",
+      "text": "Dhank, Gujarat. In use from the 7th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "stepwell",
+     "name": "Stepwells",
+     "start": 600,
+     "end": 1870,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 70.124,
+     "lat": 21.782,
+     "place": "Dhank, Gujarat",
+     "blurb": "Where the water table drops ten metres between seasons, build stairs. Plain at first, they became temples turned upside down, with shade on every landing. British officials preferred pipes.",
+     "ideas": [
+      "stairs down to the water",
+      "cool rooms",
+      "closed as unhygienic"
+     ],
+     "credit": {
+      "credit": "Bernard Gagnon",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rani_ki_vav_02.jpg"
+     },
+     "moment": 1235,
+     "territory": "Rajput Kingdoms",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "madhvacharya",
+       "name": "Madhva",
+       "place": "Pajaka, Hoysala country"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "dogen",
+       "name": "Dōgen",
+       "place": "Kyoto, Kamakura Japan"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "ibn-arabi",
+       "name": "Ibn ʿArabī",
+       "place": "Murcia, al-Andalus"
+      },
+      {
+       "pack": "inventions",
+       "slug": "alphabet",
+       "name": "The alphabet",
+       "place": "Serabit el-Khadim, Sinai"
+      }
+     ]
+    }
+   },
+   {
+    "key": "47c65e2cd6",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/stick-chart.jpg",
+    "creditWhilePlaying": "Cullen328",
+    "span": "In use for about 150 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Maps of the swell"
+     },
+     {
+      "label": "Also known for",
+      "text": "Learned, then left ashore; older than any record"
+     },
+     {
+      "label": "Tradition",
+      "text": "Moving (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "A map of waves, not land: […] show how […] bend the swell, and shells mark the […]. Outsiders first described them in the 1860s. How much older they are, nobody wrote down."
+     },
+     {
+      "label": "Place and time",
+      "text": "A place that shares the name. In use from the 19th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "stick-chart",
+     "name": "Stick charts",
+     "start": 1800,
+     "end": 1950,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": 171.383,
+     "lat": 7.083,
+     "place": "Marshall Islands",
+     "blurb": "A map of waves, not land: sticks show how islands bend the swell, and shells mark the islands. Outsiders first described them in the 1860s. How much older they are, nobody wrote down.",
+     "ideas": [
+      "maps of the swell",
+      "learned, then left ashore",
+      "older than any record"
+     ],
+     "credit": {
+      "credit": "Cullen328",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Micronesian_navigational_chart.jpg"
+     },
+     "moment": 1875,
+     "territory": null,
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "nietzsche",
+       "name": "Friedrich Nietzsche",
+       "place": "Röcken, Kingdom of Prussia"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "william-james",
+       "name": "William James",
+       "place": "New York City, United States"
+      },
+      {
+       "pack": "mythology",
+       "slug": "shennong",
+       "name": "Shennong",
+       "place": "the middle Yangtze"
+      },
+      {
+       "pack": "inventions",
+       "slug": "vai-syllabary",
+       "name": "Vai syllabary",
+       "place": "Grand Cape Mount, Liberia"
+      }
+     ]
+    }
+   },
+   {
+    "key": "c83c2f11a6",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/vaccination.jpg",
+    "creditWhilePlaying": "Wellcome Collection",
+    "span": "In use for 184 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Cowpox against […]"
+     },
+     {
+      "label": "Also known for",
+      "text": "A farmer did it first; job finished"
+     },
+     {
+      "label": "Tradition",
+      "text": "Body and Medicine (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Milkmaids said they could not catch […]. A farmer, Benjamin Jesty, acted on that in 1774. Edward Jenner tested it in 1796 and published. The disease was declared gone in 1980, so this pin goes out."
+     },
+     {
+      "label": "Place and time",
+      "text": "Berkeley, Gloucestershire. In use from the 18th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "vaccination",
+     "name": "Smallpox vaccine",
+     "start": 1796,
+     "end": 1980,
+     "fuzzy": false,
+     "spanLabel": "in use",
+     "lng": -2.459,
+     "lat": 51.691,
+     "place": "Berkeley, Gloucestershire",
+     "blurb": "Milkmaids said they could not catch smallpox. A farmer, Benjamin Jesty, acted on that in 1774. Edward Jenner tested it in 1796 and published. The disease was declared gone in 1980, so this pin goes out.",
+     "ideas": [
+      "cowpox against smallpox",
+      "a farmer did it first",
+      "job finished"
+     ],
+     "credit": {
+      "credit": "Wellcome Collection",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_hand_of_Sarah_Nelmes_infected_with_the_cowpox._Wellcome_M0009446.jpg"
+     },
+     "moment": 1888,
+     "territory": "United Kingdom of Great Britain and Ireland",
+     "company": [
+      {
+       "pack": "philosophy",
+       "slug": "william-james",
+       "name": "William James",
+       "place": "New York City, United States"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "vivekananda",
+       "name": "Swami Vivekananda",
+       "place": "Calcutta, British India"
+      },
+      {
+       "pack": "philosophy",
+       "slug": "nietzsche",
+       "name": "Friedrich Nietzsche",
+       "place": "Röcken, Kingdom of Prussia"
+      },
+      {
+       "pack": "mythology",
+       "slug": "shiva",
+       "name": "Shiva",
+       "place": "Himalayas and the Indian subcontinent"
+      }
+     ]
+    }
+   },
+   {
+    "key": "03631bc340",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/wheeled-figurines.jpg",
+    "creditWhilePlaying": "Madman2001",
+    "span": "In use for about 400 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Toys or offerings"
+     },
+     {
+      "label": "Also known for",
+      "text": "No animals to pull; an idea left small"
+     },
+     {
+      "label": "Tradition",
+      "text": "Moving (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "Clay dogs on axles and […], made by people who never had a […] from anyone else. They built no […], and with no oxen or horses it is hard to see why they would have."
+     },
+     {
+      "label": "Place and time",
+      "text": "Central Veracruz, Mexico. In use from the 6th century CE."
+     }
+    ],
+    "answer": {
+     "slug": "wheeled-figurines",
+     "name": "Wheels without carts",
+     "start": 550,
+     "end": 900,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": -96.061,
+     "lat": 18.803,
+     "place": "Central Veracruz, Mexico",
+     "blurb": "Clay dogs on axles and wheels, made by people who never had a wheel from anyone else. They built no carts, and with no oxen or horses it is hard to see why they would have.",
+     "ideas": [
+      "toys or offerings",
+      "no animals to pull",
+      "an idea left small"
+     ],
+     "credit": {
+      "credit": "Madman2001",
+      "licence": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Remojadas_Wheeled_Figurine.jpg"
+     },
+     "moment": 725,
+     "territory": "Veracruz civilization",
+     "company": [
+      {
+       "pack": "creatures",
+       "slug": "naga",
+       "name": "Nāga",
+       "place": "India and Southeast Asia"
+      },
+      {
+       "pack": "mythology",
+       "slug": "thor",
+       "name": "Thor",
+       "place": "Scandinavia"
+      },
+      {
+       "pack": "inventions",
+       "slug": "stepwell",
+       "name": "Stepwells",
+       "place": "Dhank, Gujarat"
+      },
+      {
+       "pack": "mythology",
+       "slug": "veles",
+       "name": "Veles",
+       "place": "Slavic lands"
+      }
+     ]
+    }
+   },
+   {
+    "key": "3ce2c5f095",
+    "region": "world",
+    "pack": {
+     "slug": "inventions",
+     "title": "Inventions"
+    },
+    "image": "/images/inventions/zero-mesoamerica.jpg",
+    "creditWhilePlaying": "Unknown author",
+    "span": "In use for about 1,600 years",
+    "clues": [
+     {
+      "label": "Known for",
+      "text": "Needed for the calendar"
+     },
+     {
+      "label": "Also known for",
+      "text": "A shell for nothing; no Old World contact"
+     },
+     {
+      "label": "Tradition",
+      "text": "Number and Money (Worldwide)"
+     },
+     {
+      "label": "In short",
+      "text": "The […] calendar needs a sign for an empty place, so people here had one, or the thought of one, long before India wrote its rules. The […] later drew it as a shell."
+     },
+     {
+      "label": "Place and time",
+      "text": "Chiapa de Corzo, Mexico. In use from the 1st century BCE."
+     }
+    ],
+    "answer": {
+     "slug": "zero-mesoamerica",
+     "name": "Zero in the Long Count",
+     "start": -36,
+     "end": 1600,
+     "fuzzy": true,
+     "spanLabel": "in use",
+     "lng": -93.004,
+     "lat": 16.703,
+     "place": "Chiapa de Corzo, Mexico",
+     "blurb": "The Long Count calendar needs a sign for an empty place, so people here had one, or the thought of one, long before India wrote its rules. The Maya later drew it as a shell.",
+     "ideas": [
+      "needed for the calendar",
+      "a shell for nothing",
+      "no Old World contact"
+     ],
+     "credit": {
+      "credit": "Unknown author",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Dresden_Codex_f8461796.png"
+     },
+     "moment": 782,
+     "territory": "Maya states",
+     "company": [
+      {
+       "pack": "mythology",
+       "slug": "ganesha",
+       "name": "Ganesha",
+       "place": "Indian subcontinent"
+      },
+      {
+       "pack": "mythology",
+       "slug": "tyr",
+       "name": "Týr",
+       "place": "Scandinavia"
+      },
+      {
+       "pack": "inventions",
+       "slug": "astrolabe",
+       "name": "Astrolabe",
+       "place": "Alexandria"
+      },
+      {
+       "pack": "creatures",
+       "slug": "fenghuang",
+       "name": "Fenghuang",
+       "place": "China"
+      }
+     ]
+    }
+   },
+   {
     "key": "d9963a9c49",
     "region": "world",
     "pack": {
@@ -27747,7 +33862,7 @@
      },
      {
       "label": "Place and time",
-      "text": "A place that shares their name. Attested from the 14th century BCE."
+      "text": "A place that shares the name. Attested from the 14th century BCE."
      }
     ],
     "answer": {

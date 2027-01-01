@@ -8,7 +8,7 @@ import type { Game } from './score'
 import { GUESSES } from './score'
 import { resultWords } from './words'
 
-/** Who it was. The part of the puzzle that is not a puzzle. */
+/** Who or what it was. The part of the puzzle that is not a puzzle. */
 export default function Reveal({ puzzle, game, headingRef }: {
   puzzle: Puzzle
   game: Game
@@ -44,7 +44,7 @@ export default function Reveal({ puzzle, game, headingRef }: {
       <dl className="daily__world">
         {answer.territory && (
           <div>
-            <dt>Their land on the map</dt>
+            <dt>Whose land it was</dt>
             <dd>{answer.territory}</dd>
           </div>
         )}

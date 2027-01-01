@@ -24,7 +24,7 @@ export default function SameBorders({ left, right, offer, onGoTo }: Props) {
         ) : (
           <>
             This atlas has one set of borders for <strong>{formatYear(left)}</strong> and{' '}
-            <strong>{formatYear(right)}</strong>. Only the figures can differ.
+            <strong>{formatYear(right)}</strong>. Only the pins can differ.
           </>
         )}
       </p>

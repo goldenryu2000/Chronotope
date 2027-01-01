@@ -177,7 +177,7 @@ export default async function Image() {
               maxWidth: 690,
             }}
           >
-            Five thousand years of borders, with the philosophers, gods and creatures of each
+            Five thousand years of borders, with the philosophers, gods, creatures and inventions of each
             moment.
           </div>
 

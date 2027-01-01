@@ -1,11 +1,11 @@
 import { db } from './client'
 import { layers, packs, regions, tourStopLayers } from './schema'
 import { importLayers } from '../../scripts/import-layers'
-import { importPack, LEGACY_CONTENT_DIR } from '../../scripts/import-legacy'
+import { CONTENT_PACKS, importPack, LEGACY_CONTENT_DIR } from '../../scripts/import-legacy'
 import { importRegions } from '../../scripts/import-regions'
 
 /**
- * Seeds the three legacy packs and, by default, every region under
+ * Seeds every content pack and, by default, every region under
  * `data/regions/` into the test database.
  *
  * Every region rather than just the world, because the committed tours are
@@ -17,10 +17,10 @@ import { importRegions } from '../../scripts/import-regions'
  * file discovery order does not put `scripts/import-legacy.test.ts` first, so
  * a suite that needs content must seed it rather than hope. Every db-backed
  * test file here already does that; this exists because the tour suites need
- * *three* packs rather than one, and four copies of the same twelve lines is
+ * *several* packs rather than one, and four copies of the same twelve lines is
  * worse than one import.
  *
- * Three packs, not one, because the tours cross packs. The flagship walks from
+ * All of them, not one, because the tours cross packs. The flagship walks from
  * mythology into philosophy, and a single-pack fixture would make its whole
  * reason for existing untestable.
  *
@@ -41,7 +41,7 @@ export async function seedRegionsAndPacks(
 ): Promise<void> {
   await db.delete(regions)
   await db.delete(packs)
-  for (const pack of ['philosophy', 'mythology', 'creatures']) {
+  for (const pack of CONTENT_PACKS) {
     await importPack(`${LEGACY_CONTENT_DIR}/${pack}`)
   }
   await importRegions(regionSlugs)

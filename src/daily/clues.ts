@@ -56,7 +56,7 @@ function listTraditions(traditions: readonly Tradition[], hide: (text: string) =
 
 /** Athens is Athena's in both senses, and a bare blank would be no clue at all. */
 function placeWords(place: string): string {
-  return place === BLANK ? 'A place that shares their name' : capital(place)
+  return place === BLANK ? 'A place that shares the name' : capital(place)
 }
 
 function capital(text: string): string {

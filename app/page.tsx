@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 type ComingIcon = 'region' | 'atlases'
 
 const COMING: { title: string; hook: string; status: 'in-works' | 'planned'; icon: ComingIcon }[] = [
-  { title: 'New atlases', hook: 'Explorers, empires, inventions and languages.', status: 'planned', icon: 'atlases' },
+  { title: 'New atlases', hook: 'Explorers, empires and languages.', status: 'planned', icon: 'atlases' },
   {
     title: 'More regions',
     hook: 'The Islamic world drawn as closely as East Asia, Europe and India are.',
@@ -187,7 +187,7 @@ function RegionBlock({
           {/* Named, because a nested block with no explanation reads as a
               sub-category of packs rather than as a closer map. */}
           <p className="region__inside-note">
-            Closer in: the same figures and the same years, drawn at a finer scale.
+            Closer in: the same pins and the same years, drawn at a finer scale.
           </p>
           {region.children.map((child) => (
             <RegionBlock key={child.slug} region={child} portraits={portraits} depth={depth + 1} />
@@ -258,7 +258,7 @@ export default async function Home() {
             <div className="hero__offer">
               <p className="hero__lede">
                 {reach ? `${reach} of borders on one map. ` : 'Borders through history on one map. '}
-                Move the timeline and the philosophers, gods and creatures of that moment appear
+                Move the timeline and the philosophers, gods, creatures and inventions of that moment appear
                 where people knew them.
               </p>
 
@@ -294,7 +294,7 @@ export default async function Home() {
               <h2 className="section__title" id="atlases-title">Choose an atlas</h2>
               <p className="section__note">
                 Each one opens on the same map. Drag the timeline to change the year, then click a
-                pin to read about who was there.
+                pin to read its story.
               </p>
             </div>
 
@@ -401,7 +401,7 @@ export default async function Home() {
             <div className="section__head">
               <h2 className="section__title" id="daily-title">Play the daily puzzle</h2>
               <p className="section__note">
-                One figure, one map. Say where and when they belong.
+                One picture, one map. Say where and when it belongs.
               </p>
             </div>
 
@@ -410,7 +410,7 @@ export default async function Home() {
                 <span className="card__title">A picture, with the name withheld</span>
                 <span className="card__subtitle">
                   Look closely, place a pin and set a year. The borders redraw to the year
-                  you choose, and each guess brings another clue. Everyone gets the same figure,
+                  you choose, and each guess brings another clue. Everyone gets the same one,
                   and a new one arrives at midnight UTC.
                 </span>
                 <span className="pack__open">Play today’s puzzle</span>

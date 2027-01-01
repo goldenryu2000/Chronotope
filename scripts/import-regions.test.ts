@@ -104,7 +104,7 @@ describe('importRegions', () => {
     await db.delete(packs)
     // Packs first, the order the cold start runs in: a region file names the
     // packs laid over it and only places one that exists.
-    for (const slug of ['philosophy', 'mythology', 'creatures']) {
+    for (const slug of ['philosophy', 'mythology', 'creatures', 'inventions']) {
       await importPack(`${LEGACY_CONTENT_DIR}/${slug}`)
     }
     await importRegions()
@@ -140,7 +140,7 @@ describe('importRegions', () => {
       .from(eraSets)
       .innerJoin(packs, eq(eraSets.packId, packs.id))
       .where(eq(eraSets.regionId, india.id))
-    expect(rows.map((row) => row.pack).sort()).toEqual(['creatures', 'mythology', 'philosophy'])
+    expect(rows.map((row) => row.pack).sort()).toEqual(['creatures', 'inventions', 'mythology', 'philosophy'])
   })
 
   it('keeps the myth packs\' own periodization on the world, as an override', async () => {

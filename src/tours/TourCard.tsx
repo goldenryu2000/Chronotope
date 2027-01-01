@@ -227,7 +227,7 @@ export default function TourCard({ tour, regionSlug, address, stop, stops, label
           Back
         </button>
         {/* Only where the card stands in front of the panel: see Tours.css. The
-            year as well, since a reader may have scrubbed out of their life. */}
+            year as well, since a reader may have scrubbed out of its span. */}
         {current.entityId && (
           <button
             type="button"

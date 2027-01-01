@@ -13,7 +13,7 @@ import './daily.css'
 export const dynamic = 'force-static'
 
 const DESCRIPTION =
-  'One figure, one map. Place a pin and set a year to say where and when they belong. A new one every day.'
+  'One picture, one map. Place a pin and set a year to say where and when it belongs. A new one every day.'
 
 export const metadata: Metadata = {
   title: 'Daily puzzle',
@@ -52,7 +52,7 @@ export default async function Page() {
           />
         </Suspense>
       ) : (
-        <p className="daily__waiting">No atlas has been published yet, so there is nobody to ask about.</p>
+        <p className="daily__waiting">No atlas has been published yet, so there is nothing to ask about.</p>
       )}
     </main>
   )

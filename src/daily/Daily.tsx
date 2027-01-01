@@ -210,7 +210,7 @@ function Play({ puzzle, packs, map, day, today }: DayProps & { puzzle: Puzzle })
               src={picture}
               alt={game.over
                 ? `Depiction of ${answer.name}`
-                : 'A depiction of the day’s figure. Their name comes with the answer.'}
+                : 'A depiction of the day’s figure. The name comes with the answer.'}
               decoding="async"
             />
           )}
@@ -226,7 +226,7 @@ function Play({ puzzle, packs, map, day, today }: DayProps & { puzzle: Puzzle })
           <Reveal puzzle={puzzle} game={game} headingRef={heading} />
         ) : (
           <div className="daily__question">
-            <h2 className="daily__ask" id="daily-figure-title">Where and when do they belong?</h2>
+            <h2 className="daily__ask" id="daily-figure-title">Where and when does this belong?</h2>
             <p className="daily__kind">{puzzle.pack.title}. {puzzle.span}.</p>
             <ClueLine clue={clues[0]} />
             {game.rounds.length === 0 && (

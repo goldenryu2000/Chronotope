@@ -11,9 +11,9 @@ interface Props {
 }
 
 /**
- * Shown when nobody is on the map.
+ * Shown when nothing is on the map.
  *
- * A pack covers a handful of people across thousands of years, so most of the
+ * A pack covers a handful of entries across thousands of years, so most of the
  * timeline is genuinely empty. A blank world is indistinguishable from a broken
  * one, and it quietly implies nothing was happening — which for this project is
  * exactly the wrong impression. Naming the gap and offering somewhere to go is
@@ -29,7 +29,7 @@ export default function EmptyState({ entities, year, onGoTo }: Props) {
   return (
     <div className="empty" role="status">
       <p className="empty__lead">
-        No one in this atlas for <strong>{formatYear(year)}</strong> yet.
+        Nothing in this atlas for <strong>{formatYear(year)}</strong> yet.
       </p>
 
       <p className="empty__actions">

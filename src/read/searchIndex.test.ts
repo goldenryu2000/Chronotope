@@ -23,8 +23,8 @@ describe('searchIndex', () => {
 
   it('holds every figure, tour and layer on the region, and stays small', async () => {
     const index = await searchIndex('world')
-    expect(index.packs.map((pack) => pack.slug)).toEqual(['creatures', 'mythology', 'philosophy'])
-    expect(index.packs.flatMap((pack) => pack.figures)).toHaveLength(325)
+    expect(index.packs.map((pack) => pack.slug)).toEqual(['creatures', 'inventions', 'mythology', 'philosophy'])
+    expect(index.packs.flatMap((pack) => pack.figures)).toHaveLength(401)
     // Every published tour, on the plate it walks and no other.
     expect(index.tours.map((tour) => tour.slug)).toEqual((await toursOnRegion('world')).map((tour) => tour.slug))
     expect(index.tours.length).toBeGreaterThan(0)
