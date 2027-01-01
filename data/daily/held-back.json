@@ -1,8 +1,12 @@
 [
+  { "pack": "philosophy", "slug": "dong-zhongshu", "reason": "The engraving is lettered with his name." },
   { "pack": "philosophy", "slug": "epictetus", "reason": "The engraving is lettered with his name." },
   { "pack": "philosophy", "slug": "ibn-khaldun", "reason": "The bust's plinth carries his name." },
   { "pack": "philosophy", "slug": "immanuel-kant", "reason": "The portrait is signed with his name." },
+  { "pack": "philosophy", "slug": "motoori-norinaga", "reason": "He wrote his name into the poem on the portrait." },
+  { "pack": "philosophy", "slug": "ogyu-sorai", "reason": "The print is lettered with his name." },
   { "pack": "philosophy", "slug": "sextus-empiricus", "reason": "The picture is the title page of his book." },
+  { "pack": "philosophy", "slug": "wang-fuzhi", "reason": "The print is lettered with his name." },
   { "pack": "mythology", "slug": "loki", "reason": "Placed in Iceland but told across Scandinavia, a sea away." },
   { "pack": "mythology", "slug": "maui", "reason": "Told across an ocean; one pin is not a fair answer." },
   { "pack": "mythology", "slug": "mot", "reason": "The picture is a tablet, with nobody on it to look at." },

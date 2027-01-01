@@ -91,6 +91,19 @@ describe('scheduleThrough', () => {
     expect(moved).toBeLessThan(35)
   })
 
+  it('keeps every day before newcomers join, even when they change whose turn it is', () => {
+    const before = scheduleThrough(figures, 300)
+    const pack = pool(120, 'new').map((figure) => ({ ...figure, pack: 'd' }))
+    for (const from of [40, 210]) {
+      const after = scheduleThrough([...figures, ...pack.map((figure) => ({ ...figure, from }))], 300)
+      expect(after.slice(0, from)).toEqual(before.slice(0, from))
+      expect(after.slice(from).some((figure) => figure.pack === 'd')).toBe(true)
+      // Nobody plays twice in the pass the newcomers arrived in.
+      const pass = after.slice(Math.floor(from / 200) * 200, 300).map((figure) => figure.key)
+      expect(new Set(pass).size).toBe(pass.length)
+    }
+  })
+
   it('copes with a pool too small to obey the rules', () => {
     expect(scheduleThrough([], 5)).toEqual([])
     expect(scheduleThrough(pool(1), 3).map((f) => f.key)).toEqual(['f0', 'f0', 'f0', 'f0'])

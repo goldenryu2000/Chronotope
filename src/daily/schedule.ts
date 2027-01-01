@@ -34,6 +34,8 @@ export interface PoolEntry {
   pack: string
   lng: number
   lat: number
+  /** The first day they may play, for a figure added after the calendar began. */
+  from?: number
 }
 
 /** Days since the first puzzle at an instant, in UTC. Negative before it. */
@@ -126,6 +128,11 @@ function packRhythm(pool: readonly PoolEntry[]): string[] {
   return rhythm
 }
 
+/** Everyone who had joined by a day. */
+function joinedBy<T extends { from?: number }>(everyone: readonly T[], day: number): T[] {
+  return everyone.filter(({ from = 0 }) => from <= day)
+}
+
 /**
  * The figures for every day from the first through `lastDay`.
  *
@@ -134,26 +141,27 @@ function packRhythm(pool: readonly PoolEntry[]): string[] {
  * yesterday's, the one with the lowest draw plays. Nobody repeats until
  * everybody has played.
  *
- * **What adding a figure does.** Draws depend only on the figure and the day,
- * so a newcomer takes the few days it wins outright and the figures it
- * displaces settle elsewhere; the rest of the calendar stays put. Shuffling
- * the pool once and reading down it would have been simpler and would have
- * reshuffled every day, past and future, at every import. This is not a
- * guarantee: a handful of past days do change, and `schedule.test.ts` bounds
- * how many. Freezing them exactly would need a committed calendar that every
- * import has to remember to extend, which is not worth it for a puzzle. A
- * stored game names its figure, so one that no longer matches its day is
- * simply not shown.
+ * **What adding a figure does.** One with a `from` changes nothing before that
+ * day, exactly: until then the calendar is worked out as if they did not exist,
+ * down to how often their pack gets a turn. From that day draws depend only on
+ * the figure and the day, so a newcomer takes the few days it wins outright and
+ * most of the rest stay put. Shuffling the pool once and reading down it would
+ * have been simpler and would have reshuffled every day at every import. One
+ * added without a `from` can move a handful of past days as well, which is
+ * why `data/daily/joined.json` exists. A stored game names its figure, so one
+ * that no longer matches its day is simply not shown.
  */
 export function scheduleThrough(pool: readonly PoolEntry[], lastDay: number): PoolEntry[] {
   if (pool.length === 0) return []
 
-  const rhythm = packRhythm(pool)
-  const figures = pool.map((entry) => ({ entry, seed: seedOf(entry.key), plays: 0, last: -Infinity }))
-  type Figure = (typeof figures)[number]
+  const everyone = pool.map((entry) => (
+    { entry, from: entry.from, seed: seedOf(entry.key), plays: 0, last: -Infinity }
+  ))
+  type Figure = (typeof everyone)[number]
   const days: PoolEntry[] = []
   let pass = 0
-  let left = figures.length
+  let figures: Figure[] = []
+  let rhythm: string[] = []
   let previous: PoolEntry | null = null
 
   /** Narrows only if someone is left, so a rule bends before a day goes empty. */
@@ -163,10 +171,16 @@ export function scheduleThrough(pool: readonly PoolEntry[], lastDay: number): Po
   }
 
   for (let day = 0; day <= Math.min(lastDay, LAST_DAY); day++) {
-    if (left === 0) {
-      pass++
-      left = figures.length
+    const joined = joinedBy(everyone, day)
+    if (joined.length !== figures.length) {
+      figures = joined
+      rhythm = packRhythm(joined.map(({ entry }) => entry))
+      // Somebody who arrives in the second pass owes it one day, not two.
+      for (const figure of figures) figure.plays = Math.max(figure.plays, pass)
     }
+    // A day before anyone has joined has nobody to play it.
+    if (figures.length === 0) return days
+    if (figures.every((figure) => figure.plays > pass)) pass++
 
     const yesterday: PoolEntry | null = previous
     let open = figures.filter((figure) => figure.plays === pass)
@@ -188,7 +202,6 @@ export function scheduleThrough(pool: readonly PoolEntry[], lastDay: number): Po
       (draw(figure.seed, day) < draw(best.seed, day) ? figure : best))
     chosen.plays++
     chosen.last = day
-    left--
     previous = chosen.entry
     days.push(chosen.entry)
   }

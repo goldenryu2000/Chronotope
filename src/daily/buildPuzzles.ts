@@ -8,9 +8,11 @@ import { LIFETIME } from './score'
 import { resolveEras } from '../timeline/resolveEras'
 import { buildScale } from '../timeline/scale'
 import heldBackFile from '../../data/daily/held-back.json'
+import joinedFile from '../../data/daily/joined.json'
 import { cluesFor, namesOf, spanWords } from './clues'
 import { PuzzleSchema, type Puzzle } from './puzzle'
 import { redact } from './redact'
+import { parseDate, type PoolEntry } from './schedule'
 
 /**
  * Figures left out by hand, with why. Some pictures are lettered with a name,
@@ -25,6 +27,30 @@ export const HELD_BACK = z
     reason: z.string().min(1),
   }))
   .parse(heldBackFile)
+
+/**
+ * Figures added since the calendar began, by the first date they may play.
+ *
+ * Every date before it keeps the figure it had. So the date given to a new
+ * batch has to be later than the day it goes live, with a few days to spare.
+ */
+export const JOINED = z
+  .array(z.object({
+    from: z.string().refine((text) => parseDate(text) !== null, 'must be a date since the first puzzle'),
+    pack: z.string().regex(SLUG_PATTERN),
+    slugs: z.array(z.string().regex(SLUG_PATTERN)).min(1),
+  }))
+  .parse(joinedFile)
+
+/** The pool as the calendar needs it, with the day each newcomer joins. */
+export function poolOf(puzzles: readonly Puzzle[]): PoolEntry[] {
+  const days = new Map(JOINED.flatMap(({ from, pack, slugs }) =>
+    slugs.map((slug) => [figureKey(pack, slug), parseDate(from)!] as const)))
+  return puzzles.map(({ key, pack, answer }) => {
+    const from = days.get(key)
+    return { key, pack: pack.slug, lng: answer.lng, lat: answer.lat, ...(from === undefined ? {} : { from }) }
+  })
+}
 
 /**
  * The widest a span may be, as a share of the timeline the reader is given.

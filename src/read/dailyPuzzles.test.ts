@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { HELD_BACK, WIDEST_SPAN } from '../daily/buildPuzzles'
+import { HELD_BACK, JOINED, poolOf, WIDEST_SPAN } from '../daily/buildPuzzles'
 import type { Puzzle } from '../daily/puzzle'
 import { scheduleThrough } from '../daily/schedule'
 import { GUESSES } from '../daily/score'
@@ -50,6 +50,15 @@ describe('the pool', () => {
     }
   })
 
+  it('names nobody as a newcomer who is not there', async () => {
+    const all = await db.select({ pack: packs.slug, slug: entities.slug }).from(entities)
+      .innerJoin(packs, eq(entities.packId, packs.id))
+    const known = all.map(({ pack, slug }) => `${pack}/${slug}`)
+    for (const { pack, slugs } of JOINED) {
+      expect(known).toEqual(expect.arrayContaining(slugs.map((slug) => `${pack}/${slug}`)))
+    }
+  })
+
   it('never asks when of a span too wide to miss', () => {
     for (const { pack, answer } of daily.puzzles) {
       const scale = buildScale(daily.packs.find((one) => one.slug === pack.slug)!.eras)
@@ -67,8 +76,7 @@ describe('the pool', () => {
   })
 
   it('makes a calendar where neighbours differ in pack until one runs out', () => {
-    const pool = daily.puzzles.map(({ key, pack, answer }) =>
-      ({ key, pack: pack.slug, lng: answer.lng, lat: answer.lat }))
+    const pool = poolOf(daily.puzzles)
     const days = scheduleThrough(pool, pool.length - 1)
     expect(new Set(days.map((day) => day.key)).size).toBe(pool.length)
     const alike = days.filter((day, i) => i > 0 && day.pack === days[i - 1].pack).length

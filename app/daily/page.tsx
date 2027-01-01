@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import Daily, { Waiting } from '@/src/daily/Daily'
+import { poolOf } from '@/src/daily/buildPuzzles'
 import { assetUrl } from '@/src/lib/assetUrl'
 import { openGraph } from '@/src/lib/site'
 import { dailyPuzzles } from '@/src/read/site'
@@ -39,9 +40,7 @@ export default async function Page() {
       {daily && tileset && daily.puzzles.length > 0 ? (
         <Suspense fallback={<Waiting />}>
           <Daily
-            pool={daily.puzzles.map(({ key, pack, answer }) => (
-              { key, pack: pack.slug, lng: answer.lng, lat: answer.lat }
-            ))}
+            pool={poolOf(daily.puzzles)}
             packs={daily.packs}
             builtDay={daily.builtDay}
             map={{
