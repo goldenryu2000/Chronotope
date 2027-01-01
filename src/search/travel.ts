@@ -64,13 +64,14 @@ function restingZoom({ minZoom, maxZoom }: Standing['region']): number {
  * so somebody near one cannot be brought to the middle of the clear area: at
  * the resting zoom, Aotearoa stays under the panel however far east we point.
  * Closer in, the same few degrees of sea are wide enough. A quarter step at a
- * time, as `reveal` does it.
+ * time, as `reveal` does it. Starting from `start`, for a view that has chosen
+ * its own distance and only needs it to work.
  */
 export function clearZoom(
-  subject: readonly [number, number], { region, viewport, insets }: Standing,
+  subject: readonly [number, number], { region, viewport, insets }: Pick<Standing, 'region' | 'viewport' | 'insets'>,
+  start = restingZoom(region),
 ): number {
   const margin = GAP * 2
-  const start = restingZoom(region)
   for (let zoom = start; zoom < region.maxZoom; zoom += 0.25) {
     const world = project([180, 0], zoom).x
     const at = project(subject, zoom)

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { LAYER_SLOTS } from '../theme/layerSlots'
 import { LicenceSchema } from './licences'
-import { isReservedRegionSlug } from './reserved'
+import { isReservedRegionSlug, isReservedTourSlug } from './reserved'
 
 /**
  * Zod 4 decides whether to compile parsers by calling `Function("")` once. It
@@ -378,7 +378,7 @@ export const TourStopSchema = AtlasViewSchema.extend({
 })
 
 export const TourSchema = z.object({
-  id: Slug,
+  id: Slug.refine((slug) => !isReservedTourSlug(slug), 'that slug is already a page of the site'),
   regionSlug: Slug,
   title: z.string().min(1),
   subtitle: z.string().min(1),

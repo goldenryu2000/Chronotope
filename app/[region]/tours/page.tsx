@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isSlug } from '@/src/data/schemas'
 import { openGraph } from '@/src/lib/site'
-import { regionTitle, tourIndexPages, toursOnRegion } from '@/src/read/site'
+import { packsOnRegion, regionTitle, tourIndexPages, toursOnRegion } from '@/src/read/site'
+import { BUILD_HASH } from '@/src/tours/build/buildHref'
 import './tours.css'
 
 /**
@@ -48,7 +49,9 @@ function inProse(title: string): string {
 export default async function Page(props: PageProps<'/[region]/tours'>) {
   const { region } = await props.params
   if (!isSlug(region)) notFound()
-  const [row, tours] = await Promise.all([regionTitle(region), toursOnRegion(region)])
+  const [row, tours, packs] = await Promise.all([
+    regionTitle(region), toursOnRegion(region), packsOnRegion(region),
+  ])
   if (!row) notFound()
 
   return (
@@ -81,6 +84,19 @@ export default async function Page(props: PageProps<'/[region]/tours'>) {
             </li>
           ))}
         </ul>
+      )}
+
+      {packs[0] && (
+        <section className="tours-index__own">
+          <h2 className="tours-index__name">Build your own</h2>
+          <p>
+            Pick the stops on the map, write a few lines for each, and send the whole tour as one
+            link. There is no account, and what you write is never sent to us.
+          </p>
+          <Link className="tours-index__build" href={`/${region}/${packs[0].slug}${BUILD_HASH}`}>
+            Start a tour
+          </Link>
+        </section>
       )}
     </main>
   )

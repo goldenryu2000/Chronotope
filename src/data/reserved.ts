@@ -14,6 +14,17 @@ export const RESERVED_SLUGS = ['tours'] as const
  */
 export const RESERVED_REGION_SLUGS = ['credits', 'daily', 'privacy'] as const
 
+/**
+ * Segments under `/[region]/tours/` that are pages of their own. `shared` opens
+ * a tour a reader wrote, which travels in the link and not in the database.
+ * `TourSchema` refuses the file.
+ */
+export const RESERVED_TOUR_SLUGS = ['shared'] as const
+
+export function isReservedTourSlug(slug: string): boolean {
+  return (RESERVED_TOUR_SLUGS as readonly string[]).includes(slug)
+}
+
 export function isReservedRegionSlug(slug: string): boolean {
   return (RESERVED_REGION_SLUGS as readonly string[]).includes(slug)
 }

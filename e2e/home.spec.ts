@@ -149,6 +149,13 @@ test('guided tours have left the roadmap and arrived somewhere clickable', async
   await expect(page.locator('.section--tours .card').first()).toBeVisible()
 })
 
+test('building a tour has left the roadmap and arrived somewhere clickable', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.coming__item', { hasText: 'Build your own tour' })).toHaveCount(0)
+  await page.locator('#tours').getByRole('link', { name: 'build your own' }).click()
+  await expect(page.locator('.builder')).toBeVisible({ timeout: 30_000 })
+})
+
 test('the daily puzzle has left the roadmap and arrived somewhere clickable', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.coming__item', { hasText: 'Daily puzzle' })).toHaveCount(0)

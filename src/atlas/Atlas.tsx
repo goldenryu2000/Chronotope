@@ -35,6 +35,10 @@ import EmptyState from '../panel/EmptyState'
 import SearchButton from '../search/SearchButton'
 import SearchPanel from '../search/SearchPanel'
 import { useAtlas } from '../state/store'
+import BuildButton from '../tours/build/BuildButton'
+import { BUILD_HASH } from '../tours/build/buildHref'
+import TourBuilder from '../tours/build/TourBuilder'
+import { useDraft } from '../tours/build/useDraft'
 import { applyTheme, isThemeId, loadTheme, type ThemeId } from '../theme/themes'
 import ThemeToggle from '../theme/ThemeToggle'
 import { drawsLand } from '../map/mapStyle'
@@ -363,7 +367,15 @@ export function Atlas({
       return
     }
     // Only where the address is the atlas's own. On a tour it is the stop.
-    if (writesPackUrl) link.current = readAtlasLink(window.location.search)
+    if (writesPackUrl) {
+      link.current = readAtlasLink(window.location.search)
+      const building = window.location.hash === BUILD_HASH
+      useDraft.getState().load(regionSlug, building)
+      // Spent, so that a reload or a copied address does not open it again.
+      if (building) {
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+      }
+    }
     /*
      * An atlas opened without a view starts with nothing lit.
      *
@@ -377,7 +389,7 @@ export function Atlas({
      * layers are not carried, and this is what keeps them from leaking.
      */
     setLayers([])
-  }, [initialView, applyView, setLayers, setComparison, writesPackUrl])
+  }, [initialView, applyView, setLayers, setComparison, writesPackUrl, regionSlug])
 
   /*
    * A parked view for another pack switches to it first.
@@ -706,6 +718,15 @@ export function Atlas({
   const openSearch = useCallback(() => setSearching(true), [])
   const closeSearch = useCallback(() => setSearching(false), [])
 
+  // A tour of the reader's own. Search borrows its column and gives it back,
+  // since looking somebody up is how most stops are found.
+  const building = useDraft((state) => state.open) && !children
+  const aimAt = useCallback((x: number, y: number) => {
+    if (!map) return null
+    const { lng, lat } = map.unproject([x, y])
+    return { center: [lng, lat] as [number, number], zoom: map.getZoom() }
+  }, [map])
+
   const root = useRef<HTMLDivElement>(null)
   useLayoutVars(root)
 
@@ -873,6 +894,16 @@ export function Atlas({
           </Link>
         )}
 
+        {!children && region && scale && (
+          <BuildButton
+            showing={building && !searching}
+            onToggle={() => {
+              useDraft.getState().setOpen(searching || !building)
+              setSearching(false)
+            }}
+          />
+        )}
+
         {/* `setTheme` rather than a handler of its own: the toggle writes the
             document and storage itself, and all this needs is to know, so the
             effect below can restyle MapLibre. */}
@@ -883,8 +914,8 @@ export function Atlas({
         * The two columns. Fixed slots rather than free-floating cards, so the
         * tour card and the panel can never grow into each other or into the
         * dock, and a camera move can reserve a column before its content has
-        * rendered. Each holds one thing: the left the tour or search, the right the
-        * figure (or the layer menu, which the panel steps aside for).
+        * rendered. Each holds one thing: the left the tour, search or a tour being
+        * made, the right the figure (or the layer menu, which the panel steps aside for).
         */}
       <div className="atlas__column atlas__column--left" data-layout="left">
         {children}
@@ -897,7 +928,20 @@ export function Atlas({
             layers={layers}
             button={searchButton}
             onClose={closeSearch}
+            columnStays={building}
             onLeave={enterPlate}
+          />
+        )}
+        {building && !searching && region && scale && (
+          <TourBuilder
+            region={region}
+            packs={packs}
+            layers={layers}
+            screen={packSlug === active
+              ? { pack: active, year: panelYear, entityId: selected?.id ?? null, layers: activeLayers }
+              : null}
+            following={following !== null}
+            aimAt={aimAt}
           />
         )}
       </div>

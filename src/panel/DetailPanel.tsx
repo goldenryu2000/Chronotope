@@ -62,7 +62,9 @@ export default function DetailPanel({
   }, [onClose])
 
   // Move focus into the panel so keyboard users are not left on the map.
+  // Not out of something that opened it while being written in.
   useEffect(() => {
+    if (document.activeElement?.closest('[data-keeps-focus]')) return
     panel.current?.focus({ preventScroll: true })
   }, [entity.id])
 

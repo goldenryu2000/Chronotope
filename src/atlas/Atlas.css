@@ -328,10 +328,10 @@
 }
 
 /*
- * Below this the four controls in the corner reach the title, so the longest
+ * Below this the five controls in the corner reach the title, so the longest
  * gives up a word. Hidden rather than removed: it is still the link's name.
  */
-@media (width <= 48rem) {
+@media (width <= 68rem) {
   .atlas__tours-word {
     position: absolute;
     width: 1px;
@@ -423,7 +423,7 @@
     display: none;
   }
 
-  .atlas :is(.atlas__home, .atlas__tours, .layers__toggle, .search-button, .theme-toggle) {
+  .atlas :is(.atlas__home, .atlas__tours, .layers__toggle, .search-button, .build-button, .theme-toggle) {
     align-self: center;
     align-items: center;
     height: 1.9rem;
@@ -439,7 +439,7 @@
   }
 
   /* As wide as its target, so its neighbour's does not lie over it. */
-  .atlas .search-button {
+  .atlas :is(.search-button, .build-button) {
     min-width: 2.5rem;
   }
 
@@ -578,6 +578,48 @@
     padding-inline: 0.5rem;
     letter-spacing: 0.02em;
     text-indent: 0;
+  }
+}
+
+/*
+ * The way to a tour of one's own, where the corner has no room for a fifth
+ * control: it stands under the way home, above where the column it opens
+ * begins. On a tablet, whose title reaches the corner; sideways on the smallest
+ * phones; and upright on a narrow one, when the way up to a parent's map is in
+ * the row as well.
+ */
+@media (34rem < width <= 56rem) and (height > 30rem), (34rem < width <= 44rem) {
+  .atlas .atlas__chrome .build-button {
+    position: fixed;
+    top: calc(var(--chrome-bottom) + var(--gutter));
+    left: calc(var(--edge) + var(--safe-l));
+  }
+}
+
+@media (width <= 26rem) {
+  .atlas:has(.atlas__home--up) .atlas__chrome .build-button {
+    position: fixed;
+    top: calc(var(--top-inset) + var(--gutter));
+    left: calc(var(--edge) + var(--safe-l));
+  }
+
+  .atlas:has(.atlas__home--up):has(.atlas__column--left > *) .build-button {
+    display: none;
+  }
+
+  .atlas:has(.atlas__home--up) .map__polity {
+    left: calc(var(--edge) + var(--safe-l) + 3rem);
+  }
+}
+
+/* Here the column begins where the button stands, so they take turns. */
+@media (34rem < width <= 44rem) and (height <= 30rem) {
+  .atlas:has(.atlas__column--left > *) .build-button {
+    display: none;
+  }
+
+  .atlas .map__polity {
+    left: calc(var(--edge) + var(--safe-l) + 3rem);
   }
 }
 

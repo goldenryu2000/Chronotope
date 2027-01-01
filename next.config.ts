@@ -31,7 +31,8 @@ export function originOf(url: string | undefined): string | null {
  * the database, which exist to keep Neon's free compute alive. `'unsafe-inline'`
  * is the price: Next's own inline RSC payload scripts and the theme bootstrap
  * in app/layout.tsx need it. The site has no accounts and renders no
- * user-authored HTML. Revisit with nonces or `experimental.sri` when authoring (M3) lands.
+ * user-authored HTML: a tour a reader writes arrives in a link and is drawn as
+ * text. Revisit with nonces or `experimental.sri` when authoring (M3) lands.
  *
  * The MapLibre worker is served from /maplibre/ (see src/lib/maplibre-worker.ts),
  * hence `worker-src 'self'`. `blob:` is kept for MapLibre's image decoding.

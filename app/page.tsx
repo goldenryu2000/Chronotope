@@ -6,6 +6,7 @@ import type { Portrait } from '@/src/read/landingPortraits'
 import {
   borderSpan, freePortraits, heroFrames, publishedAtlases, publishedTours, tourCovers,
 } from '@/src/read/site'
+import { BUILD_HASH } from '@/src/tours/build/buildHref'
 import Dial from '@/src/daily/Dial'
 import { livesOnRegion } from '@/src/read/lives'
 import Lives from '@/src/landing/Lives'
@@ -32,10 +33,9 @@ export const metadata: Metadata = {
  * it is. Anything that ships has to leave this list in the same change and
  * arrive somewhere clickable, or the page describes a real feature as unbuilt.
  */
-type ComingIcon = 'region' | 'tour' | 'atlases'
+type ComingIcon = 'region' | 'atlases'
 
 const COMING: { title: string; hook: string; status: 'in-works' | 'planned'; icon: ComingIcon }[] = [
-  { title: 'Build your own tour', hook: 'Pick the stops, write the story, share the link.', status: 'planned', icon: 'tour' },
   { title: 'New atlases', hook: 'Explorers, empires, inventions and languages.', status: 'planned', icon: 'atlases' },
   {
     title: 'More regions',
@@ -57,13 +57,6 @@ function ComingGlyph({ icon }: { icon: ComingIcon }) {
       <>
         <path d="M4 6.5 9.5 4l5 2.5L20 4v13.5L14.5 20l-5-2.5L4 20z" />
         <path d="M9.5 4v13.5M14.5 6.5V20" />
-      </>
-    ),
-    tour: (
-      <>
-        <circle cx="6" cy="18" r="1.8" />
-        <circle cx="18" cy="6" r="1.8" />
-        <path d="M7.5 17c3-1 2-5 5-6s3.5-3 4-3.5" strokeDasharray="2 2" />
       </>
     ),
     atlases: (
@@ -337,7 +330,16 @@ export default async function Home() {
               <h2 className="section__title" id="tours-title">Take a guided tour</h2>
               <p className="section__note">
                 A short story told stop by stop. The map moves with it, and you can leave at any
-                point to explore on your own.
+                point to explore on your own.{' '}
+                {first && start && (
+                  <>
+                    Or{' '}
+                    <Link className="section__link" href={`/${first.slug}/${start.slug}${BUILD_HASH}`}>
+                      build your own
+                    </Link>
+                    : pick the stops, write the story, share the link.
+                  </>
+                )}
               </p>
             </div>
 

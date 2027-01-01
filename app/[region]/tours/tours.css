@@ -114,3 +114,34 @@
     padding-block: 0.9rem;
   }
 }
+
+/* Ruled off from the list, since it is not one of the tours to choose from. */
+.tours-index__own {
+  max-width: 44rem;
+  margin: 2.5rem auto 0;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.tours-index__build {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding: 0 1.3rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.tours-index__build:hover {
+  background: var(--surface-raised);
+}
+
+.tours-index__build:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

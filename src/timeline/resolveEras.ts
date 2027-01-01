@@ -29,7 +29,7 @@ export function resolveEras(region: EraSource, pack: EraOverrides): readonly Era
 }
 
 /** The region sets the outer bound; the pack narrows within it, never past it. */
-export function resolveRange(region: EraSource, pack: EraOverrides) {
+export function resolveRange(region: Pick<EraSource, 'range'>, pack: Pick<EraOverrides, 'range'>) {
   return {
     start: Math.max(region.range.start, pack.range.start),
     end: Math.min(region.range.end, pack.range.end),

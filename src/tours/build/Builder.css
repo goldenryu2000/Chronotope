@@ -1,0 +1,452 @@
+/*
+ * The tour builder: its button, in the pill its neighbours in the chrome wear,
+ * and its card, built as `.tour` is. The head and the foot hold still and
+ * `.builder__body` scrolls between them.
+ */
+.build-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 2rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.build-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.build-button:hover,
+.build-button[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--rule));
+  color: var(--ink);
+}
+
+.build-button__count {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.15rem;
+  min-width: 1rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface-raised);
+  font-size: 0.68rem;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.build-button:focus-visible,
+.builder :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.builder {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface-raised);
+  box-shadow: 0 4px 28px rgb(0 0 0 / 16%);
+  font-family: var(--font-ui);
+}
+
+.builder:focus {
+  outline: none;
+}
+
+.builder :is(button, a) {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.builder__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1.2rem;
+}
+
+.builder__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.builder__close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.builder__close svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.builder__close:hover {
+  color: var(--accent);
+}
+
+.builder__back,
+.builder__link {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.builder__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.2rem 1.2rem 0.8rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.builder__note,
+.builder__warning,
+.builder__said,
+.builder__count,
+.builder__shared {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.builder__warning {
+  margin-block: 0.3rem;
+  color: var(--accent);
+}
+
+.builder__count {
+  text-align: right;
+}
+
+.builder__field {
+  display: block;
+  margin-block: 0.5rem;
+}
+
+.builder__field span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+
+/* 1rem, not less: iOS zooms the whole page into a field any smaller. */
+.builder__field :is(input, textarea),
+.builder__manual {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.builder__field :is(input, textarea)::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.builder__field :is(input, textarea):focus-visible,
+.builder__manual:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.builder__list {
+  margin-block: 0.7rem 0.4rem;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.builder__stop {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+}
+
+.builder__open {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.3rem minmax(0, 1fr);
+  align-content: center;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.builder__number {
+  grid-row: span 2;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.5rem;
+}
+
+.builder__name,
+.builder__detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.builder__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--ink);
+}
+
+.builder__open:hover .builder__name {
+  color: var(--accent);
+}
+
+.builder__detail {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+
+.builder__move {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.builder__move svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.builder__move:hover {
+  color: var(--accent);
+}
+
+.builder__move[aria-disabled='true'] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.builder__foot {
+  flex: none;
+  padding: 0.5rem 1.2rem 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.builder__foot[data-empty='true'] {
+  padding-block: 0;
+  border-top: 0;
+}
+
+.builder__said {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.builder__said:has(span:only-child:empty) {
+  display: none;
+}
+
+.builder__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.4rem 0;
+}
+
+.builder__button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--ink);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.builder__button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.builder__button:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.builder__button--primary:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.builder__row + .builder__note {
+  margin-top: 0.4rem;
+}
+
+.builder__shared {
+  flex-basis: 100%;
+}
+
+.builder__shared:empty {
+  display: none;
+}
+
+.builder__manual {
+  font-size: 1rem;
+}
+
+/* --- In the player, on a tour a reader wrote ----------------------------- */
+
+/*
+ * Outside the part that scrolls, and plainer than the title it stands under:
+ * whatever the title claims, this is read with it.
+ */
+.tour__byline {
+  flex: none;
+  margin: 0.5rem 1.2rem 0;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.tour__author {
+  margin-right: 0.6rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tour__copy {
+  display: inline-block;
+  margin-right: 0.8rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.tour__copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Anything at all can be typed into these. None of it may leave its own box. */
+.tour:has(.tour__byline) .tour__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tour:has(.tour__byline) :is(.tour__title, .tour__stop-title, .tour__narration) {
+  overflow-wrap: anywhere;
+}
+
+.tour:has(.tour__byline) .tour__narration {
+  white-space: pre-line;
+}
+
+/*
+ * A small screen has room for one card, and a reader building a tour is holding
+ * this one. The figure's comes back when it is put away.
+ */
+@media (width <= 34rem), (height <= 30rem) {
+  .atlas:has(.builder) .atlas__column--right {
+    --yields: 1;
+
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;
+  }
+
+  .builder__head {
+    padding-left: 1rem;
+  }
+
+  .builder__body {
+    padding-inline: 1rem;
+  }
+
+  .builder__foot {
+    padding: 0.3rem 1rem 0.5rem;
+  }
+
+  .builder__move {
+    width: 2.75rem;
+  }
+
+  /*
+   * Writing takes the whole of a phone below the title. The keyboard leaves
+   * nothing worth calling a map, and the timeline would take half of the rest.
+   */
+  .atlas:has(.builder[data-editing='true']) .atlas__dock {
+    visibility: hidden;
+  }
+
+  .atlas__column--left:has(> .builder[data-editing='true']) {
+    top: calc(var(--chrome-bottom) + 0.25rem);
+    bottom: calc(max(var(--safe-b), var(--keyboard-inset)) + 0.5rem);
+    max-height: none;
+  }
+}
+
+/* Sideways the list has a few lines to itself, so what can be shared is. */
+@media (width > 34rem) and (height <= 30rem) {
+  .builder:not([data-editing='true']) .builder__field {
+    margin-block: 0;
+  }
+
+  .builder:not([data-editing='true']) .builder__field span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (width <= 34rem) {
+  .atlas__column--left:has(> .builder[data-editing='true']) {
+    top: calc(var(--top-inset) + 0.25rem);
+  }
+}

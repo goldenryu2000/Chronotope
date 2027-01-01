@@ -207,6 +207,26 @@ under the orishas who crossed it. A stop's layers replace whatever the reader
 had lit, the same way its year replaces one they scrubbed to, so a stop naming
 none puts every layer out.
 
+### A reader's own tour
+
+The pencil in an atlas's corner opens a builder (`src/tours/build/`): add the view on screen as a
+stop, write a few lines, reorder, and share one link. There is no account and no server part.
+
+- **The link is the tour.** It is deflated into the fragment of `/<region>/tours/shared#...`, which
+  browsers never send, so the words reach no server or log. `shared` is a reserved tour slug.
+  A tour as long as ours makes a link of about 2,700 characters; the longest possible in English
+  is about 5,200. Past 2,000 the builder says which chats would cut it.
+- **Reading one is a boundary with strangers.** `tourLink.ts` bounds it before and while
+  unpacking, checks every value, and strips marks that reorder text. Whatever is wrong has a plain
+  sentence to say so. Words are drawn as text and never turned into links.
+- **Stops keep the rules ours do.** `stops.ts` runs `validateView` against the search index, when a
+  stop is added and again when a link is opened. A stop the atlas can no longer show is left out,
+  and the card says so.
+- **It always says who wrote it.** The same player reads both kinds (`TourCard.tsx`), and a
+  reader's carries "Written by a reader, not by Chronotope" on every stop.
+- **The draft is in localStorage**, one for each region. Opening somebody's tour never touches it,
+  and copying one asks first.
+
 ## Layers
 
 A layer is a historical route or spread drawn over the map: the Silk Road, the

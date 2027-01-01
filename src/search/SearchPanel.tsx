@@ -26,6 +26,8 @@ interface Props {
   /** The control that opened this, which focus falls back to. */
   button: RefObject<HTMLButtonElement | null>
   onClose: () => void
+  /** Whether this column fills again once search is put away. */
+  columnStays?: boolean
   /** Going to a tour leaves this page. The router's push, handed in. */
   onLeave: (href: string) => void
 }
@@ -48,7 +50,7 @@ interface Props {
  * the figure's own panel takes the focus, as it does however it is opened.
  */
 export default function SearchPanel({
-  region, reach, packs, activePack, layers, button, onClose, onLeave,
+  region, reach, packs, activePack, layers, button, onClose, columnStays = false, onLeave,
 }: Props) {
   const id = useId()
   const root = useRef<HTMLElement>(null)
@@ -164,8 +166,8 @@ export default function SearchPanel({
     close(true)
 
     const atlas = useAtlas.getState()
-    // This column is about to empty, and the right one fills only for a figure.
-    const { viewport, insets } = measureInsets({ left: false, right: target.kind === 'figure' })
+    // This column usually empties, and the right one fills only for a figure.
+    const { viewport, insets } = measureInsets({ left: columnStays, right: target.kind === 'figure' })
     const standing: Standing = {
       region, year: atlas.year, pack: activePack, layers: atlas.activeLayers, viewport, insets,
     }

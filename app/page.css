@@ -229,6 +229,17 @@ html:has(.home) {
   color: var(--ink-soft);
 }
 
+.section__link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.section__link:hover {
+  color: var(--accent);
+}
+
 .region {
   margin-top: 1.5rem;
 }

@@ -240,6 +240,10 @@ describe('TourSchema', () => {
   it('rejects a tour with no stops', () => {
     expect(() => TourSchema.parse({ ...tour, stops: [] })).toThrow()
   })
+
+  it('refuses the address a reader\'s tour is opened at', () => {
+    expect(() => TourSchema.parse({ ...tour, id: 'shared' })).toThrow(/already a page/)
+  })
 })
 
 describe('LayerSchema', () => {

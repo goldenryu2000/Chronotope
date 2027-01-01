@@ -1,5 +1,5 @@
 import { presence, withActiveSpan } from '../data/entitySpan'
-import type { AtlasView, Pack, Region, Tour } from '../data/schemas'
+import type { AtlasView, Entity, Pack, Region, Tour } from '../data/schemas'
 import { CAMERA_PAD, contains, pad } from '../lib/bbox'
 import { resolveRange } from '../timeline/resolveEras'
 
@@ -30,9 +30,16 @@ export interface LayerBounds {
   bbox: [number, number, number, number]
 }
 
+/**
+ * As much of a region and a pack as the rules read. A publish has the whole
+ * artifacts; a reader's browser has the search index, which is a tenth the size
+ * and holds these same fields.
+ */
 export interface ViewContext {
-  region: Region
-  pack: Pack
+  region: Pick<Region, 'id' | 'bbox' | 'range'>
+  pack: Pick<Pack, 'id' | 'range' | 'activeOffset'> & {
+    entities: readonly Pick<Entity, 'id' | 'start' | 'end' | 'lng' | 'lat'>[]
+  }
   /** Published layers by slug: the years each draws, and where it draws them. */
   layers: ReadonlyMap<string, LayerBounds>
 }
