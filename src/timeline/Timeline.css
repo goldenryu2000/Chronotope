@@ -655,22 +655,172 @@
   }
 }
 
-@media (width <= 34rem) {
+/*
+ * Beside MapLibre's zoom buttons rather than over them: between a phone and a
+ * desktop the card used to reach the edge they stand on, and the upper one
+ * could not be pressed. They are finger-sized on a tablet, so it gives more.
+ */
+@media (34rem < width <= 62rem) and (height > 30rem) {
+  .timeline,
+  .atlas .empty {
+    width: calc(100% - 7rem);
+  }
+}
+
+@media (width > 34rem) and (height > 30rem) and (pointer: coarse) {
+  .timeline,
+  .atlas .empty {
+    width: min(58rem, calc(100% - 8.5rem));
+  }
+}
+
+/*
+ * What a landmark is was only in a tooltip, and a finger has no way to hover.
+ * After a jump it stands where the era does until the year moves again.
+ */
+@media (hover: none) {
+  .timeline__announcement:not(:empty) {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 0.1rem;
+    clip-path: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+
+  .timeline__readout:has(.timeline__announcement:not(:empty)) .timeline__era {
+    display: none;
+  }
+}
+
+/*
+ * Marks a few pixels wide, packed edge to edge, are for reading on a touch
+ * screen; the jump buttons step between them, and a finger laid on them scrubs.
+ */
+@media (pointer: coarse) {
+  .timeline__mark {
+    pointer-events: none;
+  }
+
+  .timeline__detail-track::after {
+    content: '';
+    position: absolute;
+    inset: -0.85rem 0 0;
+  }
+}
+
+/*
+ * A small screen. Everything a finger presses is a finger wide, which takes the
+ * whole width of the card, so the card takes the whole width of the screen.
+ */
+@media (width <= 34rem), (height <= 30rem) {
   .timeline {
-    padding: 0.7rem 0.9rem 0.85rem;
+    width: calc(100% - 0.5rem - var(--safe-l, 0px) - var(--safe-r, 0px));
+    padding: 0;
   }
 
-  .timeline__year {
-    font-size: 1.2rem;
+  .atlas .empty {
+    width: calc(100% - 0.5rem - var(--safe-l, 0px) - var(--safe-r, 0px));
   }
 
-  /* Labels are unreadable at this width; the ribbon still shows era extents. */
+  .timeline__readout {
+    margin: 0;
+  }
+
+  .timeline__nav {
+    gap: 0;
+    height: 2.75rem;
+  }
+
+  .timeline__step {
+    flex: 1 1 2.75rem;
+    min-width: 0;
+    max-width: 3.25rem;
+    height: 2.75rem;
+  }
+
+  .atlas .timeline__year,
+  .atlas .timeline__year-input {
+    min-width: 0;
+    height: 2.75rem;
+    padding: 0 0.15rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .atlas .timeline__year-input {
+    width: 6rem;
+    height: 2rem;
+  }
+
+  .timeline__year-hint {
+    top: auto;
+    bottom: 100%;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--surface-raised);
+  }
+
+  .timeline__pin,
+  .timeline__action {
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .timeline__pin {
+    left: 0;
+  }
+
+  .timeline__action {
+    right: 0.2rem;
+  }
+
+  .timeline__era,
+  .timeline__announcement:not(:empty) {
+    margin-top: -0.35rem;
+    padding-inline: 0.5rem;
+    overflow: hidden;
+    font-size: 0.66rem;
+    line-height: 0.85rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .timeline__announcement:not(:empty) {
+    letter-spacing: 0.02em;
+  }
+
+  .timeline__blurb {
+    display: none;
+  }
+
+  .timeline__play {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /*
+   * Labels are unreadable at this width; the ribbon still shows era extents. A
+   * band is a few pixels tall, so the track reaches up over it: pressing an era
+   * there goes to that part of it, which is what pressing the band did.
+   */
   .timeline__band-label {
     display: none;
   }
 
   .timeline__bands {
     height: 0.5rem;
+    pointer-events: none;
   }
 
   .timeline__band {
@@ -680,5 +830,74 @@
 
   .timeline__band[data-current='true'] {
     background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .timeline__track::after {
+    content: '';
+    position: absolute;
+    inset: -0.8rem -0.5rem -0.4rem;
+  }
+
+  .timeline__detail-label[data-spare='first'] {
+    display: none;
+  }
+
+  .timeline__detail {
+    margin-bottom: 0.3rem;
+  }
+}
+
+/* Upright: the year above, the track below. */
+@media (width <= 34rem) {
+  .timeline__nav {
+    margin-inline: 2.75rem;
+  }
+
+  .timeline__controls {
+    gap: 0.9rem;
+    padding: 0.35rem 1.1rem 0.45rem 0.6rem;
+  }
+}
+
+/* Sideways: one row, since height is what there is none of. */
+@media (width > 34rem) and (height <= 30rem) {
+  .timeline {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .timeline__pin,
+  .timeline__action {
+    position: relative;
+    flex: none;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline__action {
+    order: 1;
+  }
+
+  .timeline__readout {
+    flex: none;
+    width: 15.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .timeline__controls {
+    flex: 1;
+    min-width: 0;
+    gap: 0.9rem;
+    padding: 0.35rem 0.9rem 0.45rem 0.4rem;
+  }
+
+  .timeline__year-hint {
+    white-space: nowrap;
+  }
+}
+
+/* Sideways on the smallest phones the track has half the width it has upright. */
+@media (34rem < width <= 44rem) and (height <= 30rem) {
+  .timeline__detail-label[data-spare] {
+    display: none;
   }
 }

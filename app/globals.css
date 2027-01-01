@@ -50,51 +50,11 @@ a {
 }
 
 /*
- * The site is laid out for desktop screens and has not been made to work on
- * phones yet. On narrow screens a quiet strip says so, instead of letting the
- * atlas look broken with no explanation.
- *
- * Fixed to the bottom and click-through, and solid, with the atlas's dock
- * standing on it (`--screen-note`) rather than under it. At
- * desktop widths it is `display: none`, which also hides it from screen readers.
+ * The page runs under a notch and round the corners of the screen, so that the
+ * atlas can fill it. Text must not, so every page is held in from the sides;
+ * the atlas is fixed to the screen and keeps its own distance (Atlas.css).
  */
-.screen-note {
-  display: none;
-}
-
-/*
- * The strip's height, which the atlas's dock and map controls stand on. Fixed
- * rather than measured, so nothing has to wait for layout to know it: two
- * lines at a phone's width, one line and some air on a tablet.
- */
-:root {
-  --screen-note: 0px;
-}
-
-@media (width < 56rem) {
-  :root {
-    --screen-note: calc(2.9rem + env(safe-area-inset-bottom));
-  }
-
-  .screen-note {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-height: var(--screen-note);
-    position: fixed;
-    inset: auto 0 0 0;
-    z-index: 1000;
-    margin: 0;
-    padding: 0.4rem 1rem calc(0.4rem + env(safe-area-inset-bottom));
-    /* Solid: see-through, the dock's scrubber showed through the words. */
-    background: var(--paper);
-    border-top: 1px solid var(--rule);
-    color: var(--ink-soft);
-    font-family: var(--font-ui);
-    font-size: 0.72rem;
-    line-height: 1.4;
-    text-align: center;
-    pointer-events: none;
-  }
+body {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
 }

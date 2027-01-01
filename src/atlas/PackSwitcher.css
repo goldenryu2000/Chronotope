@@ -102,10 +102,22 @@
   }
 }
 
-@media (width <= 34rem) {
+@media (width <= 34rem), (height <= 30rem) {
+  /* May give up a little of its width before it takes a row of its own. */
+  .pack-switcher {
+    flex: 1 1 15rem;
+    min-width: 0;
+    max-width: max-content;
+  }
+
+  .pack-switcher__row {
+    max-width: 100%;
+  }
+
   .pack-switcher__option {
-    padding: 0.3rem 0.6rem;
-    letter-spacing: 0.14em;
+    padding-inline: 0.6rem;
+    letter-spacing: 0.08em;
+    text-indent: 0;
   }
 
   .pack-switcher__caption {

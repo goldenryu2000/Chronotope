@@ -57,3 +57,23 @@
     font-size: 0.82rem;
   }
 }
+
+/* Sideways on a phone: one line, over a dock that is itself one line. */
+@media (width > 34rem) and (height <= 30rem) {
+  .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .empty__lead {
+    font-size: 0.85rem;
+  }
+
+  .empty__actions {
+    flex: none;
+    margin: 0;
+  }
+}

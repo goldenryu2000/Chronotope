@@ -70,7 +70,7 @@ export default function RegionMenu({ plates, current, activePack, title }: Props
           aria-expanded={open}
           aria-haspopup="menu"
         >
-          {title}
+          <span className="regions__name">{title}</span>
           <span className="regions__caret" aria-hidden="true" />
         </button>
       </h1>

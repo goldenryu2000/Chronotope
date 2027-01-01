@@ -12,7 +12,6 @@ interface Props {
  * asks for another beside it.
  */
 export default function CompareToggle({ comparing, onEnter, onLeave }: Props) {
-  const label = comparing ? 'Stop comparing' : 'Compare'
   return (
     <button
       type="button"
@@ -29,7 +28,10 @@ export default function CompareToggle({ comparing, onEnter, onLeave }: Props) {
           strokeLinecap="round" strokeLinejoin="round"
         />
       </svg>
-      <span className="compare-toggle__label">{label}</span>
+      <span className="compare-toggle__label">
+        {/* The first word alone where there is room for one. */}
+        {comparing ? <>Stop<span className="compare-toggle__rest"> comparing</span></> : 'Compare'}
+      </span>
     </button>
   )
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extentOf, fitPlate, frame, insetsFor, MIN_SAFE, nudge, project, reveal, unproject, halve, MIN_HALF } from './safeArea'
+import { extentOf, fitPlate, frame, insetsFor, MIN_SAFE, nudge, project, reveal, unproject, halve, keyboardInset, MIN_HALF } from './safeArea'
 
 const viewport = { width: 1440, height: 900 }
 const rect = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom })
@@ -188,5 +188,18 @@ describe('halve', () => {
     const narrow = halve(whole, screen, 'right', 600, 16)
     expect(narrow.left).toBe(616)
     expect(screen.width - narrow.left - narrow.right).toBe(MIN_HALF)
+  })
+})
+
+describe('keyboardInset', () => {
+  it('is what the keyboard covers, wherever the page has been scrolled to above it', () => {
+    expect(keyboardInset(800, { height: 480, offsetTop: 0, scale: 1 })).toBe(320)
+    expect(keyboardInset(800, { height: 480, offsetTop: 100, scale: 1 })).toBe(220)
+  })
+
+  it('is nothing without a keyboard, without the API, and on a page pinched larger', () => {
+    expect(keyboardInset(800, { height: 800, offsetTop: 0, scale: 1 })).toBe(0)
+    expect(keyboardInset(800, null)).toBe(0)
+    expect(keyboardInset(800, { height: 400, offsetTop: 50, scale: 2 })).toBe(0)
   })
 })

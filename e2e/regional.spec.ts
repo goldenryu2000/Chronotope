@@ -232,7 +232,8 @@ test('europe opens with its own edges, depth and centuries', async ({ page }) =>
 
   const camera = await cameraState(page)
   expect(camera!.maxZoom).toBe(7)
-  expect(camera!.minZoom).toBe(2)
+  // Low enough for the whole of a tall plate to fit a phone held sideways.
+  expect(camera!.minZoom).toBe(1)
   // The whole plate, Iceland to the eastern end of the Black Sea.
   expect(camera!.west).toBeLessThanOrEqual(-24)
   expect(camera!.east).toBeGreaterThanOrEqual(42)

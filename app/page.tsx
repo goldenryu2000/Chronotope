@@ -454,7 +454,6 @@ export default async function Home() {
 
       <footer className="home__footer">
         <div className="home__footer-row">
-          <p>Best viewed on a desktop or laptop screen.</p>
           <p className="home__footer-links">
             <Link href="/credits">Credits</Link>
             <Link href="/privacy">Privacy</Link>

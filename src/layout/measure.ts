@@ -10,6 +10,8 @@ import { halve, insetsFor, type Insets, type Rect, type Viewport } from './safeA
  *   counted while it holds something, so an empty column gives the map back.
  * - `bottom`: the dock. Its children, not the dock, since the dock is a
  *   full-width rail and its flanks are map.
+ * - `years`: the two years of a split map, standing on the map itself. Counted
+ *   only on a small screen, which has no room to keep clear of them by chance.
  * - `divider`: the line down a split map, tagged with the half in use. What is
  *   framed for one half has to land on its own side of it.
  */
@@ -38,13 +40,16 @@ function box(element: Element): Rect | null {
 function column(side: 'left' | 'right', forced: boolean | undefined): Rect | null {
   const slot = document.querySelector(`[data-layout="${side}"]`)
   if (!slot) return null
-  const held = slot.childElementCount > 0 && getComputedStyle(slot).visibility !== 'hidden'
+  const style = getComputedStyle(slot)
+  // Put away in favour of the other column, whatever it holds or is about to.
+  if (style.getPropertyValue('--yields').trim() === '1') return null
+  const held = slot.childElementCount > 0 && style.visibility !== 'hidden'
   if (!(forced ?? held)) return null
   if (slot.getBoundingClientRect().width < window.innerWidth * SHEET_SHARE) return box(slot)
 
   // Empty, a sheet has no height yet; its limit is what it may grow to.
   const r = slot.getBoundingClientRect()
-  const limit = Number.parseFloat(getComputedStyle(slot).maxHeight)
+  const limit = Number.parseFloat(style.maxHeight)
   const height = r.height > 0 || !Number.isFinite(limit) ? r.height : limit
   return { left: r.left, top: r.bottom - height, right: r.right, bottom: r.bottom }
 }
@@ -59,8 +64,17 @@ function column(side: 'left' | 'right', forced: boolean | undefined): Rect | nul
  */
 const SHEET_SHARE = 0.75
 
-const isSheet = (rect: Rect | null) =>
+export const isSheet = (rect: Rect | null) =>
   rect !== null && rect.right - rect.left >= window.innerWidth * SHEET_SHARE
+
+/**
+ * Whether this is a screen with too little map to leave anything to chance.
+ *
+ * The same question `Atlas.css` asks, in the same words: a phone upright has no
+ * width for columns, and one held sideways has no height for a dock.
+ */
+export const isSmallScreen = () =>
+  window.matchMedia?.('(width <= 34rem), (height <= 30rem)').matches ?? false
 
 export function measureInsets(occupancy: Occupancy = {}): { viewport: Viewport; insets: Insets } {
   const viewport = { width: window.innerWidth, height: window.innerHeight }
@@ -69,13 +83,18 @@ export function measureInsets(occupancy: Occupancy = {}): { viewport: Viewport; 
   const left = column('left', occupancy.left)
   const right = column('right', occupancy.right)
 
+  // At the top of the map, or at the foot of it on a screen held sideways.
+  const years = isSmallScreen() ? [...document.querySelectorAll('[data-layout="years"]')].map(box) : []
+  const isHigh = (rect: Rect | null) => rect !== null && rect.bottom < viewport.height / 2
+
   const whole = insetsFor(viewport, {
-    top: present([...document.querySelectorAll('[data-layout="top"]')].map(box)),
+    top: present([...[...document.querySelectorAll('[data-layout="top"]')].map(box), ...years.filter(isHigh)]),
     left: isSheet(left) ? null : left,
     right: isSheet(right) ? null : right,
     bottom: present([
       ...[...document.querySelectorAll('[data-layout="bottom"] > *')].map(box),
       ...[left, right].filter(isSheet),
+      ...years.filter((year) => !isHigh(year)),
     ]),
   })
 

@@ -51,3 +51,10 @@
     transition: none;
   }
 }
+
+/* A finger's worth of height. */
+@media (pointer: coarse), (width < 40rem) {
+  .legal .not-found__link {
+    min-height: 2.75rem;
+  }
+}

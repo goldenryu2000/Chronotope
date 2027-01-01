@@ -9,7 +9,7 @@
     42.5,
     71.5
   ],
-  "minZoom": 2,
+  "minZoom": 1,
   "maxZoom": 7,
   "defaultCamera": {
     "center": [

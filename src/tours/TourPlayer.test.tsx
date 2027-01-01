@@ -59,6 +59,19 @@ describe('TourPlayer', () => {
       .toBe('/world/philosophy?year=-550&entity=laozi')
   })
 
+  it('brings the figure forward on a small screen, in their own year, and a stop takes it back', async () => {
+    render(<TourPlayer {...props} stop={1} />)
+    await screen.findByText('The First Question')
+    useAtlas.setState({ year: 1500, selectedId: null })
+
+    await userEvent.click(screen.getByRole('button', { name: /^Figure/ }))
+    expect(useAtlas.getState()).toMatchObject({ year: -2000, selectedId: 'gilgamesh', panelLeads: true })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Next stop' }))
+    await screen.findByText('The Turn')
+    await waitFor(() => expect(useAtlas.getState().panelLeads).toBe(false))
+  })
+
   it('advances to the next stop and writes the url without navigating', async () => {
     render(<TourPlayer {...props} stop={1} />)
     await screen.findByText('The First Question')

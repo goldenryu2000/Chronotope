@@ -231,6 +231,14 @@ describe('Timeline precision controls', () => {
     // Said out loud for screen readers, since the map change is visual.
     expect(screen.getByTestId('timeline-announcement').textContent).toBe('500 CE: Middle Ages begins')
   })
+
+  it('stops speaking of a landmark once the year has moved off it', () => {
+    render(<Timeline scale={scale} entities={[]} spans={[]} borderChanges={[700, 1200]} />)
+    fireEvent.click(screen.getByRole('button', { name: /next landmark/i }))
+    expect(screen.getByTestId('timeline-announcement').textContent).not.toBe('')
+    fireEvent.click(screen.getByRole('button', { name: 'Forward one year' }))
+    expect(screen.getByTestId('timeline-announcement').textContent).toBe('')
+  })
 })
 
 describe('Timeline expand button and a steady ruler', () => {

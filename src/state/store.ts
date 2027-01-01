@@ -54,6 +54,15 @@ interface AtlasState {
   select: (id: string | null) => void
 
   /**
+   * Whether the figure's panel leads, where a tour's card and it cannot both fit.
+   *
+   * Choosing someone brings their panel forward; a stop brings the card back,
+   * even though it selects someone too. Only small screens look: elsewhere the
+   * two stand side by side. See `data-front` in Atlas.css.
+   */
+  panelLeads: boolean
+
+  /**
    * A pair the map should bring into view together.
    *
    * Set when a contemporary is chosen from the panel. Both are framed rather
@@ -118,7 +127,8 @@ export const useAtlas = create<AtlasState>((set) => ({
   setRegionId: (regionId) => set({ regionId }),
 
   selectedId: null,
-  select: (selectedId) => set({ selectedId }),
+  select: (selectedId) => set({ selectedId, panelLeads: selectedId !== null }),
+  panelLeads: false,
 
   focusPair: null,
   focusOn: (focusPair) => set({ focusPair }),
@@ -127,7 +137,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   flyToTarget: (cameraTarget) => set({ cameraTarget }),
 
   pendingView: null,
-  applyView: (pendingView) => set({ pendingView }),
+  applyView: (pendingView) => set({ pendingView, panelLeads: false }),
 
   activeLayers: [],
   toggleLayer: (slug) =>

@@ -1,0 +1,152 @@
+/*
+ * Targets a finger can hit.
+ *
+ * The atlas's controls are drawn small on purpose, so the map stays the biggest
+ * thing on the screen, and a fingertip needs 44px whatever is drawn. So the
+ * drawing stays and the target grows round it: `::after` reaches past each
+ * control by however much it falls short, and by nothing if it does not.
+ *
+ * For a coarse pointer at any size, and for every small screen whatever it is
+ * pointed at with. A mouse on a desktop never meets these.
+ */
+@media (pointer: coarse), (width <= 34rem), (height <= 30rem) {
+  .atlas {
+    --tap: 2.75rem;
+  }
+
+  .atlas :is(
+    .atlas__home, .atlas__tours, .layers__toggle, .search-button, .theme-toggle, .regions__toggle,
+    .timeline__step, .timeline__play, .compare-toggle,
+    .tour__exit, .tour__dot, .life__close, .ground__close, .cluster-popover__close, .life__step,
+    .panel__link, .life__link, .ground-offer, .empty__jump, .layers__clear, .search__back
+  ) {
+    position: relative;
+  }
+
+  /* Placed already, by themselves or by MapLibre, so only given the reach. */
+  .atlas :is(
+    .atlas__home, .atlas__tours, .layers__toggle, .search-button, .theme-toggle, .regions__toggle,
+    .timeline__step, .timeline__play, .compare-toggle,
+    .tour__exit, .life__close, .ground__close, .cluster-popover__close, .life__step,
+    .panel__link, .life__link, .ground-offer, .empty__jump, .layers__clear, .search__back,
+    .timeline__pin, .panel__close, .compare__year, .cluster, .life-stop
+  )::after {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - var(--tap)) / 2));
+  }
+
+  /* A dot each for up to a dozen stops leaves no width to give, only height. */
+  .atlas .tour__dot::after {
+    content: '';
+    position: absolute;
+    inset: -0.65rem -0.15rem -0.5rem;
+  }
+
+  .atlas .life__step::after {
+    inset-inline: 0;
+  }
+
+  /* The steps reach up to the way out; it stays on top. */
+  .atlas :is(.life__close, .tour__exit) {
+    z-index: 1;
+  }
+
+  /* These have room to be the size they claim. */
+  .atlas :is(.tour__button:not(.tour__button--figure), .life__button) {
+    display: inline-flex;
+  }
+
+  .atlas :is(.tour__button, .life__button) {
+    align-items: center;
+    min-height: var(--tap);
+    white-space: nowrap;
+  }
+
+  .atlas .ground__row {
+    min-height: var(--tap);
+  }
+
+  .atlas .maplibregl-ctrl-group button {
+    width: var(--tap);
+    height: var(--tap);
+  }
+
+  .atlas .maplibregl-ctrl-attrib a {
+    padding-block: 0.6rem;
+  }
+
+  /*
+   * The switcher's row scrolls, and a scrolling box cuts off anything reaching
+   * past it. So here the row is the target and the pill is drawn behind it.
+   */
+  .atlas .pack-switcher {
+    position: relative;
+    margin-top: 0;
+  }
+
+  .atlas .pack-switcher__row {
+    position: relative;
+    padding: 0 0.2rem;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+
+  .atlas .pack-switcher:has(.pack-switcher__row)::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    width: 100%;
+    height: 1.95rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+    box-shadow: 0 1px 8px rgb(0 0 0 / 8%);
+  }
+
+  .atlas .pack-switcher__option {
+    height: var(--tap);
+    padding-block: 0;
+    border-block: 0.6rem solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+/* A tablet has the width to draw these as big as they are. */
+@media (width > 34rem) and (height > 30rem) and (pointer: coarse) {
+  .atlas .timeline__step {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .atlas .timeline__year,
+  .atlas .timeline__year-input {
+    min-height: 2.75rem;
+  }
+
+  .atlas .timeline__track::after {
+    content: '';
+    position: absolute;
+    inset: 0 -0.5rem -1.1rem;
+  }
+}
+
+/*
+ * A second tap on a stepper is another year, not a request to zoom the page,
+ * and a pull past the end of anything here is not a request to reload it.
+ */
+.atlas {
+  touch-action: manipulation;
+}
+
+html:has(.atlas) {
+  overscroll-behavior: none;
+}
+
+.atlas :is(
+  .panel__scroll, .tour__body, .life__body, .ground__scroll, .cluster-popover__list,
+  .layers__popover, .regions__popover
+) {
+  overscroll-behavior: contain;
+}

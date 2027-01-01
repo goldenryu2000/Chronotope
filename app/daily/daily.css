@@ -25,18 +25,6 @@
   outline-offset: 2px;
 }
 
-/*
- * The site-wide note says phones are not supported. This page is made for
- * them, so here it would be untrue, and it would cover the last few lines.
- */
-html:has(.daily) {
-  --screen-note: 0px;
-}
-
-html:has(.daily) .screen-note {
-  display: none;
-}
-
 .daily__masthead {
   display: flex;
   align-items: center;
@@ -211,7 +199,9 @@ html:has(.daily) .screen-note {
 .daily-map {
   position: relative;
   /* Short enough to lose Antarctica, and to keep the year on the same screen. */
-  height: clamp(15rem, 74vw, 24rem);
+  /* And never so much of a phone held sideways that there is nothing beside it
+     to scroll the page with: a finger on the map moves the map. */
+  height: clamp(13rem, 74vw, min(24rem, 62svh));
   background: var(--map-sea);
 }
 
@@ -765,5 +755,40 @@ html:has(.daily) .screen-note {
 
   .daily__dock > .daily__ending {
     grid-column: 1 / -1;
+  }
+}
+
+/* ---- under a finger --------------------------------------------------- */
+
+@media (pointer: coarse), (width < 56rem) {
+  .daily__home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.5rem;
+  }
+
+  .daily .theme-toggle {
+    position: relative;
+  }
+
+  .daily .theme-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem 0;
+  }
+
+  .daily-map .maplibregl-ctrl-group button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .daily-year__head {
+    align-items: center;
+  }
+
+  .daily-year .timeline__year,
+  .daily-year .timeline__year-input {
+    min-height: 2.75rem;
   }
 }

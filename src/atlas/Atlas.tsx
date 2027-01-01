@@ -47,8 +47,12 @@ import { useTerritory } from '../territory/useTerritory'
 import { resolveEras, resolveRange } from '../timeline/resolveEras'
 import { buildScale } from '../timeline/scale'
 import Timeline from '../timeline/Timeline'
+import { isSmallScreen, measureInsets } from '../layout/measure'
+import { nudge, project, unproject } from '../layout/safeArea'
 import { useLayoutVars } from '../layout/useLayoutVars'
+import { cameraDuration } from '../lib/motion'
 import './Atlas.css'
+import '../layout/touch.css'
 
 interface Props {
   /** Resolved on the server, so the browser asks once instead of twice. */
@@ -163,6 +167,7 @@ export function Atlas({
   const setRegionId = useAtlas((state) => state.setRegionId)
   const selectedId = useAtlas((state) => state.selectedId)
   const select = useAtlas((state) => state.select)
+  const panelLeads = useAtlas((state) => state.panelLeads)
   const focusOn = useAtlas((state) => state.focusOn)
   const pendingView = useAtlas((state) => state.pendingView)
   const applyView = useAtlas((state) => state.applyView)
@@ -316,6 +321,15 @@ export function Atlas({
         select(subject.id)
         const journey = followingFrom(linked, active, lives)
         if (journey) useLives.getState().follow(journey)
+        // A desktop opens on the plate with them somewhere on it. A phone's
+        // sheet covers half of that, as often as not the half they are in.
+        else if (!linked.at && isSmallScreen()) {
+          const { zoom } = region.defaultCamera
+          const at = project([subject.lng, subject.lat], zoom)
+          // On a split map, the middle of the left half, where they are looked for.
+          if (linked.beside !== undefined) at.x += window.innerWidth / 4
+          flyToTarget({ zoom, center: unproject(at, zoom), subject: [subject.lng, subject.lat] })
+        }
       }
       if (linked.at && contains(region.bbox, linked.at.lng, linked.at.lat)) {
         useGround.getState().stand(linked.at)
@@ -328,7 +342,7 @@ export function Atlas({
 
     setYear(clamp(wanted, range.start, range.end))
     opened.current = true
-  }, [region, pack, entities, setYear, select, setComparison, active, lives])
+  }, [region, pack, entities, setYear, select, setComparison, flyToTarget, active, lives])
 
   /*
    * The route's opening view, parked before anything is fetched.
@@ -485,6 +499,30 @@ export function Atlas({
     () => (region && pack ? resolveRange(region, pack) : null), [region, pack],
   )
   const [map, setMap] = useState<MapLibreMap | null>(null)
+
+  /*
+   * A tour's card and its figure's panel take turns on a small screen, and held
+   * sideways they stand on opposite sides of the map. Turning to the panel must
+   * not put it over the person it is about, so the map steps aside, and only as
+   * far as it has to. Not on a stop arriving, which sends the camera itself.
+   */
+  const inTour = Boolean(children)
+  const led = useRef(panelLeads)
+  const about = useRef<string | null>(null)
+  useEffect(() => {
+    const turned = led.current !== panelLeads
+    led.current = panelLeads
+    if (!turned || !map || map.isMoving() || !inTour || !isSmallScreen()) return
+    const atlas = useAtlas.getState()
+    // Closing the panel lets go of them, and the card that comes back is still theirs.
+    if (panelLeads) about.current = atlas.selectedId
+    const subject = entities.find((entity) => entity.id === about.current)
+    if (!subject || atlas.pendingView) return
+    const { x, y } = map.project([subject.lng, subject.lat])
+    const { viewport, insets } = measureInsets(panelLeads ? { right: true } : { left: true })
+    const shift = nudge({ left: x, right: x, top: y, bottom: y }, viewport, insets, 32)
+    if (shift.x || shift.y) map.panBy([-shift.x, -shift.y], { duration: cameraDuration(500) })
+  }, [panelLeads, map, inTour, entities])
   const compare = useCompare({ region, range, map })
   const { comparison, years } = compare
   const heldYear = comparison?.held ?? year
@@ -672,7 +710,12 @@ export function Atlas({
   useLayoutVars(root)
 
   return (
-    <div className="atlas" ref={root}>
+    <div
+      className="atlas"
+      ref={root}
+      // Only a tour has two cards to choose between. See `panelLeads`.
+      data-front={children ? (panelLeads ? 'figure' : 'tour') : undefined}
+    >
       {region && camera && tilesetUrl && (
         <MapCanvas
           theme={theme}
@@ -779,7 +822,7 @@ export function Atlas({
         * It doubles as the only place this screen says what it is: the header
         * names the region and the pack, and never the atlas they belong to.
         */}
-      <nav className="atlas__trail" aria-label="Where you are" data-layout="top" data-layout-corner="">
+      <nav className="atlas__trail" aria-label="Where you are" data-layout="top" data-layout-corner="left">
         <Link className="atlas__home" href="/">
           <span className="atlas__home-arrow" aria-hidden="true" />
           <span className="atlas__home-label">Chronotope</span>
@@ -804,7 +847,7 @@ export function Atlas({
         )}
       </nav>
 
-      <div className="atlas__chrome" data-layout="top" data-layout-corner="">
+      <div className="atlas__chrome" data-layout="top" data-layout-corner="right">
         {!children && region && scale && (
           <SearchButton
             open={searching}

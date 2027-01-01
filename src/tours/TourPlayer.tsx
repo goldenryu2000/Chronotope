@@ -43,6 +43,8 @@ export default function TourPlayer({ tourUrl, slug, regionSlug, stop, stops }: P
   const [playing, setPlaying] = useState(false)
 
   const applyView = useAtlas((state) => state.applyView)
+  const select = useAtlas((state) => state.select)
+  const setYear = useAtlas((state) => state.setYear)
 
   // The tour, fetched once. Its artifact is immutable and content-hashed, so
   // the browser cache makes a reload of the same stop free.
@@ -234,6 +236,21 @@ export default function TourPlayer({ tourUrl, slug, regionSlug, stop, stops }: P
         >
           Back
         </button>
+        {/* Only where the card stands in front of the panel: see Tours.css. The
+            year as well, since a reader may have scrubbed out of their life. */}
+        {current.entityId && (
+          <button
+            type="button"
+            className="tour__button tour__button--figure"
+            aria-label="Figure: read about who this stop is about"
+            onClick={() => {
+              setYear(current.year)
+              select(current.entityId)
+            }}
+          >
+            Figure
+          </button>
+        )}
         {isLast ? (
           <a className="tour__button tour__button--primary" href={exitHref}>Finish</a>
         ) : (

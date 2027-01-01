@@ -273,7 +273,7 @@
   color: var(--ink-faint);
 }
 
-@media (width <= 34rem) {
+@media (width <= 34rem), (height <= 30rem) {
   .panel__scroll {
     padding: 1.1rem 1.1rem 1.2rem;
   }
@@ -282,7 +282,7 @@
     font-size: 1.25rem;
   }
 
-  /* The sheet is only 45vh; a full-height depiction leaves no room to read. */
+  /* The card is less than half a phone's height; a full-height depiction leaves no room to read. */
   .panel__image {
     height: 6.5rem;
   }

@@ -301,6 +301,19 @@
   color: var(--ink-soft);
 }
 
+/* A narrow column: the three controls keep to one line and inside the card. */
+@media (width <= 56rem), (height <= 30rem) {
+  .life__controls {
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .life__button {
+    padding-inline: 0.6rem;
+    white-space: nowrap;
+  }
+}
+
 @media (width <= 34rem) {
   .life__head {
     padding: 0.6rem 1rem 0;
@@ -309,9 +322,5 @@
   .life__steps,
   .life__body {
     padding-inline: 1rem;
-  }
-
-  .life__controls {
-    padding: 0.55rem 1rem;
   }
 }

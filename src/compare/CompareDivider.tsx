@@ -98,6 +98,7 @@ export default function CompareDivider({ host, home, active, years, onTurn }: Pr
           type="button"
           className="compare__year"
           data-side={side}
+          data-layout="years"
           aria-pressed={side === active}
           aria-label={`${formatYear(years[side])} on the ${side}. ${
             side === active ? 'The timeline moves this side' : 'Move this side with the timeline'

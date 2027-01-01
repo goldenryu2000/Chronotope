@@ -716,9 +716,28 @@ html:has(.home) {
   }
 }
 
+/*
+ * The three ways in take a row of their own. They were hidden here, and a phone
+ * had to scroll past every atlas and tour to learn there was a daily puzzle.
+ */
 @media (width < 40rem) {
+  .masthead {
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    padding-block: 0.5rem 0;
+  }
+
+  .masthead__brand {
+    flex: 1 0 calc(100% - 6rem);
+  }
+
+  .masthead__nav {
+    display: contents;
+  }
+
   .masthead__nav a {
-    display: none;
+    order: 1;
+    font-size: 0.9rem;
   }
 
   .tours {
@@ -739,5 +758,36 @@ html:has(.home) {
   .pack__face,
   .pack__open::after {
     transition: none;
+  }
+}
+
+/* A finger's worth of height for everything pressed; the type stays as it was. */
+@media (pointer: coarse), (width < 40rem) {
+  .button {
+    min-height: 2.75rem;
+  }
+
+  .masthead__brand,
+  .masthead__nav a,
+  .region__more,
+  .home__footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .region__head {
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .home .theme-toggle {
+    position: relative;
+  }
+
+  .home .theme-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem 0;
   }
 }

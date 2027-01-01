@@ -167,3 +167,43 @@
   padding: 0.7rem 1.1rem;
   color: var(--ink-soft);
 }
+
+/*
+ * On a small screen the card covers the panel, so it carries the way to it.
+ * Anywhere else the two are side by side and the button would do nothing.
+ */
+.tour__button--figure {
+  display: none;
+}
+
+/* Narrow columns, and then a phone: four controls on one line, not two. */
+@media (width <= 56rem), (height <= 30rem) {
+  .tour__controls {
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .tour__button {
+    padding-inline: 0.6rem;
+    white-space: nowrap;
+  }
+}
+
+@media (width <= 34rem), (height <= 30rem) {
+  .atlas .tour__button--figure {
+    display: inline-flex;
+  }
+
+  .atlas .tour__progress,
+  .atlas .tour__meta {
+    padding-inline: 1rem;
+  }
+
+  .atlas .tour__meta {
+    padding-top: 0.6rem;
+  }
+
+  .atlas .tour__body {
+    padding: 0.5rem 1rem 0.8rem;
+  }
+}

@@ -154,6 +154,8 @@ export default function Timeline({ scale, entities, spans, borderChanges = [], b
     (target: number, expand = false) => {
       setPlaying(false)
       setYear(clampYear(target, scale))
+      // It spoke of the year being left.
+      setAnnouncement('')
       if (expand) touch()
       else keepAlive()
     },

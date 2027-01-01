@@ -334,6 +334,23 @@ middle of the map with Enter, and a figure's panel asks about where they stood. 
   open, a press on the map only closes them, as before. A tour or a followed life is not
   interrupted.
 
+## Phones
+
+The same pages and the same controls, laid out for a small screen. There is no separate mobile site.
+
+- **Three shapes, asked about in CSS.** Upright (34rem wide or less) the side columns become sheets
+  standing on the timeline; sideways (30rem tall or less) everything is one row above and one below;
+  a tablet keeps the columns. `isSmallScreen` in `src/layout/measure.ts` asks the same question.
+- **Overlays say what they cover.** Anything that stands over the map carries `data-layout`, and the
+  camera keeps what it frames clear of all of it. New chrome needs the attribute, not a z-index.
+- **Controls take a 44px press.** `src/layout/touch.css` grows the area around the small ones
+  without redrawing them. The segments that jump within a tour or a life are narrower, since a dozen
+  share one row; Back and Next do the same job.
+- **A tour's card and its figure take turns**, since both are sheets in one place.
+
+`e2e/phone.spec.ts` walks the main journeys by touch. It runs in Chromium: the notch, the keyboard
+and the address bar still want a look on a real iPhone.
+
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever
@@ -355,7 +372,7 @@ What a plate decides:
   6; India goes to 8, from exactly the same `boundaries` rows, which is what
   makes the Mahajanapadas, the Chalukyas and the Palas legible at all. India's
   archive is 1.4 MB against the world's 9.6, and its largest tile 30 KB against
-  341. Europe stops at 7 (2.3 MB, largest tile 81 KB): 8 doubled the archive and
+  341. Europe stops at 7 (2.4 MB, largest tile 81 KB): 8 doubled the archive and
   drew nothing new, since the source puts a border's corners about half a degree
   apart. What the seventh level buys is room between pins.
 - **Its shape of time.** `eras` is the region's own periodization and it is

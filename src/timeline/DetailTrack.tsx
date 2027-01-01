@@ -177,7 +177,16 @@ export default function DetailTrack({ year, start, end, landmarks, onScrub, onJu
             data-size={tick.label ? 'label' : tick.mid ? 'mid' : 'minor'}
             style={{ left: `${fractionOfYear(view, tick.year) * 100}%` }}
           >
-            {tick.label && <span className="timeline__detail-label">{tickLabel(tick.year)}</span>}
+            {tick.label && (
+              // Every other one gives way on a narrow track, where they ran
+              // together, and every other one of those on the narrowest.
+              <span
+                className="timeline__detail-label"
+                data-spare={tick.year % 20 !== 0 ? 'first' : tick.year % 40 !== 0 ? 'next' : undefined}
+              >
+                {tickLabel(tick.year)}
+              </span>
+            )}
           </span>
         ))}
         <div

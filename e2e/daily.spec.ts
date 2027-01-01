@@ -225,10 +225,9 @@ test('the result is copied as text that gives nothing away', async ({ page, cont
   expect(text).not.toContain(answer.name)
 })
 
-test('it fits a phone, where the site-wide phone notice would be untrue', async ({ page }) => {
+test('it fits a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const answer = await open(page)
-  await expect(page.locator('.screen-note')).toBeHidden()
 
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
   expect(await fits()).toBe(true)

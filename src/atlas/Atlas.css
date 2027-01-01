@@ -12,10 +12,19 @@
    */
   --edge: 1.25rem;
   --gutter: 0.75rem;
+  /* What a notch, a rounded corner and the home bar take. All zero elsewhere. */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
   --column-w: min(21rem, calc((100vw - 2 * var(--edge)) * 0.3));
   --chrome-bottom: 3.1rem;
   --top-inset: 6.7rem;
   --dock-inset: 13rem;
+  --clear-bottom: var(--dock-inset);
+  --trail-end: 3.5rem;
+  --chrome-start: 15rem;
+  --keyboard-inset: 0px;
 
   position: fixed;
   inset: 0;
@@ -55,7 +64,7 @@
 
 .atlas__header {
   position: absolute;
-  top: 1.25rem;
+  top: calc(1.25rem + var(--safe-t));
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -96,8 +105,8 @@
  */
 .atlas__trail {
   position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
+  top: calc(1.25rem + var(--safe-t));
+  left: calc(1.25rem + var(--safe-l));
   z-index: 5;
   display: flex;
   align-items: center;
@@ -162,8 +171,8 @@
 
 .atlas__chrome {
   position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
+  top: calc(1.25rem + var(--safe-t));
+  right: calc(1.25rem + var(--safe-r));
   /* Above the columns: the layer menu opens from here into the right one. */
   z-index: 7;
   display: flex;
@@ -211,9 +220,9 @@
 .atlas__dock {
   position: absolute;
   /* High enough that the timeline clears MapLibre's attribution line, which
-     sits in the bottom-left corner under the dock's left end. And above the
-     narrow-screen note in globals.css, which is zero where there is none. */
-  bottom: calc(2.4rem + var(--screen-note, 0px));
+     sits in the bottom-left corner under the dock's left end. Above the
+     keyboard too, when it is up for the year: see `--keyboard-inset`. */
+  bottom: max(2.4rem + var(--safe-b), var(--keyboard-inset) + 0.5rem);
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -279,11 +288,11 @@
 }
 
 .atlas__column--left {
-  left: var(--edge);
+  left: calc(var(--edge) + var(--safe-l));
 }
 
 .atlas__column--right {
-  right: var(--edge);
+  right: calc(var(--edge) + var(--safe-r));
 }
 
 /*
@@ -333,47 +342,111 @@
 }
 
 /*
- * A phone: the two corners take the top row to themselves and the title and
- * switcher drop below it. Side by side they were four pills over each other.
- * The front door keeps its arrow and its name for screen readers; the name of
- * the map one step out stays, since that is the way out a reader wants.
+ * Too narrow for the title and its row of packs to stand between the columns,
+ * which then start below them instead of over their ends.
  */
-@media (width <= 37.5rem) {
+@media (34rem < width <= 56rem) and (height > 30rem) {
+  /* And a little more of the width, for lines longer than three words. */
+  .atlas {
+    --column-w: 32vw;
+  }
+
+  .atlas__column {
+    top: calc(var(--top-inset) + var(--gutter));
+  }
+
+  .atlas .layers__popover {
+    top: calc(var(--top-inset) - var(--chrome-bottom) + 100% + var(--gutter));
+    max-height: calc(100dvh - var(--top-inset) - var(--dock-inset) - 2 * var(--gutter));
+  }
+}
+
+/*
+ * A small screen, held either way up.
+ *
+ * Two shapes share these rules. Upright there is no width for columns, so they
+ * become sheets standing on the dock. Sideways there is width and no height,
+ * so they stay columns and everything above and below the map is one row.
+ *
+ * Both give the title and the packs one line between them. They were two, the
+ * subtitle a third, and a phone spent a fifth of its height saying where it was.
+ */
+@media (width <= 34rem), (height <= 30rem) {
+  .atlas {
+    --edge: 0.5rem;
+    --gutter: 0.5rem;
+  }
+
   .atlas__trail,
-  .atlas__chrome {
-    top: 0.75rem;
+  .atlas__chrome,
+  .atlas__header {
+    top: calc(0.25rem + var(--safe-t));
+    height: 2.75rem;
   }
 
   .atlas__trail {
-    left: 0.75rem;
+    left: calc(var(--edge) + var(--safe-l));
   }
 
   .atlas__chrome {
-    right: 0.75rem;
-    gap: 0.2rem;
+    right: calc(var(--edge) + var(--safe-r));
+    align-items: center;
+    gap: 0.25rem;
   }
 
   .atlas__header {
-    top: 3.3rem;
-    width: calc(100% - 1.5rem);
+    right: calc(var(--edge) + var(--safe-r));
+    left: calc(var(--edge) + var(--safe-l));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transform: none;
+  }
+
+  .atlas__title {
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    text-indent: 0;
+    white-space: nowrap;
+  }
+
+  .atlas__subtitle {
+    display: none;
+  }
+
+  .atlas :is(.atlas__home, .atlas__tours, .layers__toggle, .search-button, .theme-toggle) {
+    align-self: center;
+    align-items: center;
+    height: 1.9rem;
   }
 
   .atlas__home,
-  .atlas__tours {
-    padding: 0.4rem 0.6rem;
-    letter-spacing: 0.1em;
+  .atlas__tours,
+  .atlas .layers__toggle {
+    padding-block: 0;
+    padding-inline: 0.6rem;
+    letter-spacing: 0.08em;
+    text-indent: 0;
   }
 
+  /* As wide as its target, so its neighbour's does not lie over it. */
   .atlas .search-button {
-    min-width: 1.75rem;
-    padding: 0.3rem 0.4rem;
+    min-width: 2.5rem;
   }
 
+  /*
+   * The front door keeps its arrow, and its name for screen readers; the name
+   * of the map one step out stays, since that is the way out a reader wants.
+   */
   .atlas__home:not(.atlas__home--up) {
-    padding: 0.4rem 0.55rem 0.4rem 0.65rem;
+    justify-content: center;
+    min-width: 2.5rem;
+    font-size: 0.8rem;
   }
 
-  .atlas__home:not(.atlas__home--up) .atlas__home-label {
+  .atlas__home:not(.atlas__home--up) .atlas__home-label,
+  .atlas__tours-word {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -381,17 +454,104 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  /*
+   * The credits go under the dock, where nothing ever opens over them: above
+   * it, every sheet did. Pinching zooms, so the buttons stand down.
+   */
+  .atlas__dock {
+    bottom: max(1.7rem + var(--safe-b), var(--keyboard-inset) + 0.5rem);
+    gap: 0.4rem;
+  }
+
+  .atlas .maplibregl-ctrl-bottom-left {
+    bottom: var(--safe-b);
+    left: var(--safe-l);
+  }
+
+  .atlas .maplibregl-ctrl-bottom-left .maplibregl-ctrl {
+    margin: 0 0 0.1rem 0.5rem;
+  }
+
+  .atlas .maplibregl-ctrl-bottom-right {
+    display: none;
+  }
+
+  /* What the dock has to add can wait until whatever is open is put away. */
+  .atlas:has(.atlas__column > *, .layers__popover, .regions__popover) .atlas__dock > .empty {
+    display: none;
+  }
+
+  /*
+   * One card at a time. A tour's card and the panel of whoever it is about do
+   * not both fit, so the card leads and its own button turns to the panel;
+   * closing that turns back. `--yields` tells `measure.ts` a hidden slot is not
+   * one the camera has to keep clear of.
+   */
+  .atlas[data-front='tour'] .atlas__column--right,
+  .atlas[data-front='figure']:has(.atlas__column--right > *) .atlas__column--left,
+  .atlas:has(.layers__popover, .regions__popover) .atlas__column {
+    --yields: 1;
+
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;
+  }
 }
 
+/*
+ * Upright. The title and the packs drop to a row of their own, and a title too
+ * long to share it puts the packs on the next: none of them may be squeezed out.
+ */
 @media (width <= 34rem) {
-  /* A bottom sheet above the timeline dock, rather than a side column. */
+  .atlas__header {
+    top: calc(3rem + var(--safe-t));
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    min-height: 2.75rem;
+  }
+
+  /*
+   * Sheets. Never so tall that the map above them is too short to hold the
+   * place they are about.
+   */
   .atlas__column {
+    --map-kept: 8rem;
+
     top: auto;
-    left: 0.6rem;
-    right: 0.6rem;
+    left: 0.5rem;
+    right: 0.5rem;
     bottom: calc(var(--dock-inset) + 0.5rem);
     width: auto;
-    max-height: 45vh;
+    max-height: min(45dvh, calc(100dvh - var(--top-inset) - var(--dock-inset) - var(--map-kept)));
+  }
+
+  /* The two years stand in that strip as well. */
+  .atlas:has(.compare__line) .atlas__column {
+    --map-kept: 11rem;
+  }
+}
+
+/* Sideways. Everything over the map shares one row, between the two corners. */
+@media (width > 34rem) and (height <= 30rem) {
+  .atlas {
+    --column-w: clamp(17.5rem, 34vw, 20rem);
+  }
+
+  .atlas__header {
+    right: calc(var(--chrome-start) + 0.6rem);
+    left: calc(var(--trail-end) + 0.6rem);
+  }
+}
+
+/*
+ * The smallest phones, sideways. The way up to the parent's map goes from the
+ * row, where it pushed the last pack off the end; the title's menu still has it.
+ */
+@media (34rem < width <= 44rem) and (height <= 30rem) {
+  .atlas__home--up {
+    display: none;
   }
 }
 

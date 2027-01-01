@@ -49,11 +49,11 @@ export const GAP = 16
  *
  * Below this the reserves give way in proportion. A window narrow enough to
  * need it has overlays over its subject either way; this keeps camera maths
- * from dividing by a negative area. The height is about what a phone has left
- * between the header and an open sheet: any more, and the reserves give way
- * there and let a subject slide under the sheet.
+ * from dividing by a negative area. The height is about what a small phone has
+ * left between the header and an open sheet, once `GAP` is off both ends: any
+ * more, and the reserves give way there and let a subject slide under the sheet.
  */
-export const MIN_SAFE: Viewport = { width: 240, height: 120 }
+export const MIN_SAFE: Viewport = { width: 240, height: 64 }
 
 export function insetsFor(viewport: Viewport, regions: Regions, gap = GAP): Insets {
   const top = regions.top?.length ? Math.max(...regions.top.map((r) => r.bottom)) + gap : 0
@@ -96,6 +96,21 @@ export function halve(
   }
   const left = Math.max(insets.left, divider + gap)
   return { ...insets, left, right: Math.min(insets.right, Math.max(0, viewport.width - left - MIN_HALF)) }
+}
+
+/**
+ * How much of the page's foot an on-screen keyboard is covering.
+ *
+ * A phone's keyboard does not resize the page, it lies over it, and only the
+ * visual viewport says where it starts. A page zoomed by pinching has a smaller
+ * visual viewport too, and no keyboard, so a zoomed one is left alone.
+ */
+export function keyboardInset(
+  height: number,
+  visual: { height: number; offsetTop: number; scale: number } | null,
+): number {
+  if (!visual || visual.scale > 1.01) return 0
+  return Math.max(0, height - visual.height - visual.offsetTop)
 }
 
 /**

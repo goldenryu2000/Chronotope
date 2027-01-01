@@ -177,17 +177,39 @@
 }
 
 /*
+ * Sideways the two columns fit side by side and leave no map between them, so
+ * here too the figure's steps aside. And the list ends where the keyboard
+ * starts, or its last results could never be read.
+ */
+@media (width > 34rem) and (height <= 30rem) {
+  .atlas__column--left:has(> .search) {
+    bottom: calc(max(var(--dock-inset), var(--keyboard-inset)) + var(--gutter));
+  }
+
+  .atlas:has(.search) .atlas__column--right {
+    --yields: 1;
+
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;
+  }
+}
+
+/*
  * A phone's columns are sheets standing on the dock, which is where its
  * keyboard comes up. Search hangs from the title instead, and since the two
  * sheets are then one above the other, the figure's steps aside for it.
  */
 @media (width <= 34rem) {
   .atlas__column--left:has(> .search) {
-    top: calc(var(--top-inset) + 0.5rem);
+    top: calc(var(--top-inset) + 0.25rem);
+    bottom: calc(max(var(--dock-inset), var(--keyboard-inset)) + 0.5rem);
     max-height: none;
   }
 
   .atlas:has(.search) .atlas__column--right {
+    --yields: 1;
+
     visibility: hidden;
     opacity: 0;
     transition: opacity 160ms ease, visibility 0s linear 160ms;

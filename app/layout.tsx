@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import InlineScript from "@/src/lib/InlineScript";
 import { openGraph, SITE_NAME, SITE_URL } from "@/src/lib/site";
@@ -46,6 +46,13 @@ export const metadata: Metadata = {
 };
 
 /**
+ * `cover` lets the map run to the edges of a phone with a notch, and is what
+ * makes `env(safe-area-inset-*)` say anything but zero. Nothing here stops a
+ * reader zooming in.
+ */
+export const viewport: Viewport = { viewportFit: "cover" };
+
+/**
  * Put the reader's theme on <html> before anything paints.
  *
  * Every token lives under `[data-theme='...']` and none under a bare `:root`,
@@ -78,10 +85,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <InlineScript html={THEME_BOOTSTRAP} />
       </head>
       <body>
-        {/* Shown only on narrow screens; see `.screen-note` in globals.css. */}
-        <p className="screen-note" role="note">
-          Chronotope is made for desktop screens. Phones are not supported yet.
-        </p>
         {children}
       </body>
     </html>
