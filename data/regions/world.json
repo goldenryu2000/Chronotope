@@ -199,7 +199,7 @@
     },
     {
       "id": "nineteenth",
-      "label": "The Nineteenth Century",
+      "label": "19th Century",
       "start": 1830,
       "end": 1900,
       "weight": 7,
@@ -207,7 +207,7 @@
     },
     {
       "id": "twentieth",
-      "label": "The Twentieth Century",
+      "label": "20th Century",
       "start": 1900,
       "end": 1990,
       "weight": 8,

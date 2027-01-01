@@ -42,7 +42,9 @@ describe('the committed snapshot', () => {
     expect(atlases).toContainEqual({ region: 'world', pack: 'philosophy' })
     expect(atlases).toContainEqual({ region: 'india', pack: 'mythology' })
     expect(atlases).toContainEqual({ region: 'europe', pack: 'philosophy' })
-    expect(await tourIndexPages()).toEqual([{ region: 'world' }, { region: 'europe' }, { region: 'india' }])
+    expect(await tourIndexPages()).toEqual([
+      { region: 'world' }, { region: 'east-asia' }, { region: 'europe' }, { region: 'india' },
+    ])
 
     for (const { region, pack } of atlases) {
       expect(await currentArtifactUrl('regions', region)).toMatch(new RegExp(`^${BASE}/regions/${region}/[0-9a-f]{16}\\.json$`))

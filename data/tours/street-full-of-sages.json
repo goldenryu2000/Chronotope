@@ -1,0 +1,158 @@
+{
+  "id": "street-full-of-sages",
+  "regionSlug": "east-asia",
+  "title": "The Street Full of Sages",
+  "subtitle": "Whether anybody can be good, or only some people",
+  "description": "Mencius was asked whether anybody at all could become a sage, and he said yes. It sounds like a kindness. Taken seriously it is a nuisance, because then the cook can, and the woman next door, and there is no excuse left for you. This follows the answer for two thousand years through China, Japan, Vietnam and Korea, past the people who tried to take it back.",
+  "estimatedMinutes": 7,
+  "stops": [
+    {
+      "pack": "philosophy",
+      "year": -310,
+      "entityId": "mencius",
+      "camera": {
+        "center": [
+          116.5,
+          35.6
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Just Do It",
+      "locationLabel": "Zou, in the east of China",
+      "narration": "Someone asks Mencius whether it is true that anybody can become a Yao or a Shun. Those are the two sage kings of the old stories, so the question is roughly whether anybody can be perfect. Yes, he says. The man explains that he is as tall as the great kings were, and all he knows how to do is eat. Mencius does not see the difficulty. Walk as Yao walked, talk as he talked, do as he did, and you are Yao. People are not short of the strength, he says. They do not do it."
+    },
+    {
+      "pack": "philosophy",
+      "year": 650,
+      "entityId": "xuanzang",
+      "camera": {
+        "center": [
+          108.5,
+          34.8
+        ],
+        "zoom": 4.8
+      },
+      "layers": [
+        "buddhism"
+      ],
+      "title": "Not Everyone Has the Seed",
+      "locationLabel": "Chang’an",
+      "narration": "Buddhists had put the same question in their own terms: can everybody become a buddha? Xuanzang came back from India in 645 with 657 texts, and the school that grew out of his translations gave an answer few people in China wanted to hear. Living things come in five kinds, and one of the five does not carry the seed. Those beings can be kind, and can be reborn somewhere better. They will never wake up. Other schools called this heartless and argued against it for generations. Nobody could say he had not read the sources."
+    },
+    {
+      "pack": "philosophy",
+      "year": 700,
+      "entityId": "huineng",
+      "camera": {
+        "center": [
+          113.3,
+          25.2
+        ],
+        "zoom": 5
+      },
+      "layers": [
+        "buddhism"
+      ],
+      "title": "There Is No North or South in It",
+      "locationLabel": "Caoxi, in the far south",
+      "narration": "In the story, Huineng is a firewood seller who cannot read. He walks north to a famous monastery, and the abbot asks what a barbarian from the south thinks he is doing, looking for buddhahood. People come from the north and the south, he answers, but buddha-nature does not. They put him to work pounding rice, and he leaves as the abbot's heir. A man called Huineng did live here. The rest was mostly written after his death, by monks who were fighting over who came next. It is the story they thought would win, which says something about what people wanted to be true."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1230,
+      "entityId": "shinran",
+      "camera": {
+        "center": [
+          139.6,
+          36.6
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Even a Good Person",
+      "locationLabel": "Inada, in the east of Japan",
+      "narration": "Shinran spent twenty years as a monk trying to become good, and reported that he could not do it. Here he lives among farmers and hunters, with a wife and children. One saying of his was written down by a follower after he died. Even a good person is reborn in the Pure Land, it goes, so how much more an evil one. He did not mean that you should go out and be evil. He meant that people who think they are good are relying on themselves, and the others have stopped. It opens the door wider than Mencius did, by giving up on the thing Mencius was sure of."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1299,
+      "entityId": "tran-nhan-tong",
+      "camera": {
+        "center": [
+          106.5,
+          21.3
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "The Treasure in the House",
+      "locationLabel": "Mount Yên Tử, Đại Việt",
+      "narration": "This monk used to be the king. Trần Nhân Tông fought off two Mongol invasions, gave the throne to his son in 1293, and now lives on a mountain. You might expect him to say that everybody ought to do likewise. The long poem he is known for, written in Vietnamese and not in Chinese, is about living in the dust of the world and being happy in the Way. It closes with a verse: eat when you are hungry, sleep when you are tired, and stop searching, because the treasure is in your own house. Climbing the mountain is optional, says the man on the mountain."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1521,
+      "entityId": "wang-yangming",
+      "camera": {
+        "center": [
+          120.6,
+          30.4
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "What Did You See Out There?",
+      "locationLabel": "Yuyao, in Zhejiang",
+      "narration": "By Wang Yangming's time Confucians had made sagehood into a course of study, long and hard and best started young. He says the knowledge is in everyone already. One day a student, Wang Gen, comes in from a walk, and the master asks what he saw. The people filling the street are all sages, says the student. To them, says Wang Yangming, you are the sage. Another student comes in on another day with the same news and expects to cause a stir. That is ordinary, he is told. What is odd about it? His students wrote both stories down, and were still arguing about what he meant when they were old."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1590,
+      "entityId": "li-zhi",
+      "camera": {
+        "center": [
+          114.7,
+          31.4
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "Does That Include Women?",
+      "locationLabel": "Macheng, in Hubei",
+      "narration": "Li Zhi has women among the people he discusses Buddhism with, and a friend has written to say that women are too short-sighted to study the Way. He writes back. You may say that people are male and female, he tells his friend, but can you say that insight is male and female? Some insight is long and some is short. Is the long kind all in men? He puts the letter in A Book to Burn and prints it. In 1602 he is arrested in his seventies for spreading dangerous ideas, one of them about the company he kept. He kills himself in prison, and the book is banned. People go on reading it."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1717,
+      "entityId": "ogyu-sorai",
+      "camera": {
+        "center": [
+          139.2,
+          36
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Nobody Can, and That Is Fine",
+      "locationLabel": "Edo, now Tokyo",
+      "narration": "Ogyū Sorai thinks that the whole conversation rests on a misreading. He has taught himself the Chinese of Confucius's own day, and in it a sage is not a very good person. A sage is one of the early kings who made something: farming, writing, rites, music, government. There were a few of them, long ago, and there will not be any more. So stop trying. You have some gift, for soldiering or sums or growing beans, and the Way the kings made has room for it. It is a generous answer in its fashion. It also suits a country where everybody is born into a place and is expected to stay there."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1780,
+      "entityId": "im-yunjidang",
+      "camera": {
+        "center": [
+          127.7,
+          37.2
+        ],
+        "zoom": 5.4
+      },
+      "layers": [],
+      "title": "Then So Can I",
+      "locationLabel": "Wonju, Joseon Korea",
+      "narration": "Im Yunjidang learned the classics from her older brother, who had noticed how quick she was. Widowed young, she runs her husband’s household by day and reads at night. She has gone back to Mencius. If the sages and I are the same kind, she reasons, and if men and women differ in what they do but not in the nature they were given, then a woman can become a sage, and one who decides she cannot has thrown herself away. She is not claiming to have managed it. Her brother and brother-in-law print the essays in 1796, three years after her death."
+    }
+  ]
+}

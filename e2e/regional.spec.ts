@@ -152,19 +152,19 @@ test('the title is the map of the maps, and always there', async ({ page }) => {
   await opened(page)
 
   // The path that needs no zooming to discover, and the one that scales past
-  // the two plates there are today.
+  // the plates there are today.
   const toggle = page.locator('.regions__toggle')
   await expect(toggle).toHaveText(/World/)
   await toggle.click()
 
   const menu = page.locator('.regions__popover')
   await expect(menu).toBeVisible()
-  await expect(menu.locator('.regions__name')).toHaveText(['World', 'Europe and the Mediterranean', 'India'])
+  await expect(menu.locator('.regions__name')).toHaveText(['World', 'East Asia', 'Europe and the Mediterranean', 'India'])
   await expect(menu.locator('[data-here="true"] .regions__name')).toHaveText('World')
 
   // The plates are nested under the world, not offered beside it.
   await expect(menu.locator('li[data-depth="1"] .regions__name'))
-    .toHaveText(['Europe and the Mediterranean', 'India'])
+    .toHaveText(['East Asia', 'Europe and the Mediterranean', 'India'])
 
   await menu.locator('.regions__item[href="/india/philosophy"]').click()
   await expect(page).toHaveURL('/india/philosophy')
@@ -214,7 +214,7 @@ test('the landing page nests the plates under the world rather than beside it', 
   await page.goto('/')
   const inside = page.locator('.region__inside')
   await expect(inside).toBeVisible()
-  await expect(inside.locator('.region__title')).toHaveText(['Europe and the Mediterranean', 'India'])
+  await expect(inside.locator('.region__title')).toHaveText(['East Asia', 'Europe and the Mediterranean', 'India'])
   // The world's own block is above it, not nested.
   const titles = await page.locator('.region .region__title').allTextContents()
   expect(titles[0]).toBe('World')
@@ -309,4 +309,73 @@ test('europe\'s tour walks its own plate', async ({ page }) => {
   expect(last?.status()).toBe(200)
   await opened(page)
   await expect(page.locator('.pin[data-selected="true"] .pin__label')).toHaveText('Hannah Arendt')
+})
+
+test('east asia opens with its own edges, depth and centuries', async ({ page }) => {
+  await page.goto('/east-asia/philosophy?year=1590')
+  await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+  await opened(page)
+  await expect(page.locator('.atlas__title')).toHaveText('East Asia')
+
+  const camera = await cameraState(page)
+  expect(camera!.maxZoom).toBe(7)
+  // The whole plate, Dunhuang to the eastern end of Hokkaido.
+  expect(camera!.west).toBeLessThanOrEqual(94)
+  expect(camera!.east).toBeGreaterThanOrEqual(146)
+
+  // In the middle of the screen, though the view runs past the antimeridian.
+  expect(camera!.lng).toBeCloseTo(120.25, 0)
+
+  await expect(page.locator('.atlas__dock')).toContainText('Ming and Joseon')
+  await expect.poll(() => parsedFeatures(page), { timeout: 30_000 }).toBeGreaterThan(0)
+})
+
+test('the plate is not only China, and stops short of India', async ({ page }) => {
+  for (const [path, status] of [
+    ['/east-asia/philosophy/wonhyo', 200], ['/east-asia/philosophy/motoori-norinaga', 200],
+    ['/east-asia/philosophy/tran-nhan-tong', 200], ['/east-asia/philosophy/zhu-xi', 200],
+    ['/east-asia/philosophy/gautama-buddha', 404],
+  ] as const) {
+    expect((await page.request.get(path)).status(), path).toBe(status)
+  }
+})
+
+test('two plates that overlap are still offered one at a time', async ({ page }) => {
+  await page.goto('/world/mythology?year=1200')
+  await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+  await opened(page)
+  for (let lng = 82; lng <= 124; lng += 6) {
+    await jumpTo(page, [lng, 28], 3.8)
+    await page.waitForTimeout(60)
+    expect((await offers(page)).length, `at ${lng}`).toBeLessThanOrEqual(1)
+  }
+  await jumpTo(page, [120, 35], 3.8)
+  await expect.poll(() => offers(page)).toEqual(['east-asia'])
+})
+
+test('east asia\'s tour walks its own plate', async ({ page }) => {
+  await page.goto('/east-asia/tours')
+  await page.getByRole('link', { name: /The Street Full of Sages/ }).click()
+  await opened(page)
+  await expect(page.getByRole('heading', { name: 'Just Do It' })).toBeVisible()
+  await expect(page.locator('.pin[data-selected="true"]')).toHaveCount(1)
+
+  const last = await page.goto('/east-asia/tours/street-full-of-sages/9')
+  expect(last?.status()).toBe(200)
+  await opened(page)
+  await expect(page.locator('.pin[data-selected="true"] .pin__label')).toHaveText('Im Yunjidang')
+})
+
+test('a plate near the antimeridian stays in the middle of a wide, short screen', async ({ page }) => {
+  for (const [width, height] of [[1920, 700], [844, 390], [667, 375]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/east-asia/mythology')
+    await opened(page)
+    expect((await cameraState(page))!.lng, `${width}x${height}`).toBeCloseTo(120.25, 0)
+
+    await page.goto('/east-asia/tours/street-full-of-sages/8')
+    await opened(page)
+    await expect.poll(async () => Math.abs((await cameraState(page))!.lng - 139.7), { message: `${width}x${height}` })
+      .toBeLessThan(5)
+  }
 })

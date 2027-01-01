@@ -1,0 +1,145 @@
+{
+  "id": "east-asia",
+  "title": "East Asia",
+  "subtitle": "from the Jade Gate to Hokkaido",
+  "parent": "world",
+  "bbox": [
+    93.5,
+    16,
+    147,
+    54
+  ],
+  "minZoom": 1,
+  "maxZoom": 7,
+  "defaultCamera": {
+    "center": [
+      120.25,
+      36.5
+    ],
+    "zoom": 3.2
+  },
+  "range": {
+    "start": -3000,
+    "end": 2026
+  },
+  "theme": "rustic",
+  "packs": [
+    "philosophy",
+    "mythology",
+    "creatures"
+  ],
+  "eras": [
+    {
+      "id": "oracle-bones",
+      "label": "Oracle Bones",
+      "start": -3000,
+      "end": -1046,
+      "weight": 6,
+      "blurb": "Around 1200 BCE the Shang kings at Anyang ask their ancestors about rain, war and toothache, and have the questions cut into ox bone and turtle shell. It is the oldest Chinese writing anyone has found. In Japan people have been making pottery for more than ten thousand years by then, and do not yet live by growing rice."
+    },
+    {
+      "id": "mandate",
+      "label": "The Mandate",
+      "start": -1046,
+      "end": -551,
+      "weight": 7,
+      "blurb": "The Zhou overthrow the Shang and explain that heaven took the throne away from a dynasty that ruled badly. It is a handy argument, and every later rebel will borrow it. By the eighth century BCE the Zhou kings are ruling less and less themselves, and their lords do as they please. Farmers on the Korean peninsula are growing rice in flooded fields."
+    },
+    {
+      "id": "hundred-schools",
+      "label": "Hundred Schools",
+      "start": -551,
+      "end": -221,
+      "weight": 11,
+      "blurb": "A few large states swallow the small ones and then start on each other. Their rulers want advice, and men walk from court to court offering it: be good, be strict, love everyone equally, do nothing. Confucius finds no ruler who will listen. The state that follows the strict advice, Qin, wins."
+    },
+    {
+      "id": "qin-and-han",
+      "label": "Qin and Han",
+      "start": -221,
+      "end": 220,
+      "weight": 9,
+      "blurb": "The first emperor gives everyone one script and one set of measures, and his dynasty is gone in fifteen years. The Han last four centuries and learn to choose officials by what they have read. Their armies take the Red River delta in 111 BCE and the north-west of Korea in 108. Two sisters, Trưng Trắc and Trưng Nhị, drive the Han out of the delta in the year 40, for three years."
+    },
+    {
+      "id": "divided-realms",
+      "label": "Divided Realms",
+      "start": 220,
+      "end": 589,
+      "weight": 8,
+      "blurb": "China comes apart, and for most of the next four centuries nobody can put it back. Families from the steppe rule the north. Buddhism arrives along the desert roads and gets a better hearing when the old order has plainly failed. Goguryeo, Baekje and Silla divide Korea and each take it up, and Baekje sends it on to Japan."
+    },
+    {
+      "id": "tang-and-its-pupils",
+      "label": "Tang and Its Pupils",
+      "start": 589,
+      "end": 907,
+      "weight": 10,
+      "blurb": "The Sui reunite China, and the Tang take over from them in 618. Nara and Kyoto are laid out like Chang'an, and students from Silla and Japan cross the sea to study there. Silla wins most of Korea with Tang help and then has to fight the Tang to keep it. The only woman ever to rule China as emperor takes the title in 690. The maps used here go on calling the Tang the Sui until 800."
+    },
+    {
+      "id": "many-courts",
+      "label": "Many Courts",
+      "start": 907,
+      "end": 1206,
+      "weight": 10,
+      "blurb": "The ground the Tang held is now several states, and the richest of them, the Song, pays the northern ones to keep the peace. Đại Việt breaks away in the tenth century after a thousand years of Chinese rule. Goryeo unites Korea. The Song print books and paper money in bulk, and Murasaki Shikibu writes the Tale of Genji in Japanese, since serious men write in Chinese."
+    },
+    {
+      "id": "mongol-century",
+      "label": "Mongol Century",
+      "start": 1206,
+      "end": 1368,
+      "weight": 8,
+      "blurb": "Chinggis Khan's heirs take north China by 1234, make Goryeo submit, and finish off the Song in 1279. Two fleets sent against Japan come to grief, in 1274 and 1281. Đại Việt is invaded three times and is still there afterwards. One of the rulers who fought them off gives up his throne and goes to live as a monk on a mountain."
+    },
+    {
+      "id": "ming-and-joseon",
+      "label": "Ming and Joseon",
+      "start": 1368,
+      "end": 1592,
+      "weight": 9,
+      "blurb": "Two new dynasties, the Ming in 1368 and Joseon in 1392, both examine their officials on Zhu Xi's reading of Confucius. Đại Việt throws out a Ming occupation in 1427 and then does the same. King Sejong publishes an alphabet for Korean in 1446, over the objections of scholars who think it beneath them. Japan spends a century at war with itself."
+    },
+    {
+      "id": "broken-century",
+      "label": "The Broken Century",
+      "start": 1592,
+      "end": 1683,
+      "weight": 8,
+      "blurb": "Hideyoshi of Japan lands an army in Korea in 1592, meaning to go on to China, and the Ming come to stop it there. Korea is wrecked. In 1644 the Manchus take Beijing, and order Chinese men to shave their foreheads or lose their heads. Scholars who will not serve them hide in the hills and write about what went wrong. Japan shuts out nearly all Europeans."
+    },
+    {
+      "id": "long-peace",
+      "label": "The Long Peace",
+      "start": 1683,
+      "end": 1839,
+      "weight": 10,
+      "blurb": "The Qing take Taiwan, Tibet and the far west, and the number of their subjects more than doubles. It is not peaceful for everyone: most of the Dzungars die in the 1750s, of smallpox and of Qing orders. Under the shoguns Edo grows to about a million people. From Beijing to Seoul to Matsusaka, scholars decide the old books have been misread and go back to check."
+    },
+    {
+      "id": "gunboats",
+      "label": "Gunboats",
+      "start": 1839,
+      "end": 1912,
+      "weight": 9,
+      "blurb": "Britain goes to war to keep selling opium. The Taiping war kills twenty million people or more. France takes Vietnam piece by piece. Japan remakes itself after 1868, and then takes Taiwan in 1895 and Korea in 1910. China holds its last imperial examinations in 1904, after thirteen hundred years of them, and in 1912 a boy of six is made to give up the throne."
+    },
+    {
+      "id": "wars-and-republics",
+      "label": "Wars and Republics",
+      "start": 1912,
+      "end": 1949,
+      "weight": 8,
+      "blurb": "China is a republic, though seldom in one piece, and its writers give up the classical language that had joined these countries. Koreans march for independence in 1919 and are shot at. Japan invades China in full in 1937, and the war kills well over ten million people there. In 1945 two atomic bombs fall on Hiroshima and Nagasaki, and famine kills somewhere between four hundred thousand and two million people in northern Vietnam."
+    },
+    {
+      "id": "since-1949",
+      "label": "Since 1949",
+      "start": 1949,
+      "end": 2026,
+      "weight": 7,
+      "blurb": "The Communists win China's civil war and the government they beat moves to Taiwan. War leaves Korea divided, with an armistice and no peace treaty. Vietnam is at war until 1975. Japan renounces war and gets rich. Famine after 1958 kills tens of millions in China. Many borders and islands here are still disputed. The lines drawn come from the source maps, the last of them from 2010, and are not a ruling."
+    }
+  ]
+}

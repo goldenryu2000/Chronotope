@@ -95,11 +95,11 @@ describe('publishedAtlases', () => {
       expect(pack.entityCount).toBeGreaterThan(0)
     }
     const [philosophy] = world.packs.filter((pack) => pack.slug === 'philosophy')
-    expect(philosophy.entityCount).toBe(81)
+    expect(philosophy.entityCount).toBe(106)
   })
 
   it('counts only the figures standing on the plate, not the whole pack', async () => {
-    // A card on India's block saying "81 figures" over a map that draws ten is
+    // A card on India's block saying "106 figures" over a map that draws ten is
     // a promise the atlas does not keep.
     const [world] = await publishedAtlases()
     const [india] = world.children

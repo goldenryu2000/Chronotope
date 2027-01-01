@@ -17,7 +17,7 @@ describe('legacy import', () => {
   it('imports every philosophy entity', async () => {
     const [pack] = await db.select().from(packs).where(eq(packs.slug, 'philosophy'))
     const rows = await db.select().from(entities).where(eq(entities.packId, pack.id))
-    expect(rows.length).toBe(81)
+    expect(rows.length).toBe(106)
   })
 
   it('stores spans as ranges, exclusive at the end', async () => {
