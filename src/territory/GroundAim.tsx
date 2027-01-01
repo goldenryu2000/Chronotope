@@ -25,7 +25,7 @@ function middle(): { x: number; y: number } {
 interface Props {
   map: MapLibreMap
   /** Whether there was ground there to ask about. */
-  onAsk: (x: number, y: number) => boolean
+  onAsk: (x: number, y: number) => Promise<boolean>
 }
 
 /**
@@ -46,6 +46,12 @@ export default function GroundAim({ map, onAsk }: Props) {
   useEffect(() => {
     const canvas = map.getCanvas()
     let shown = false
+    // An answer can take a moment, and is not said once the reader has moved on.
+    let asked = 0
+    const say = (words: string) => {
+      asked += 1
+      setAnswer(words)
+    }
     const show = () => {
       shown = true
       setAim(middle())
@@ -57,19 +63,25 @@ export default function GroundAim({ map, onAsk }: Props) {
     const hide = () => {
       shown = false
       setAim(null)
-      setAnswer('')
+      say('')
     }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       if (event.key !== 'Enter') {
         if (event.key.startsWith('Arrow')) show()
-        setAnswer('')
+        say('')
         return
       }
       event.preventDefault()
       show()
       const { x, y } = middle()
-      setAnswer(ask.current(x, y) ? '' : 'No land is drawn in the middle of the map.')
+      say('')
+      const mine = asked
+      const reply = (words: string) => { if (asked === mine) setAnswer(words) }
+      ask.current(x, y).then(
+        (found) => reply(found ? '' : 'No land is drawn in the middle of the map.'),
+        () => reply('The maps of this place did not load.'),
+      )
     }
     // The clear area changes shape as panels come and go and the window turns.
     const again = () => { if (shown) setAim(middle()) }
@@ -83,6 +95,7 @@ export default function GroundAim({ map, onAsk }: Props) {
     map.on('resize', again)
     map.on('moveend', again)
     return () => {
+      asked += 1
       if (described === null) canvas.removeAttribute('aria-description')
       else canvas.setAttribute('aria-description', described)
       canvas.removeEventListener('focus', onFocus)

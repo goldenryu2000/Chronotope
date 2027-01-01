@@ -14,6 +14,7 @@ test.describe.configure({ mode: 'default' })
 interface MapHandle {
   jumpTo(options: { center: [number, number]; zoom: number }): void
   project(at: [number, number]): { x: number; y: number }
+  unproject(at: [number, number]): { lng: number; lat: number }
   getCenter(): { lng: number; lat: number }
   getZoom(): number
   getFilter(layer: string): unknown[]
@@ -25,6 +26,8 @@ type Handles = { __map: MapHandle; __beside?: MapHandle }
 const VIENNA: [number, number] = [16.37, 48.21]
 /** Bare land in 1450 with nobody standing by. */
 const TIMBUKTU: [number, number] = [-3, 16.77]
+/** In the sea on 46 of the 48 maps. */
+const ATHENS: [number, number] = [23.73, 37.98]
 const MID_ATLANTIC: [number, number] = [-35, 30]
 
 async function opened(page: Page, url: string) {
@@ -244,9 +247,52 @@ test('from a figure’s panel, and Back returns to them', async ({ page }) => {
   await expect(panel(page)).toHaveCount(0)
 })
 
-test('is not offered where the source leaves a figure in the sea', async ({ page }) => {
+test('Plato, whom the maps leave in the sea, is answered from the nearest shore', async ({ page }) => {
   await opened(page, '/world/philosophy?year=-380&entity=plato')
-  await expect(page.getByRole('button', { name: /Follow this life/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Who held this ground' }).click()
+  await expect(current(page)).toContainText('Greek city-states')
+  await expect(page.locator('.ground__ashore')).toHaveText(
+    'On 46 of 48 maps, read from the nearest shore, up to 42 km away.',
+  )
+  await expect(panel(page)).not.toContainText('Nothing drawn here')
+  // Where he stood, not where the shore is.
+  await expect(page).toHaveURL(/at=37\.98,23\.73$/)
+  await expectInTheClear(page)
+  const { x, y } = await spot(page, ATHENS)
+  const box = (await mark(page).boundingBox())!
+  expect(Math.hypot(box.x + box.width / 2 - x, box.y + box.height / 2 - y)).toBeLessThan(3)
+})
+
+test('a press just off a coast asks, from near or far, and by keyboard', async ({ page }) => {
+  await opened(page, '/world/philosophy?year=1450')
+  for (const zoom of [3, 6]) {
+    await look(page, ATHENS, zoom)
+    await press(page, ATHENS)
+    await expect(page.locator('.ground__ashore')).toBeVisible()
+    await expect(current(page)).toContainText('Byzantine Empire')
+    await page.keyboard.press('Escape')
+    await expect(panel(page)).toHaveCount(0)
+  }
+
+  // The cross is in the middle of what is clear, which is not the map's own.
+  await look(page, ATHENS, 6)
+  await page.locator('.maplibregl-canvas').first().focus()
+  const aim = (await page.locator('.ground-aim').boundingBox())!
+  const city = await spot(page, ATHENS)
+  const shifted = await page.evaluate(([dx, dy]) => {
+    const { __map } = window as unknown as Handles
+    const middle = __map.project([__map.getCenter().lng, __map.getCenter().lat])
+    const { lng, lat } = __map.unproject([middle.x - dx, middle.y - dy])
+    return [lng, lat] as [number, number]
+  }, [aim.x + aim.width / 2 - city.x, aim.y + aim.height / 2 - city.y])
+  await look(page, shifted, 6)
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.ground__ashore')).toBeVisible()
+})
+
+test('is not offered on an island the maps leave out, beside somebody else’s coast', async ({ page }) => {
+  await opened(page, '/world/philosophy?year=-300&entity=epicurus')
+  await expect(page.locator('.panel')).toBeVisible()
   await page.waitForTimeout(1_000)
   await expect(page.getByRole('button', { name: 'Who held this ground' })).toHaveCount(0)
 })

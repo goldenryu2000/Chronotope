@@ -7,12 +7,13 @@ import { measureInsets } from '../layout/measure'
 import { nudge } from '../layout/safeArea'
 import { contains } from '../lib/bbox'
 import { cameraDuration } from '../lib/motion'
+import { mappedYear } from '../map/borderFilter'
 import type { BarePress } from '../map/usePlate'
 import { useAtlas } from '../state/store'
 import { groundPoint, samePoint, type GroundPoint } from './point'
+import { answersIn, readGround, type GroundSource } from './readGround'
 import { mapYears } from './sequence'
 import { useGround } from './store'
-import type { GroundSource } from './useHoldings'
 
 /** How long a press waits to find out that it was half of a double one, which zooms. */
 const DOUBLE_MS = 250
@@ -54,7 +55,8 @@ interface Options {
  *
  * A press on bare map does one thing at a time. With a figure or a list open it
  * puts that away, as it always has. With nothing open, or another place, it asks
- * about the land under it, and on the sea it closes the place.
+ * about the land under it, and on the sea it closes the place. Just off a coast
+ * the maps may still know whose shore it is, which takes a moment to find out.
  */
 export function useTerritory({ region, archiveUrl, range, map, figureOpen, open }: Options) {
   const at = useGround((state) => state.at)
@@ -67,6 +69,7 @@ export function useTerritory({ region, archiveUrl, range, map, figureOpen, open 
       zoom: region.maxZoom,
       years: region.borderYears,
       maps: mapYears(region.borderYears, region.borderChanges),
+      bounds: region.bbox,
     } : null),
     [region, archiveUrl],
   )
@@ -109,33 +112,55 @@ export function useTerritory({ region, archiveUrl, range, map, figureOpen, open 
     pushed.current = false
   }, [leave, map])
 
+  /** Whether the shore answers for a point the map being looked at puts in the sea. */
+  const ashore = useCallback(async (point: GroundPoint | null): Promise<boolean> => {
+    if (!source || !point || !contains(source.bounds, point.lng, point.lat)) return false
+    const ground = await readGround(source, point)
+    return answersIn(ground, mappedYear(useAtlas.getState().year, source.years))
+  }, [source])
+
   // A press still waiting is dropped by whatever the reader does next: a double
   // press or a cluster moves the map, a pin opens somebody.
-  const waiting = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const waiting = useRef<{ timer?: ReturnType<typeof setTimeout>; dropped: boolean } | null>(null)
+  const drop = useCallback(() => {
+    if (!waiting.current) return
+    clearTimeout(waiting.current.timer)
+    waiting.current.dropped = true
+  }, [])
   useEffect(() => {
     if (!map) return
-    const cancel = () => clearTimeout(waiting.current)
-    map.on('dblclick', cancel)
-    map.on('movestart', cancel)
+    map.on('dblclick', drop)
+    map.on('movestart', drop)
     return () => {
-      cancel()
-      map.off('dblclick', cancel)
-      map.off('movestart', cancel)
+      map.off('dblclick', drop)
+      map.off('movestart', drop)
     }
-  }, [map])
+  }, [map, drop])
+  useEffect(() => drop, [askable, drop])
   useEffect(() => {
-    if (selectedId !== null) clearTimeout(waiting.current)
-  }, [selectedId])
+    if (selectedId !== null) drop()
+  }, [selectedId, drop])
 
   const press = useCallback(({ lat, lng, land, closedList }: BarePress) => {
-    clearTimeout(waiting.current)
+    drop()
     if (!askable || closedList || figureOpen) return
-    if (!land) {
-      close()
-      return
-    }
-    waiting.current = setTimeout(() => ask(groundPoint(lat, lng)), DOUBLE_MS)
-  }, [askable, figureOpen, ask, close])
+    const point = groundPoint(lat, lng)
+    const mine: NonNullable<typeof waiting.current> = { dropped: false }
+    waiting.current = mine
+    const answers = land ? Promise.resolve(true) : ashore(point).catch(() => false)
+    mine.timer = setTimeout(() => {
+      void answers.then((yes) => { if (yes && !mine.dropped) ask(point) })
+    }, DOUBLE_MS)
+    // The sea puts the place away even when the press went on to move the map,
+    // unless another press has been made since and has its own answer coming.
+    void answers.then((yes) => { if (!yes && waiting.current === mine) close() })
+  }, [askable, figureOpen, ask, ashore, close, drop])
+
+  /** The same from the keyboard, which needs telling when there was nothing to ask about. */
+  const aim = useCallback(async ({ lat, lng, land }: Pick<BarePress, 'lat' | 'lng' | 'land'>) => {
+    const point = groundPoint(lat, lng)
+    return (land || await ashore(point)) && ask(point)
+  }, [ashore, ask])
 
   // A figure opened from anywhere, a pin or search or the list of who stood
   // near, takes the column. The place is left an entry behind them.
@@ -188,5 +213,5 @@ export function useTerritory({ region, archiveUrl, range, map, figureOpen, open 
     if (shift.x || shift.y) map.panBy([-shift.x, -shift.y], { duration: cameraDuration(500) })
   }, [map, at])
 
-  return { at: open ? at : null, source: open ? source : null, ask, press, close, reveal }
+  return { at: open ? at : null, source: open ? source : null, ask, press, aim, close, reveal }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  datesOf, mapYears, sequenceAt, stretchAt, subjectOf, titleOf, type Holding,
+  ashoreOf, datesOf, mapYears, sequenceAt, stretchAt, subjectOf, titleOf, type Holding,
 } from './sequence'
 
 const MAPS = [-300, -100, -1, 100, 300, 400]
@@ -99,5 +99,16 @@ describe('stretchAt', () => {
   it('finds the stretch a year is drawn from, between maps and beyond them', () => {
     expect([-4000, -300, -50, -1, 99, 100, 350, 2026].map((year) => stretchAt(stretches, year, YEARS)))
       .toEqual([0, 0, 0, 0, 0, 1, 1, 1])
+  })
+})
+
+describe('ashoreOf', () => {
+  it('says on how many maps, and how far off at the most', () => {
+    expect(ashoreOf({ maps: 46, km: 42.3 }, 48))
+      .toBe('On 46 of 48 maps, read from the nearest shore, up to 42 km away.')
+    expect(ashoreOf({ maps: 1, km: 0.2 }, 48))
+      .toBe('On 1 of 48 maps, read from the nearest shore, 1 km away.')
+    expect(ashoreOf({ maps: 48, km: 8 }, 48))
+      .toBe('On every map, read from the nearest shore, up to 8 km away.')
   })
 })

@@ -128,3 +128,9 @@ export function subjectOf({ subject, first, last }: Stretch): string | null {
     ? `to ${run.to} on the map of ${formatYear(run.first)}`
     : `to ${run.to} on the maps of ${formatYear(run.first)} to ${formatYear(run.last)}`)).join('; ')}`
 }
+
+/** Said once for the point, when some of its maps had to be read from the shore. */
+export function ashoreOf({ maps, km }: { maps: number; km: number }, of: number): string {
+  const away = `${maps > 1 ? 'up to ' : ''}${Math.max(1, Math.round(km))} km away`
+  return `On ${maps === of ? 'every map' : `${maps} of ${of} maps`}, read from the nearest shore, ${away}.`
+}

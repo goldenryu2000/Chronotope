@@ -325,6 +325,11 @@ middle of the map with Enter, and a figure's panel asks about where they stood. 
   distance and needs no new data. `readGround.ts` has the measurements.
 - **Dates are maps, not changes.** A holder is there "by 1000 CE, and still in 1700 CE". Unnamed
   shapes and maps with nothing drawn are entries of their own, never filled in.
+- **A point just off a drawn coast is answered from the nearest shore**, and the panel says so.
+  The source's coasts are rough enough to leave Athens in the sea on 46 maps. The maps check each
+  other: most of those that know the place must put that shore on the same land, with no other
+  holder nearly as near. Otherwise it stays blank, as do inland gaps. Islands the maps leave out,
+  Samos for one, have no answer. `shore.ts` has the distances and where they come from.
 - **A place and a figure take turns in the right column**, and Back undoes either. With a figure
   open, a press on the map only closes them, as before. A tour or a followed life is not
   interrupted.

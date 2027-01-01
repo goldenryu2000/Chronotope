@@ -730,7 +730,7 @@ export function Atlas({
             // The half the timeline is moving is the one the cross stands on.
             const plate = comparison && comparison.active !== comparison.home ? compare.beside : map
             const { lat, lng } = map.unproject([x, y])
-            return plate !== null && drawsLand(plate, [x, y]) && ground.ask(groundPoint(lat, lng))
+            return plate ? ground.aim({ lat, lng, land: drawsLand(plate, [x, y]) }) : Promise.resolve(false)
           }}
         />
       )}

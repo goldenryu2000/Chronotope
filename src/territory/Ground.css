@@ -44,6 +44,13 @@
   color: var(--ink-soft);
 }
 
+.ground__ashore {
+  margin: 0.25rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
 .ground__close {
   display: grid;
   flex: none;

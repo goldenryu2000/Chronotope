@@ -5,8 +5,9 @@ import type { ActiveEntity } from '../data/entitySpan'
 import { distanceKm } from '../lib/geo'
 import { formatYear } from '../lib/year'
 import { formatPoint, type GroundPoint } from './point'
-import { datesOf, sequenceAt, stretchAt, subjectOf, titleOf } from './sequence'
-import { useHoldings, type GroundSource } from './useHoldings'
+import type { GroundSource } from './readGround'
+import { ashoreOf, datesOf, sequenceAt, stretchAt, subjectOf, titleOf } from './sequence'
+import { useHoldings } from './useHoldings'
 import './Ground.css'
 
 /** Near enough to have stood on the same ground, given how loosely places are known. */
@@ -37,10 +38,10 @@ export default function GroundPanel({
 }: Props) {
   const panel = useRef<HTMLElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
-  const { holdings, failed, retry } = useHoldings(source, at)
+  const { ground, failed, retry } = useHoldings(source, at)
 
   const stretches = useMemo(
-    () => (holdings ? sequenceAt(holdings, source.maps) : null), [holdings, source.maps],
+    () => (ground ? sequenceAt(ground.holdings, source.maps) : null), [ground, source.maps],
   )
   const current = stretches ? stretchAt(stretches, year, source.years) : -1
   const other = stretches && beside ? stretchAt(stretches, beside.year, source.years) : -1
@@ -93,6 +94,9 @@ export default function GroundPanel({
         <div>
           <h2 className="ground__title">Who held this ground</h2>
           <p className="ground__where">{formatPoint(at)}</p>
+          {ground?.ashore && (
+            <p className="ground__ashore">{ashoreOf(ground.ashore, source.maps.length)}</p>
+          )}
         </div>
         <button className="ground__close" type="button" onClick={onClose} aria-label="Close">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -112,8 +116,8 @@ export default function GroundPanel({
 
         {nothing && (
           <p className="ground__note">
-            None of the {source.maps.length} maps draws any land here. Their coasts are rough, so a
-            place by the sea can fall outside them.
+            None of the {source.maps.length} maps draws any land here, and no shore is close enough to
+            answer for it. Their coasts are rough, so a place by the sea can fall outside them.
           </p>
         )}
 
