@@ -128,6 +128,22 @@ function packRhythm(pool: readonly PoolEntry[]): string[] {
   return rhythm
 }
 
+/** How far past half of what is left a pack may get before it has to catch up. */
+const BACKLOG = 8
+
+/**
+ * A pack that holds well over half of the figures still to play, if one does.
+ *
+ * The rhythm is coarse, so a big pack can fall behind it. Left alone, the pass
+ * would end on a run of nothing else; taking every other day from here works
+ * most of the run off.
+ */
+function crowding(left: readonly { entry: PoolEntry }[]): string | undefined {
+  const counts = new Map<string, number>()
+  for (const { entry } of left) counts.set(entry.pack, (counts.get(entry.pack) ?? 0) + 1)
+  return [...counts].find(([, count]) => 2 * count - left.length > BACKLOG)?.[0]
+}
+
 /** Everyone who had joined by a day. */
 function joinedBy<T extends { from?: number }>(everyone: readonly T[], day: number): T[] {
   return everyone.filter(({ from = 0 }) => from <= day)
@@ -186,7 +202,7 @@ export function scheduleThrough(pool: readonly PoolEntry[], lastDay: number): Po
     let open = figures.filter((figure) => figure.plays === pass)
     open = prefer(open, (figure) => day - figure.last > REST_DAYS)
     open = prefer(open, (figure) => figure.entry.pack !== yesterday?.pack)
-    const turn = rhythm[day % rhythm.length]
+    const turn = crowding(figures.filter((figure) => figure.plays === pass)) ?? rhythm[day % rhythm.length]
     if (open.some((figure) => figure.entry.pack === turn)) {
       open = open.filter((figure) => figure.entry.pack === turn)
     } else {
