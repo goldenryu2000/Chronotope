@@ -1,0 +1,146 @@
+{
+  "id": "cordoba-to-samarkand",
+  "title": "Córdoba to Samarkand",
+  "subtitle": "the Islamic world and its neighbours",
+  "parent": "world",
+  "bbox": [
+    -18,
+    11,
+    76,
+    44.5
+  ],
+  "minZoom": 1,
+  "maxZoom": 7,
+  "defaultCamera": {
+    "center": [
+      29,
+      29.5
+    ],
+    "zoom": 3
+  },
+  "range": {
+    "start": -3000,
+    "end": 2026
+  },
+  "theme": "rustic",
+  "packs": [
+    "philosophy",
+    "mythology",
+    "creatures",
+    "inventions"
+  ],
+  "eras": [
+    {
+      "id": "first-cities",
+      "label": "First Cities",
+      "start": -3000,
+      "end": -1200,
+      "weight": 45,
+      "blurb": "By 3000 BCE clerks at Uruk are pressing accounts into clay, and Egypt has a writing of its own. Around 1750 BCE Hammurabi of Babylon has his judgments cut into stone. Five hundred years later the kings of Egypt and of the Hittites make a treaty of peace. It survives in Egyptian on a temple wall and on clay in Akkadian, the language of diplomacy, which was neither side’s own."
+    },
+    {
+      "id": "iron-empires",
+      "label": "Iron Empires",
+      "start": -1200,
+      "end": -330,
+      "weight": 60,
+      "blurb": "Phoenician traders settle Carthage. Assyria rules from Egypt to the Gulf for a few decades, moves whole peoples about, and keeps a library at Nineveh. Babylon takes Jerusalem around 587 BCE and carries off many of its people. Cyrus of Persia takes Babylon in 539 and some go home. His heirs rule from the Aegean to the Indus, and do much of their office work in Aramaic."
+    },
+    {
+      "id": "after-alexander",
+      "label": "After Alexander",
+      "start": -330,
+      "end": 224,
+      "weight": 52,
+      "blurb": "Alexander’s army burns Persepolis in 330 BCE, and for centuries Greek is spoken in cities as far off as Afghanistan. The Parthians win Iran and Iraq and bring Rome to a halt near the Euphrates. Rome destroys Carthage in 146 BCE and the Temple in Jerusalem in 70 CE. Between the two powers the caravan cities grow rich: Petra, Palmyra, Hatra."
+    },
+    {
+      "id": "rome-and-persia",
+      "label": "Two Empires",
+      "start": 224,
+      "end": 622,
+      "weight": 60,
+      "blurb": "The Sasanian kings of Iran honour Zoroastrian priests. Armenia, Rome and Aksum turn Christian, and kings in Yemen favour Judaism. Mani preaches one faith for everybody and dies in a Persian prison. Jewish academies in Iraq put the Talmud together. From 602 the two empires fight each other to exhaustion, over Syria and Egypt, where most people speak Aramaic or Coptic."
+    },
+    {
+      "id": "first-caliphs",
+      "label": "First Caliphs",
+      "start": 622,
+      "end": 750,
+      "weight": 58,
+      "blurb": "Muhammad moves from Mecca to Medina in 622, and Muslims count their years from it. He dies in 632. Within a century Arab armies have conquered from Spain to the Indus. Most people there are not yet Muslim; Jews, Christians and Zoroastrians may keep their worship and pay a tax. Muslims fight over who should lead them, and Husayn is killed at Karbala in 680. Sunni and Shia Islam grow out of that quarrel."
+    },
+    {
+      "id": "abbasid-baghdad",
+      "label": "Abbasid Baghdad",
+      "start": 750,
+      "end": 945,
+      "weight": 65,
+      "blurb": "The Abbasids overthrow the Umayyads in 750 and build Baghdad in 762. One Umayyad gets away, and his family rules Spain. Paper makes books cheaper. Patrons pay to have Greek, Persian and Indian learning put into Arabic, and many of the translators are Christians whose own language is Syriac. In 869 enslaved labourers near Basra, many of them East African, rebel and hold out for fourteen years."
+    },
+    {
+      "id": "many-capitals",
+      "label": "Many Capitals",
+      "start": 945,
+      "end": 1095,
+      "weight": 64,
+      "blurb": "The caliph in Baghdad keeps his title and loses his power, first to the Buyids and then to the Seljuk Turks. Cairo and Córdoba have caliphs of their own. Courts from Ghazni to Toledo compete for poets, doctors and astronomers, which suits the poets, doctors and astronomers. A caliph in Cairo has the Church of the Holy Sepulchre destroyed in 1009. Castile takes Toledo in 1085."
+    },
+    {
+      "id": "crusades",
+      "label": "The Crusades",
+      "start": 1095,
+      "end": 1219,
+      "weight": 52,
+      "blurb": "Crusaders take Jerusalem in 1099 and kill most of the Muslims and Jews inside. Saladin takes it back in 1187; people who can pay a ransom leave, and thousands who cannot are enslaved. In the west the Almohads make many Jews and Christians convert or go. Trade carries on through all of it, and in Toledo Arabic books are being put into Latin."
+    },
+    {
+      "id": "mongol-century",
+      "label": "Mongol Century",
+      "start": 1219,
+      "end": 1370,
+      "weight": 64,
+      "blurb": "Chinggis Khan sacks Bukhara, Merv and Nishapur. His grandson takes Baghdad in 1258 and kills the caliph and a great many others; nobody knows how many. The Mamluks of Cairo, soldiers bought as slaves, stop the Mongols in Palestine in 1260. Before long the Mongol rulers of Iran are Muslims. Mansa Musa of Mali passes through Cairo in 1324, spending gold. The plague arrives in 1347."
+    },
+    {
+      "id": "timur-and-after",
+      "label": "Age of Timur",
+      "start": 1370,
+      "end": 1501,
+      "weight": 50,
+      "blurb": "Timur wrecks Delhi, Damascus and Baghdad, and brings their craftsmen home to rebuild Samarkand. His grandson Ulugh Beg rules there and prefers stars, of which he catalogues about a thousand. The Ottomans take Constantinople in 1453. Granada surrenders in 1492, Spain expels its Jews, and many of them settle in Ottoman towns. Timbuktu fills up with scholars and books."
+    },
+    {
+      "id": "three-empires",
+      "label": "Three Empires",
+      "start": 1501,
+      "end": 1798,
+      "weight": 60,
+      "blurb": "The Ottomans, the Safavids and, further east, the Mughals. Shah Ismail makes Shia Islam the faith of Iran, by force where he has to. The Ottomans take Cairo in 1517. Morocco takes Timbuktu in 1591. Spain begins expelling the descendants of its Muslims in 1609. Coffee spreads from Yemen and survives several bans. Slaves are traded across the Sahara and the Black Sea, and taken by raiders on both sides of the Mediterranean."
+    },
+    {
+      "id": "colonial-rule",
+      "label": "Colonial Rule",
+      "start": 1798,
+      "end": 1918,
+      "weight": 66,
+      "blurb": "Napoleon lands in Egypt in 1798. France invades Algeria in 1830, and hundreds of thousands of Algerians die in the decades of war and hunger that follow. Russia takes Tashkent in 1865, Britain occupies Egypt in 1882. The Sokoto caliphate, founded by jihad in 1804 and worked by a great many slaves, lasts until 1903. Presses and newspapers spread, and so do arguments about reform. From 1915 the Ottoman government kills perhaps a million Armenians, in a genocide."
+    },
+    {
+      "id": "new-borders",
+      "label": "New Borders",
+      "start": 1918,
+      "end": 1948,
+      "weight": 65,
+      "blurb": "Britain and France divide the Ottomans’ Arab provinces between them, and many of the borders they draw are still in use. Turkey becomes a republic in 1923 and abolishes the caliphate in 1924. Oil is struck in Iraq in 1927 and in Arabia in 1938. In Palestine, under British rule, Arabs revolt in 1936 against that rule and Jewish immigration. In 1947 the United Nations votes to divide the country."
+    },
+    {
+      "id": "since-1948",
+      "label": "Since 1948",
+      "start": 1948,
+      "end": 2026,
+      "weight": 44,
+      "blurb": "Israel is founded in 1948. Some 700,000 Palestinians flee or are driven out in the war, and in the next decades most of the Jews of the Arab countries leave, many under threat. Israel takes the West Bank and Gaza in 1967. Algeria wins independence in 1962 after eight years of war. Iran has a revolution in 1979. Wars since have killed very many people, in Iraq, Syria, Yemen, Sudan and Gaza among others. The maps here stop at 2010 and are not a ruling."
+    }
+  ]
+}

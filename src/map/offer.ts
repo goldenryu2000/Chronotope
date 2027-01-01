@@ -20,28 +20,55 @@ import { INVITE_HIDE, INVITE_SHOW } from '../lib/bbox'
  */
 export const APPROACH = 0.4
 
+/**
+ * How far behind the plate filling most of the view another may be and still
+ * be the one the reader is going to. Where plates overlap, a view closing in on
+ * one town cuts first one of them short and then the other.
+ */
+export const LEAD = 0.3
+
+/**
+ * The depth, in world widths, that the plate on offer is credited with, so a
+ * small pan along the line between two does not swap them back and forth.
+ */
+export const KEEP = 0.01
+
 export interface Share {
   id: string
   /** How much of the view this plate fills, from `viewportShare`. */
   share: number
+  /** How far inside it the middle of the view stands, from `roomAround`. */
+  room: number
 }
 
 /**
  * The one plate on offer, or null.
  *
  * One at a time: two captions over neighbouring or overlapping plates ask the
- * reader to choose between doors while they are looking at a map. The plate
- * filling more of the view wins, and the one already offered keeps its place on
- * a tie, so two plates that both cover the whole screen do not take turns.
+ * reader to choose between doors while they are looking at a map. Of the plates
+ * filling about as much of the view as any does, it is the one the middle of
+ * the view stands deepest inside. Share alone settled it until two plates
+ * overlapped over ground with people in it: close in both fill the screen, and
+ * further out the wider one won, so Athens was offered whichever plate reached
+ * further into the Sahara.
  */
 export function offered(shares: readonly Share[], current: string | null, approached: boolean): string | null {
   if (!approached) return null
-  const held = shares.find((each) => each.id === current && each.share > INVITE_HIDE)
-  let best = held ?? null
-  for (const each of shares) {
-    if (each.share >= INVITE_SHOW && each.share > (best?.share ?? 0)) best = each
+  const most = Math.max(0, ...shares.map(({ share }) => share))
+  const held = shares.some(({ id, share }) => id === current && share > INVITE_HIDE)
+  if (most < INVITE_SHOW && !held) return null
+
+  let best: string | null = null
+  let deepest = -Infinity
+  for (const { id, share, room } of shares) {
+    if (share <= INVITE_HIDE || share < most - LEAD) continue
+    const depth = room + (id === current ? KEEP : 0)
+    if (depth > deepest) {
+      best = id
+      deepest = depth
+    }
   }
-  return best?.id ?? null
+  return best
 }
 
 export interface Point { x: number; y: number }

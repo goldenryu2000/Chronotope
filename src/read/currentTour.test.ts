@@ -45,7 +45,7 @@ describe('the tour read path', () => {
     // The world's six, and one on each plate that has any. Roots first,
     // matching `publishedAtlases`, so both landing-page lists read in the same
     // order rather than one of them putting India above the world.
-    expect(regions.map((region) => region.slug)).toEqual(['world', 'east-asia', 'europe', 'india'])
+    expect(regions.map((region) => region.slug)).toEqual(['world', 'cordoba-to-samarkand', 'east-asia', 'europe', 'india'])
     expect(regions[0]).toMatchObject({ slug: 'world', title: 'World' })
 
     const flagship = regions[0].tours.find((tour) => tour.slug === 'gods-grew-quiet')

@@ -66,5 +66,20 @@
   { "pack": "inventions", "slug": "nixtamalization", "reason": "Still in use, so this year would always be right." },
   { "pack": "inventions", "slug": "sugar", "reason": "Still in use, so this year would always be right." },
   { "pack": "inventions", "slug": "haber-bosch", "reason": "Still in use, so this year would always be right." },
-  { "pack": "inventions", "slug": "penicillin", "reason": "Still in use, so this year would always be right." }
+  { "pack": "inventions", "slug": "penicillin", "reason": "Still in use, so this year would always be right." },
+  { "pack": "mythology", "slug": "al-uzza", "reason": "Honoured from Mecca to Petra; one pin is not a fair answer." },
+  { "pack": "mythology", "slug": "rostam", "reason": "Placed in Sistan but painted a long way from it." },
+  { "pack": "creatures", "slug": "ghoul", "reason": "Told across Arabia; one pin is not a fair answer." },
+  { "pack": "creatures", "slug": "shahmaran", "reason": "Told from Tarsus to Mardin; one pin is not a fair answer." },
+  { "pack": "inventions", "slug": "algebra", "reason": "Still in use, so this year would always be right." },
+  { "pack": "inventions", "slug": "coffee", "reason": "Still in use, so this year would always be right." },
+  { "pack": "inventions", "slug": "lustreware", "reason": "Still in use, so this year would always be right." },
+  { "pack": "philosophy", "slug": "al-razi", "reason": "Painted in France as a monk, a long way from Rayy." },
+  { "pack": "philosophy", "slug": "bar-hebraeus", "reason": "The picture is a map, with nobody on it to look at." },
+  { "pack": "philosophy", "slug": "john-of-damascus", "reason": "The icon is lettered with his name." },
+  { "pack": "philosophy", "slug": "katib-celebi", "reason": "The picture is a map of somewhere else." },
+  { "pack": "philosophy", "slug": "mani", "reason": "The seal is lettered with his name." },
+  { "pack": "philosophy", "slug": "omar-khayyam", "reason": "The page begins with his name." },
+  { "pack": "philosophy", "slug": "saadia-gaon", "reason": "The picture is an open book, with nobody on it to look at." },
+  { "pack": "mythology", "slug": "almaqah", "reason": "The picture is a tablet, with nobody on it to look at." }
 ]

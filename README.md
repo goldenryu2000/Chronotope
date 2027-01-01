@@ -118,10 +118,10 @@ A few things about that sequence that are easy to misread:
   of is refused outright, naming the layer. It runs before `publish-all` for a
   second reason, that a lit stop is validated against the *published* layer to
   check the route actually draws in the year the stop sits in.
-- `scripts/seed-tours.ts` reads the ten guided tours in `data/tours/` into the
+- `scripts/seed-tours.ts` reads the eleven guided tours in `data/tours/` into the
   database. It runs *before* `publish-all` because that script publishes packs
   and then tours, and a tour is validated against published packs: seeding
-  afterwards would leave ten tours in the database with no artifact behind them
+  afterwards would leave eleven tours in the database with no artifact behind them
   and `/world/tours` empty with nothing to say why.
 - `scripts/publish-all.ts` renders every region and every pack
   into content-hashed JSON files under `public/artifacts/` (gitignored —
@@ -182,7 +182,7 @@ A few things about that sequence that are easy to misread:
 
 A tour is an ordered walk through views of one region's map: each stop names a
 pack, a year, someone to select and where to put the camera, and carries the
-prose read over it. The ten that ship live in `data/tours/`, are seeded into
+prose read over it. The eleven that ship live in `data/tours/`, are seeded into
 Postgres by `scripts/seed-tours.ts`, and are published as content-hashed
 artifacts exactly the way packs are. `/world/tours` lists them; a single stop
 is `/world/tours/gods-grew-quiet/5`, which is a real address that reloads and
@@ -203,7 +203,7 @@ Two things about them are worth knowing before touching either:
   typecheck and build, because a stop that selects nobody is data and a type
   checker cannot see data.
 
-A stop can also light layers, below. Ten stops across four tours do: the Silk
+A stop can also light layers, below. Twelve stops across five tours do: the Silk
 Road under the translators who carried Aristotle east, the Atlantic passage
 under the orishas who crossed it. A stop's layers replace whatever the reader
 had lit, the same way its year replaces one they scrubbed to, so a stop naming
@@ -378,8 +378,9 @@ and the address bar still want a look on a real iPhone.
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever
-content falls inside it. `world` is one; `india`, `europe` and `east-asia` are
-others drawn inside it, and none is a special case of the first. All are files in
+content falls inside it. `world` is one; `india`, `europe`, `east-asia`
+and `cordoba-to-samarkand` are others drawn inside it, and none is a special case
+of the first. All are files in
 `data/regions/`, all go through the same importer, the same publisher, the
 same tile build and the same map engine, and nothing under `src/` knows any
 of their names (Rule 3).
@@ -399,8 +400,14 @@ What a plate decides:
   341. Europe stops at 7 (2.4 MB, largest tile 81 KB): 8 doubled the archive and
   drew nothing new, since the source puts a border's corners about half a degree
   apart. What the seventh level buys is room between pins.
-  East Asia stops at 7 too (1.1 MB, largest tile 39 KB). Plates may overlap: East
-  Asia and India share a strip of Burma and the eastern Himalaya.
+  East Asia stops at 7 too (1.1 MB, largest tile 39 KB). Córdoba to
+  Samarkand, the Islamic world and its neighbours, does the same (2.3 MB, largest
+  tile 74 KB).
+- **What it shares.** Plates may overlap, and that one shares Spain, Italy, Greece
+  and Turkey with Europe and the Indus with India. A figure there stands on both.
+  The world map still invites the reader into one: of the plates filling much the
+  same of the screen, the one the view is deepest inside
+  (`src/map/offer.ts`).
 - **Its shape of time.** `eras` is the region's own periodization and it is
   what the timeline track is built from, so a plate is a different atlas rather
   than a different bounding box. India runs from the Indus cities to the
@@ -561,8 +568,8 @@ pack-specific or region-specific. Three rules keep it that way:
 
 - **Authoring and review (M3).** There's no login, no submissions queue, no
   editor UI. `users` exists as a table, not yet wired to real sessions.
-- **The Islamic world.** It has no plate of its own; that is a file nobody has
-  written yet.
+- **Africa south of the Sahel, the Americas and Oceania.** They are on the world
+  map and have no plate of their own.
   See "Regional atlases" for what writing one involves.
 
 ## Where the borders come from, and where they deliberately differ

@@ -58,5 +58,70 @@
       "wheeled-figurines",
       "zero-mesoamerica"
     ]
+  },
+  {
+    "from": "2027-01-15",
+    "pack": "philosophy",
+    "slugs": [
+      "ahmad-baba",
+      "aisha-al-bauniyya",
+      "al-ashari",
+      "al-biruni",
+      "al-hallaj",
+      "al-jahiz",
+      "al-maarri",
+      "al-razi",
+      "al-tusi",
+      "bar-hebraeus",
+      "fatema-mernissi",
+      "hunayn-ibn-ishaq",
+      "ibn-al-haytham",
+      "ibn-gabirol",
+      "ibn-hazm",
+      "ibn-taymiyya",
+      "ibn-tufayl",
+      "john-of-damascus",
+      "katib-celebi",
+      "mani",
+      "mardan-farrukh",
+      "muhammad-abduh",
+      "muhammad-iqbal",
+      "nana-asmau",
+      "omar-khayyam",
+      "rabia-al-adawiyya",
+      "rumi",
+      "saadia-gaon"
+    ]
+  },
+  {
+    "from": "2027-01-15",
+    "pack": "mythology",
+    "slugs": [
+      "al-uzza",
+      "almaqah",
+      "dushara",
+      "rostam",
+      "tanit"
+    ]
+  },
+  {
+    "from": "2027-01-15",
+    "pack": "creatures",
+    "slugs": [
+      "ghoul",
+      "shahmaran",
+      "zahhak"
+    ]
+  },
+  {
+    "from": "2027-01-15",
+    "pack": "inventions",
+    "slugs": [
+      "al-jazari-machines",
+      "algebra",
+      "coffee",
+      "lustreware",
+      "surgical-instruments"
+    ]
   }
 ]

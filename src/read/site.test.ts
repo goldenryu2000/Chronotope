@@ -43,7 +43,7 @@ describe('the committed snapshot', () => {
     expect(atlases).toContainEqual({ region: 'india', pack: 'mythology' })
     expect(atlases).toContainEqual({ region: 'europe', pack: 'philosophy' })
     expect(await tourIndexPages()).toEqual([
-      { region: 'world' }, { region: 'east-asia' }, { region: 'europe' }, { region: 'india' },
+      { region: 'world' }, { region: 'cordoba-to-samarkand' }, { region: 'east-asia' }, { region: 'europe' }, { region: 'india' },
     ])
 
     for (const { region, pack } of atlases) {

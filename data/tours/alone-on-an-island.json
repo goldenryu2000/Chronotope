@@ -1,0 +1,158 @@
+{
+  "id": "alone-on-an-island",
+  "regionSlug": "cordoba-to-samarkand",
+  "title": "Alone on an Island",
+  "subtitle": "Whether you can find things out without a teacher",
+  "description": "In the twelfth century a doctor in al-Andalus wrote a story about a boy who grows up on an empty island and works out the whole of philosophy by himself. People had been arguing for three hundred years about whether that could be done, and they went on arguing. This follows them from Baghdad to Sokoto, past a bag of coins, a pool full of books and a large straw hat.",
+  "estimatedMinutes": 7,
+  "stops": [
+    {
+      "pack": "philosophy",
+      "year": 860,
+      "entityId": "hunayn-ibn-ishaq",
+      "camera": {
+        "center": [
+          44.4,
+          33.8
+        ],
+        "zoom": 5
+      },
+      "layers": [
+        "silk-road"
+      ],
+      "title": "Half a Book in Damascus",
+      "locationLabel": "Baghdad, Abbasid caliphate",
+      "narration": "Hunayn is a doctor, a Christian, and the best translator in Baghdad. He will not work from a single copy, because copyists make mistakes. He gathers as many as he can find, compares them, and translates the result. One book by Galen, on how to prove things, he hunts for through Iraq, Syria, Palestine and Egypt as far as Alexandria. He finds about half of it, in Damascus. For Hunayn, knowledge is something you get from other people, most of them dead, and the work lies in hearing them properly. Could you do without them?"
+    },
+    {
+      "pack": "philosophy",
+      "year": 910,
+      "entityId": "al-razi",
+      "camera": {
+        "center": [
+          51.4,
+          36.0
+        ],
+        "zoom": 5
+      },
+      "layers": [
+        "silk-road"
+      ],
+      "title": "Everyone Was Given the Same",
+      "locationLabel": "Rayy, near Tehran",
+      "narration": "Al-Razi runs a hospital and has filled a book with Galen’s mistakes. Another man from the same town reports what he said in a public argument. God is just, so He would not hand the truth to a few prophets and leave everybody else to follow them and fight about it. He gave everyone reason. People who take their beliefs from a teacher have simply stopped using theirs. We have this mainly from his opponent, who thought it was wicked, and some scholars doubt that it is fair to him. Taken at its word, it says that you need nobody."
+    },
+    {
+      "pack": "philosophy",
+      "year": 933,
+      "entityId": "saadia-gaon",
+      "camera": {
+        "center": [
+          44.4,
+          33.8
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Put the Bag on the Scales",
+      "locationLabel": "Baghdad, Abbasid caliphate",
+      "narration": "If reason can reach the truth, why would God bother with prophets? Saadia, who heads an old Jewish academy, puts the question to himself in 933 and answers it with money. A man has a thousand coins and shares some out among awkward numbers of people. How many are left? You can work it out, slowly, and you may slip. Or you can put the bag on the scales. Revelation is the scales. Do the sum as well, he says, because you ought to. But some are slow and some give up, and nobody should have to live without an answer until they finish."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1028,
+      "entityId": "ibn-al-haytham",
+      "camera": {
+        "center": [
+          31.2,
+          30.5
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Make Yourself Its Enemy",
+      "locationLabel": "Cairo, Fatimid caliphate",
+      "narration": "The story is that Ibn al-Haytham promised the caliph he could tame the Nile, went to look at it, saw that he could not, and pretended to be mad until the caliph was dead. Now he is going through Ptolemy, the greatest astronomer of the ancient world, and listing what does not add up. Anybody who reads to find the truth, he writes, should make himself the enemy of all that he reads and attack it from every side. Then he adds that such a reader should suspect himself too. So the books cannot be trusted, and neither can the person holding them."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1030,
+      "entityId": "al-biruni",
+      "camera": {
+        "center": [
+          68.4,
+          34.0
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Ask Them",
+      "locationLabel": "Ghazni, Ghaznavid empire",
+      "narration": "For years Sultan Mahmud of Ghazni raided India and came home with treasure and slaves. Al-Biruni went along and did something else. He learned Sanskrit and studied with Hindu scholars. They were wary of him, and he says that after what the sultan had done it was no wonder. His book sets out what they believe as they would put it, without arguing, and lays Greek ideas beside it for comparison. He is quite sure that Islam is better. He is also sure that you cannot work out from home what strangers think. You have to go and ask them."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1175,
+      "entityId": "ibn-tufayl",
+      "camera": {
+        "center": [
+          -3.6,
+          37.8
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "The Boy and the Gazelle",
+      "locationLabel": "Guadix, al-Andalus",
+      "narration": "Here the experiment is tried, in a story. A baby is alone on an island and a gazelle feeds him. When she dies he opens up her body to find out what has gone. From there he works out fire, the stars, the soul and at last God, and has never met another person. Then one arrives, a religious man, and they turn out to agree. So it can be done, says Ibn Tufayl, who is a caliph’s doctor. But when the two of them sail off to teach everyone else, people like it less the more they hear. They go back to the island. You can get there alone, and then you are still alone."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1245,
+      "entityId": "rumi",
+      "camera": {
+        "center": [
+          32.5,
+          38.4
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Books in the Pool",
+      "locationLabel": "Konya, Sultanate of Rum",
+      "narration": "Rumi has books, pupils and a good position, as his father had. Late in 1244 a wandering dervish called Shams comes to Konya, and the two of them shut themselves away and talk. People told many stories later about how it began. In one, Shams throws Rumi’s books into a pool and lifts them out dry. The pupils are jealous. Within a few years Shams has vanished, perhaps murdered, and the preacher has turned into a poet. He had read everything already. What he had been missing was one person who could upset him, and nobody can supply that for himself."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1610,
+      "entityId": "ahmad-baba",
+      "camera": {
+        "center": [
+          -3.0,
+          17.4
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "One of the Smaller Libraries",
+      "locationLabel": "Timbuktu",
+      "narration": "In 1591 a Moroccan army took Timbuktu, and in 1594 its leading scholars were marched across the desert to Marrakesh. Your soldiers took sixteen hundred books from me, Ahmad Baba told them, and mine was the smallest library in the family. In exile he taught, and wrote the lives of hundreds of scholars: who each one was, and whom he had studied with. That is how learning was vouched for here, one person to the next, back through the centuries. He has been home two years now. The books are mostly gone. What he was taught he still has."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1840,
+      "entityId": "nana-asmau",
+      "camera": {
+        "center": [
+          5.2,
+          13.7
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "The Hat",
+      "locationLabel": "Sokoto",
+      "narration": "Learning without teaching was barren, in the view of Nana Asma’u’s family. Her father founded this state by holy war, and she reads and writes several languages in it. Women in the villages cannot all come to her, so she sends women to them. The leaders wear a big straw hat tied with red cloth, which used to be the mark of a priestess of the older religion. They learn her poems by heart, walk home, and teach other women in their houses. Groups with the same name still do. There is no island in this one. Nobody here counts as knowing a thing until she has passed it on."
+    }
+  ]
+}

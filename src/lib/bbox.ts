@@ -81,6 +81,23 @@ export function viewportShare(plate: BBox, view: BBox): number {
 }
 
 /**
+ * How far the middle of the view stands inside a plate, as a fraction of the
+ * world; negative outside it.
+ *
+ * What `viewportShare` cannot say once two overlapping plates both cover the
+ * screen. The one with more room around where the reader is looking is the one
+ * they can go on looking around in, rather than meeting its edge at once.
+ */
+export function roomAround(plate: BBox, view: BBox): number {
+  const x = (view[0] + view[2]) / 2
+  const y = (mercatorY(view[1]) + mercatorY(view[3])) / 2
+  return Math.min(
+    (x - plate[0]) / 360, (plate[2] - x) / 360,
+    mercatorY(plate[1]) - y, y - mercatorY(plate[3]),
+  )
+}
+
+/**
  * When a plate starts offering itself on its parent's map, and when it stops.
  *
  * Two numbers rather than one, because a single threshold flickers: a reader

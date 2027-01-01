@@ -71,6 +71,18 @@ describe('the pool', () => {
     }
   })
 
+  it('names no newcomer beside a figure whose answer was already given', () => {
+    const batches = JOINED.filter(({ from }) => from > '2027-01-08')
+    const from = (pack: string, slug: string) =>
+      batches.find((batch) => batch.pack === pack && batch.slugs.includes(slug))?.from ?? ''
+    expect(batches.length).toBeGreaterThan(0)
+    for (const { pack, answer } of daily.puzzles) {
+      for (const other of answer.company) {
+        expect(from(other.pack, other.slug) <= from(pack.slug, answer.slug), `${other.name} beside ${answer.name}`).toBe(true)
+      }
+    }
+  })
+
   it('never asks when of a span too wide to miss', () => {
     for (const { pack, answer } of daily.puzzles) {
       const scale = buildScale(daily.packs.find((one) => one.slug === pack.slug)!.eras)

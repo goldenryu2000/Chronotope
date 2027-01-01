@@ -439,7 +439,7 @@ for (const width of [560, 660, 768, 880, 1024]) {
 }
 
 test('an era name on the timeline is whole or not there', async ({ page }) => {
-  for (const [width, plate] of [[1280, 'world'], [1280, 'east-asia'], [768, 'india']] as const) {
+  for (const [width, plate] of [[1280, 'world'], [1280, 'east-asia'], [768, 'india'], [1280, 'cordoba-to-samarkand']] as const) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(`/${plate}/philosophy?year=1400`)
     await expect(page.locator('.timeline__band').first()).toBeVisible()

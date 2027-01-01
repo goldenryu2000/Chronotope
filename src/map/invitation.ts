@@ -1,7 +1,7 @@
 import { Marker, type Map as MapLibreMap } from 'maplibre-gl'
 import { measureInsets } from '../layout/measure'
 import type { Rect } from '../layout/safeArea'
-import { viewportShare, type BBox } from '../lib/bbox'
+import { roomAround, viewportShare, type BBox } from '../lib/bbox'
 import { APPROACH, offered, placeCaption } from './offer'
 
 /**
@@ -123,7 +123,9 @@ export class Invitations {
   private place(): void {
     if (this.invites.length === 0) return
     const view = viewOf(this.map)
-    const shares = this.invites.map(({ id, bbox }) => ({ id, share: viewportShare(bbox, view) }))
+    const shares = this.invites.map(({ id, bbox }) => ({
+      id, share: viewportShare(bbox, view), room: roomAround(bbox, view),
+    }))
     const next = offered(shares, this.shown, this.map.getZoom() >= this.resting + APPROACH)
 
     for (const invite of this.invites) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  cameraBounds, contains, INVITE_HIDE, INVITE_SHOW, pad, viewportShare,
+  cameraBounds, contains, INVITE_HIDE, INVITE_SHOW, pad, roomAround, viewportShare,
 } from './bbox'
 
 const INDIA = [66, 5, 97.6, 37.6] as const
@@ -160,5 +160,18 @@ describe('viewportShare', () => {
 
   it('leaves room between showing and hiding, so a resting map does not flicker', () => {
     expect(INVITE_HIDE).toBeLessThan(INVITE_SHOW)
+  })
+})
+
+describe('roomAround', () => {
+  const plate = [0, 0, 40, 30] as const
+
+  it('is the distance to the nearest edge, and grows towards the middle', () => {
+    expect(roomAround(plate, [4, 9, 6, 11])).toBeCloseTo(5 / 360, 5)
+    expect(roomAround(plate, [19, 14, 21, 16])).toBeGreaterThan(roomAround(plate, [4, 9, 6, 11]))
+  })
+
+  it('is negative outside', () => {
+    expect(roomAround(plate, [50, 9, 60, 11])).toBeLessThan(0)
   })
 })

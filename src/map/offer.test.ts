@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { offered, placeCaption } from './offer'
 
 describe('offered', () => {
-  const shares = (a: number, b: number) => [{ id: 'a', share: a }, { id: 'b', share: b }]
+  const shares = (a: number, b: number, roomA = 0, roomB = 0) =>
+    [{ id: 'a', share: a, room: roomA }, { id: 'b', share: b, room: roomB }]
 
   it('says nothing before the reader has gone closer, whatever is on screen', () => {
     expect(offered(shares(0.9, 0), null, false)).toBeNull()
@@ -16,16 +17,25 @@ describe('offered', () => {
     expect(offered(shares(0.19, 0), 'a', true)).toBeNull()
   })
 
-  it('offers one plate at a time, the one filling more of the view', () => {
-    expect(offered(shares(0.3, 0.5), null, true)).toBe('b')
-    expect(offered(shares(0.3, 0.5), 'a', true)).toBe('b')
-    // Held, but the other is not yet worth offering.
-    expect(offered(shares(0.21, 0.25), 'a', true)).toBe('a')
+  it('offers one plate at a time, and not one far behind another', () => {
+    expect(offered(shares(0.3, 0.7), null, true)).toBe('b')
+    expect(offered(shares(0.3, 0.7), 'a', true)).toBe('b')
+    // However deep inside it the view is.
+    expect(offered(shares(0.3, 0.7, 0.2, 0.1), 'a', true)).toBe('b')
+    // Held, and nothing else is worth offering.
+    expect(offered(shares(0.21, 0.19), 'a', true)).toBe('a')
   })
 
-  it('does not take turns between two that both cover the screen', () => {
-    expect(offered(shares(1, 1), 'a', true)).toBe('a')
-    expect(offered(shares(1, 1), 'b', true)).toBe('b')
+  it('offers the plate the view is deeper inside, where two fill much the same of it', () => {
+    expect(offered(shares(1, 1, 0.1, 0.2), null, true)).toBe('b')
+    expect(offered(shares(1, 1, 0.2, 0.1), null, true)).toBe('a')
+    expect(offered(shares(1, 0.8, 0.1, 0.2), null, true)).toBe('b')
+  })
+
+  it('does not take turns between two along the line where they are equally deep', () => {
+    expect(offered(shares(1, 1, 0.1, 0.105), 'a', true)).toBe('a')
+    expect(offered(shares(1, 1, 0.105, 0.1), 'b', true)).toBe('b')
+    expect(offered(shares(1, 1, 0.1, 0.12), 'a', true)).toBe('b')
   })
 })
 

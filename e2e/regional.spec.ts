@@ -159,12 +159,12 @@ test('the title is the map of the maps, and always there', async ({ page }) => {
 
   const menu = page.locator('.regions__popover')
   await expect(menu).toBeVisible()
-  await expect(menu.locator('.regions__name')).toHaveText(['World', 'East Asia', 'Europe and the Mediterranean', 'India'])
+  await expect(menu.locator('.regions__name')).toHaveText(['World', 'Córdoba to Samarkand', 'East Asia', 'Europe and the Mediterranean', 'India'])
   await expect(menu.locator('[data-here="true"] .regions__name')).toHaveText('World')
 
   // The plates are nested under the world, not offered beside it.
   await expect(menu.locator('li[data-depth="1"] .regions__name'))
-    .toHaveText(['East Asia', 'Europe and the Mediterranean', 'India'])
+    .toHaveText(['Córdoba to Samarkand', 'East Asia', 'Europe and the Mediterranean', 'India'])
 
   await menu.locator('.regions__item[href="/india/philosophy"]').click()
   await expect(page).toHaveURL('/india/philosophy')
@@ -214,7 +214,7 @@ test('the landing page nests the plates under the world rather than beside it', 
   await page.goto('/')
   const inside = page.locator('.region__inside')
   await expect(inside).toBeVisible()
-  await expect(inside.locator('.region__title')).toHaveText(['East Asia', 'Europe and the Mediterranean', 'India'])
+  await expect(inside.locator('.region__title')).toHaveText(['Córdoba to Samarkand', 'East Asia', 'Europe and the Mediterranean', 'India'])
   // The world's own block is above it, not nested.
   const titles = await page.locator('.region .region__title').allTextContents()
   expect(titles[0]).toBe('World')
@@ -364,6 +364,76 @@ test('east asia\'s tour walks its own plate', async ({ page }) => {
   expect(last?.status()).toBe(200)
   await opened(page)
   await expect(page.locator('.pin[data-selected="true"] .pin__label')).toHaveText('Im Yunjidang')
+})
+
+test('a plate between two others opens with its own edges, depth and centuries', async ({ page }) => {
+  await page.goto('/cordoba-to-samarkand/philosophy?year=1000')
+  await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+  await opened(page)
+  await expect(page.locator('.atlas__title')).toHaveText('Córdoba to Samarkand')
+  expect((await cameraState(page))!.maxZoom).toBe(7)
+  await expect(page.locator('.atlas__dock')).toContainText('Many Capitals')
+  await expect.poll(() => parsedFeatures(page), { timeout: 30_000 }).toBeGreaterThan(0)
+})
+
+test('a figure where plates overlap stands on each of them', async ({ page }) => {
+  for (const [path, status] of [
+    ['/cordoba-to-samarkand/philosophy/ibn-hazm', 200], ['/europe/philosophy/ibn-hazm', 200],
+    ['/cordoba-to-samarkand/philosophy/al-biruni', 200], ['/india/philosophy/al-biruni', 200],
+    ['/cordoba-to-samarkand/philosophy/nana-asmau', 200], ['/europe/philosophy/nana-asmau', 404],
+    ['/cordoba-to-samarkand/philosophy/immanuel-kant', 404],
+  ] as const) {
+    expect((await page.request.get(path)).status(), path).toBe(status)
+  }
+})
+
+/*
+ * Close in, every plate under the view covers all of it, so the share of the
+ * screen cannot choose. Each place is arrived at from the whole world.
+ */
+for (const [name, lng, lat, slug] of [
+  ['Rome', 12.5, 41.9, 'europe'], ['Athens', 23.7, 38, 'europe'],
+  ['Cairo', 31.2, 30, 'cordoba-to-samarkand'], ['Baghdad', 44.4, 33.3, 'cordoba-to-samarkand'],
+  ['Timbuktu', -3, 16.8, 'cordoba-to-samarkand'], ['Lahore', 74.3, 31.6, 'india'],
+] as const) {
+  test(`close in on ${name}, one plate is offered and it is ${slug}`, async ({ page }) => {
+    await page.goto('/world/philosophy?year=1100')
+    await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+    await opened(page)
+    await jumpTo(page, [lng, lat], 5.8)
+    await expect.poll(() => offers(page)).toEqual([slug])
+  })
+}
+
+test('zooming in where plates overlap, the offer does not change its mind', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.goto('/world/philosophy?year=1100')
+  await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+  await opened(page)
+  for (const [lng, lat, slug] of [[23.7, 38, 'europe'], [31.2, 30, 'cordoba-to-samarkand']] as const) {
+    await jumpTo(page, [lng, lat], 2)
+    await expect.poll(() => offers(page)).toEqual([])
+    const seen: (string | undefined)[] = []
+    for (let zoom = 2; zoom <= 5.8; zoom += 0.2) {
+      await jumpTo(page, [lng, lat], zoom)
+      await page.waitForTimeout(60)
+      for (const offer of await offers(page)) if (seen.at(-1) !== offer) seen.push(offer)
+    }
+    expect(seen).toEqual([slug])
+  }
+})
+
+test('the plate between two others has a tour that walks it', async ({ page }) => {
+  await page.goto('/cordoba-to-samarkand/tours')
+  await page.getByRole('link', { name: /Alone on an Island/ }).click()
+  await opened(page)
+  await expect(page.getByRole('heading', { name: 'Half a Book in Damascus' })).toBeVisible()
+  await expect(page.locator('.pin[data-selected="true"]')).toHaveCount(1)
+
+  const last = await page.goto('/cordoba-to-samarkand/tours/alone-on-an-island/9')
+  expect(last?.status()).toBe(200)
+  await opened(page)
+  await expect(page.locator('.pin[data-selected="true"] .pin__label')).toHaveText('Nana Asma’u')
 })
 
 for (const [width, height] of [[1920, 700], [844, 390], [667, 375]]) {

@@ -42,12 +42,24 @@ export const JOINED = z
   }))
   .parse(joinedFile)
 
+/** The first day a figure could come up: day 0, unless they were added later. */
+function joinedOn(pack: string, slug: string): number {
+  return parseDate(
+    JOINED.find((batch) => batch.pack === pack && batch.slugs.includes(slug))?.from ?? '') ?? 0
+}
+
 /** The first day a pack had anybody in the calendar: day 0, unless all of it came later. */
 function arrivalOf(pack: string, figures: readonly { id: string }[]): number {
-  const from = (slug: string) => parseDate(
-    JOINED.find((batch) => batch.pack === pack && batch.slugs.includes(slug))?.from ?? '') ?? 0
-  return figures.length === 0 ? 0 : Math.min(...figures.map(({ id }) => from(id)))
+  return figures.length === 0 ? 0 : Math.min(...figures.map(({ id }) => joinedOn(pack, id)))
 }
+
+/**
+ * Whoever joined by this day may be named beside anybody in a pack as old as
+ * theirs, and answers already given name some of them. Anybody later is named
+ * only beside figures who joined no earlier. Never change it: it would rewrite
+ * those answers.
+ */
+const COMPANY_SETTLED = parseDate('2027-01-08')!
 
 /** The pool as the calendar needs it, with the day each newcomer joins. */
 export function poolOf(puzzles: readonly Puzzle[]): PoolEntry[] {
@@ -134,7 +146,8 @@ export async function buildPuzzles(
         moment,
         territory: await territoryAt(entity.lng, entity.lat, moment),
         company: companyOf(
-          everyone.filter((other) => arrivals.get(other.pack)! <= arrivals.get(pack.id)!),
+          everyone.filter((other) => arrivals.get(other.pack)! <= arrivals.get(pack.id)!
+            && joinedOn(other.pack, other.id) <= Math.max(COMPANY_SETTLED, joinedOn(pack.id, entity.id))),
           { ...entity, pack: pack.id }, moment,
         ),
       },
@@ -153,8 +166,8 @@ type Neighbour = ActiveEntity & { pack: string }
  * company. Spread out, because the surprise is always who was alive somewhere
  * else.
  *
- * `everyone` is without the packs that arrived after the subject's, so that a
- * new one leaves the answers already given as they were.
+ * `everyone` is without the packs and figures that arrived after the subject, so
+ * that new ones leave the answers already given as they were.
  */
 function companyOf(
   everyone: readonly Neighbour[], subject: Neighbour, year: number,

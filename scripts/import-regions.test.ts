@@ -38,7 +38,7 @@ describe('the committed region definitions', () => {
     // what is committed satisfies it, and every refinement in
     // `RegionDefinitionSchema` is an assertion about these two files.
     const found = readRegionDefinitions()
-    expect([...found.keys()].sort()).toEqual(['east-asia', 'europe', 'india', 'world'])
+    expect([...found.keys()].sort()).toEqual(['cordoba-to-samarkand', 'east-asia', 'europe', 'india', 'world'])
   })
 
   it('has exactly one root, and it is the plate everything else sits in', () => {
@@ -112,7 +112,7 @@ describe('importRegions', () => {
 
   it('writes every committed region', async () => {
     const rows = await db.select({ slug: regions.slug }).from(regions)
-    expect(rows.map((row) => row.slug).sort()).toEqual(['east-asia', 'europe', 'india', 'world'])
+    expect(rows.map((row) => row.slug).sort()).toEqual(['cordoba-to-samarkand', 'east-asia', 'europe', 'india', 'world'])
   })
 
   it('links india to the world through parent_id, and leaves the world a root', async () => {
@@ -167,7 +167,7 @@ describe('importRegions', () => {
   it('is idempotent: a second run leaves one row per region and no duplicate eras', async () => {
     await importRegions()
     const rows = await db.select({ slug: regions.slug }).from(regions)
-    expect(rows.map((row) => row.slug).sort()).toEqual(['east-asia', 'europe', 'india', 'world'])
+    expect(rows.map((row) => row.slug).sort()).toEqual(['cordoba-to-samarkand', 'east-asia', 'europe', 'india', 'world'])
 
     const [india] = await db.select().from(regions).where(eq(regions.slug, 'india'))
     const sets = await db.select().from(eraSets).where(eq(eraSets.regionId, india.id))

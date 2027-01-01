@@ -206,8 +206,8 @@
 }
 
 /*
- * Sideways there is one row for everything, so a long title is cut short before
- * any pack is. The menu it opens has the whole of it.
+ * Sideways there is one row for everything, so a title too long even for two
+ * lines is cut short before any pack is. The menu it opens has the whole of it.
  */
 @media (width > 34rem) and (height <= 30rem) {
   .atlas .regions .atlas__title,
@@ -222,6 +222,29 @@
 
   .atlas .pack-switcher {
     flex: 0 0 auto;
+  }
+}
+
+/* A phone on its side, where a long title takes two lines of the row. */
+@media (34rem < width <= 58rem) and (height <= 30rem) {
+  .regions__toggle .regions__name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.92rem;
+    line-height: 1.1;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+@media (34rem < width <= 44rem) and (height <= 30rem) {
+  .regions__toggle {
+    gap: 0.2rem;
+  }
+
+  .regions__toggle .regions__name {
+    font-size: 0.84rem;
   }
 }
 
