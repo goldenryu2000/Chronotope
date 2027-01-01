@@ -1,0 +1,137 @@
+{
+  "id": "europe",
+  "title": "Europe and the Mediterranean",
+  "subtitle": "from the North Cape to the Nile delta",
+  "parent": "world",
+  "bbox": [
+    -25,
+    29.5,
+    42.5,
+    71.5
+  ],
+  "minZoom": 2,
+  "maxZoom": 7,
+  "defaultCamera": {
+    "center": [
+      8.75,
+      54
+    ],
+    "zoom": 2.6
+  },
+  "range": {
+    "start": -3000,
+    "end": 2026
+  },
+  "theme": "rustic",
+  "packs": [
+    "philosophy",
+    "mythology",
+    "creatures"
+  ],
+  "eras": [
+    {
+      "id": "bronze",
+      "label": "Bronze Age",
+      "start": -3000,
+      "end": -1200,
+      "weight": 8,
+      "blurb": "Egypt writes its gods down from early on. Knossos and Pylos come to writing later, and use it mostly to count sheep, oil and chariot wheels. Around 1200 BCE the palaces burn, and Greece goes without writing for some four hundred years."
+    },
+    {
+      "id": "city-states",
+      "label": "City-States",
+      "start": -1200,
+      "end": -323,
+      "weight": 11,
+      "blurb": "Phoenicians settle Cádiz and Carthage, Greeks settle Syracuse and Marseille, and an alphabet passes from the first to the second and on to Rome. By 400 BCE there are about a thousand Greek city-states. Some hold off Persia together and then wear each other down. Athens votes, keeps slaves, and executes Socrates."
+    },
+    {
+      "id": "successors",
+      "label": "Alexander's Heirs",
+      "start": -323,
+      "end": -30,
+      "weight": 8,
+      "blurb": "Alexander dies in Babylon and his generals divide the pieces. Greek becomes the common tongue from the Nile to the Black Sea, and new schools teach people how to live in kingdoms they have no say in. Rome destroys Carthage and Corinth in one year, 146 BCE, and takes the rest by stages."
+    },
+    {
+      "id": "roman-sea",
+      "label": "Roman Sea",
+      "start": -30,
+      "end": 284,
+      "weight": 9,
+      "blurb": "The only time one state has held every shore of the Mediterranean. Its best-known philosophers include a man born a slave and a man who was emperor. Much of what is written about the peoples past the Rhine and the Danube was written by Romans, who were often fighting them."
+    },
+    {
+      "id": "two-romes",
+      "label": "Two Romes",
+      "start": 284,
+      "end": 632,
+      "weight": 8,
+      "blurb": "Diocletian divides the work of ruling. Constantine turns to Christianity and builds a capital on the Bosporus. The western half breaks up into kingdoms of Goths, Vandals and Franks. The eastern half does not fall: it goes on, and goes on calling itself Roman, until 1453."
+    },
+    {
+      "id": "three-heirs",
+      "label": "Three Heirs",
+      "start": 632,
+      "end": 1000,
+      "weight": 8,
+      "blurb": "Arab armies take Syria, Egypt, North Africa and most of Spain, and Córdoba becomes one of the great cities of the world. Constantinople loses its richest provinces and keeps the law and the name. In 800 a pope crowns a Frankish king emperor as well. Meanwhile Norse crews reach Iceland and the Dnieper."
+    },
+    {
+      "id": "crusades-and-universities",
+      "label": "Crusades and Universities",
+      "start": 1000,
+      "end": 1347,
+      "weight": 9,
+      "blurb": "Crusaders take Jerusalem in 1099 and sack Christian Constantinople in 1204. Castile takes Córdoba in 1236, Mongols burn Kyiv in 1240. In the same years Aristotle comes into Latin, from Greek and from Arabic, with Ibn Rushd's commentaries beside him, and the new universities argue over both."
+    },
+    {
+      "id": "plague-and-print",
+      "label": "Plague and Print",
+      "start": 1347,
+      "end": 1517,
+      "weight": 8,
+      "blurb": "The Black Death kills perhaps a third to a half of Europe, and falls on Cairo and Damascus too. The Ottomans take Constantinople in 1453 and make it a capital again. Granada surrenders in 1492, and Spain expels its Jews; many settle under the sultan. By 1500 over two hundred towns have a printing press."
+    },
+    {
+      "id": "divided-church",
+      "label": "Divided Church",
+      "start": 1517,
+      "end": 1648,
+      "weight": 8,
+      "blurb": "Luther's quarrel over indulgences ends with western Christendom split for good, and many rulers decide which church their subjects belong to. The Ottomans hold much of Hungary and besiege Vienna. Spain starts expelling the descendants of its Muslims in 1609. The Thirty Years' War kills millions, most of them by hunger and disease."
+    },
+    {
+      "id": "coffee-and-courts",
+      "label": "Coffee and Courts",
+      "start": 1648,
+      "end": 1789,
+      "weight": 10,
+      "blurb": "Spinoza grinds lenses, Hume is refused a professorship, and Kant stays in Königsberg. The coffee and sugar on the table are grown by enslaved Africans across the Atlantic. Russia, Prussia and Austria begin dividing Poland between them in 1772, and by 1795 there is no Poland on the map."
+    },
+    {
+      "id": "revolutions",
+      "label": "Revolutions",
+      "start": 1789,
+      "end": 1914,
+      "weight": 10,
+      "blurb": "France kills its king, and Napoleon carries its laws across the continent with an army. Factories and railways follow, then new nations: Greece, Italy, Germany, and one Balkan state after another as the Ottomans are pushed back. By 1914 European states rule about nine tenths of Africa."
+    },
+    {
+      "id": "world-wars",
+      "label": "World Wars",
+      "start": 1914,
+      "end": 1945,
+      "weight": 8,
+      "blurb": "Four empires are gone by 1922, and the new borders leave millions on the wrong side of a line. Stalin's government starves millions in Ukraine and beyond. Nazi Germany and its collaborators murder six million Jews, and millions of Soviet prisoners, Poles, Roma and others besides."
+    },
+    {
+      "id": "after-1945",
+      "label": "Since 1945",
+      "start": 1945,
+      "end": 2026,
+      "weight": 8,
+      "blurb": "Two armed blocs face each other across Germany until 1989, and Europe's empires overseas come apart. Yugoslavia ends in war while the European Union grows eastward. The newest borders this map has are from 2010: it does not show Russia's seizure of Crimea in 2014 or its invasion of Ukraine in 2022."
+    }
+  ]
+}

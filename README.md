@@ -67,8 +67,8 @@ commands here, not a replacement for them.
 The root of the site is a landing page listing whatever has been published.
 The atlases themselves live at `/<region>/<pack>` — with the committed content
 imported, that is `/world/philosophy`, `/world/mythology`, `/world/creatures`
-and the same three packs read through India's plate at `/india/philosophy` and
-so on. An individual figure is a further segment down,
+and the same three packs read through each regional plate, at `/india/philosophy`,
+`/europe/philosophy` and so on. An individual figure is a further segment down,
 `/world/philosophy/laozi`.
 
 A few things about that sequence that are easy to misread:
@@ -103,7 +103,7 @@ A few things about that sequence that are easy to misread:
   described below as it goes.
 - `scripts/build-tiles.ts` cuts one archive per region: it clips those rows to
   each region's bbox and hands them to tippecanoe, producing
-  `public/tiles/world.pmtiles` and `public/tiles/india.pmtiles` (also
+  `public/tiles/<region>.pmtiles` (also
   gitignored: they are generated from the database). It records each archive's
   path on its region row, which is how the next step finds it. A slug narrows
   it to one plate; no argument cuts them all, which is what the cold start
@@ -116,10 +116,10 @@ A few things about that sequence that are easy to misread:
   of is refused outright, naming the layer. It runs before `publish-all` for a
   second reason, that a lit stop is validated against the *published* layer to
   check the route actually draws in the year the stop sits in.
-- `scripts/seed-tours.ts` reads the seven guided tours in `data/tours/` into the
+- `scripts/seed-tours.ts` reads the eight guided tours in `data/tours/` into the
   database. It runs *before* `publish-all` because that script publishes packs
   and then tours, and a tour is validated against published packs: seeding
-  afterwards would leave seven tours in the database with no artifact behind them
+  afterwards would leave eight tours in the database with no artifact behind them
   and `/world/tours` empty with nothing to say why.
 - `scripts/publish-all.ts` renders every region and every pack
   into content-hashed JSON files under `public/artifacts/` (gitignored —
@@ -180,7 +180,7 @@ A few things about that sequence that are easy to misread:
 
 A tour is an ordered walk through views of one region's map: each stop names a
 pack, a year, someone to select and where to put the camera, and carries the
-prose read over it. The seven that ship live in `data/tours/`, are seeded into
+prose read over it. The eight that ship live in `data/tours/`, are seeded into
 Postgres by `scripts/seed-tours.ts`, and are published as content-hashed
 artifacts exactly the way packs are. `/world/tours` lists them; a single stop
 is `/world/tours/gods-grew-quiet/5`, which is a real address that reloads and
@@ -337,10 +337,10 @@ middle of the map with Enter, and a figure's panel asks about where they stood. 
 ## Regional atlases
 
 An atlas is a plate: a rectangle of the world, a shape of time, and whatever
-content falls inside it. `world` is one, `india` is another drawn inside it,
-and the second is not a special case of the first. Both are files in
-`data/regions/`, both go through the same importer, the same publisher, the
-same tile build and the same map engine, and nothing under `src/` knows either
+content falls inside it. `world` is one, `india` and `europe` are others drawn
+inside it, and neither is a special case of the first. All are files in
+`data/regions/`, all go through the same importer, the same publisher, the
+same tile build and the same map engine, and nothing under `src/` knows any
 of their names (Rule 3).
 
 What a plate decides:
@@ -355,7 +355,9 @@ What a plate decides:
   6; India goes to 8, from exactly the same `boundaries` rows, which is what
   makes the Mahajanapadas, the Chalukyas and the Palas legible at all. India's
   archive is 1.4 MB against the world's 9.6, and its largest tile 30 KB against
-  341.
+  341. Europe stops at 7 (2.3 MB, largest tile 81 KB): 8 doubled the archive and
+  drew nothing new, since the source puts a border's corners about half a degree
+  apart. What the seventh level buys is room between pins.
 - **Its shape of time.** `eras` is the region's own periodization and it is
   what the timeline track is built from, so a plate is a different atlas rather
   than a different bounding box. India runs from the Indus cities to the
@@ -430,6 +432,12 @@ generalise:
 The caption avoids all four: it draws no geometry, it appears only when asked
 for by a gesture the reader already makes, and it says "open the closer atlas"
 rather than naming a country over a century that had none.
+
+A second plate inside the world added three rules, all in `src/map/offer.ts`.
+One plate is offered at a time, the one filling more of the view. Nothing is
+offered until the reader has zoomed in from where the map opened, because on a
+phone Europe is a quarter of the screen on arrival. And the caption stands
+where no pin or name does, looked for when the map comes to rest.
 
 Two things worth knowing before writing one:
 
@@ -510,8 +518,8 @@ pack-specific or region-specific. Three rules keep it that way:
 
 - **Authoring and review (M3).** There's no login, no submissions queue, no
   editor UI. `users` exists as a table, not yet wired to real sessions.
-- **Regions beyond India.** The backbone is region-agnostic and India proves
-  it, but Europe, China and the Islamic world are files nobody has written yet.
+- **Regions beyond India and Europe.** China and the Islamic world are files
+  nobody has written yet.
   See "Regional atlases" for what writing one involves.
 
 ## Where the borders come from, and where they deliberately differ

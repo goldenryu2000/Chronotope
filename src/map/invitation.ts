@@ -1,7 +1,8 @@
 import { Marker, type Map as MapLibreMap } from 'maplibre-gl'
-import {
-  INVITE_HIDE, INVITE_SHOW, viewportShare, type BBox,
-} from '../lib/bbox'
+import { measureInsets } from '../layout/measure'
+import type { Rect } from '../layout/safeArea'
+import { viewportShare, type BBox } from '../lib/bbox'
+import { APPROACH, offered, placeCaption } from './offer'
 
 /**
  * A plate the reader can go into, as the map offers it.
@@ -29,21 +30,11 @@ function viewOf(map: MapLibreMap): BBox {
   return [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()]
 }
 
-/**
- * Where a caption sits: the middle of the part of the plate actually on screen.
- *
- * Not the plate's own centre, which walks off the edge the moment the reader
- * zooms into a corner of it and takes the offer with it. The visible middle
- * stays put under the reader's attention, which is the only place a caption
- * for what they are looking at belongs.
- */
-function captionAt(plate: BBox, view: BBox): [number, number] {
-  const west = Math.max(plate[0], view[0])
-  const east = Math.min(plate[2], view[2])
-  const south = Math.max(plate[1], view[1])
-  const north = Math.min(plate[3], view[3])
-  return [(west + east) / 2, (south + north) / 2]
-}
+/** What a caption has to stay off: every pin and cluster, and the names they show. */
+const MARKS = '.pin, .cluster, [data-label="show"] > .pin__label, [data-label="show"] > .cluster__label'
+
+/** How long the figures on the map must hold still before the caption looks for room among them. */
+const SETTLE_MS = 250
 
 /**
  * Offers the plates inside this one, as the reader approaches them.
@@ -60,7 +51,12 @@ function captionAt(plate: BBox, view: BBox): [number, number] {
  * this atlas goes deeper, so when a plate becomes most of what somebody is
  * looking at, it says so: a caption, in type, no frame and no background,
  * reading its name over a hairline and an invitation under it. Then it fades
- * out again when they pull back. At world view the map is clean.
+ * out again when they pull back. At world view the map is clean, and it stays
+ * clean at whatever size the map opens: see `APPROACH` in offer.ts.
+ *
+ * One plate at a time, and standing where no figure does, which is looked for
+ * when the map comes to rest. Between times the caption is pinned to the land
+ * like everything else on the map.
  *
  * It is a caption rather than a label for a reason worth keeping: a label
  * saying "India" over a map of 1200 BCE asserts something false, where "open
@@ -74,15 +70,20 @@ function captionAt(plate: BBox, view: BBox): [number, number] {
  */
 export class Invitations {
   private readonly markers = new Map<string, Marker>()
-  private shown = new Set<string>()
+  /** The plate on offer. */
+  private shown: string | null = null
   private invites: readonly Invite[] = []
   private frame = 0
+  private timer: ReturnType<typeof setTimeout> | undefined
 
   constructor(
     private readonly map: MapLibreMap,
     private readonly onEnter: (href: string) => void,
+    /** The zoom the map opens at, which is not an approach to anything. */
+    private readonly resting: number,
   ) {
     this.map.on('move', this.schedule)
+    this.map.on('moveend', this.settle)
   }
 
   /** Replaces whatever is offered. Cheap to call repeatedly. */
@@ -92,7 +93,7 @@ export class Invitations {
       if (wanted.has(id)) continue
       marker.remove()
       this.markers.delete(id)
-      this.shown.delete(id)
+      if (this.shown === id) this.shown = null
     }
     this.invites = invites
     this.place()
@@ -106,21 +107,30 @@ export class Invitations {
     })
   }
 
+  /**
+   * Finds the caption room again once the map, or who is on it, holds still.
+   *
+   * Not on every frame: it measures every mark on the map, and a caption that
+   * dodged pins all the way through a pan would be the most restless thing on
+   * the screen.
+   */
+  settle = () => {
+    clearTimeout(this.timer)
+    if (this.invites.length === 0) return
+    this.timer = setTimeout(() => this.stand(), SETTLE_MS)
+  }
+
   private place(): void {
     if (this.invites.length === 0) return
     const view = viewOf(this.map)
+    const shares = this.invites.map(({ id, bbox }) => ({ id, share: viewportShare(bbox, view) }))
+    const next = offered(shares, this.shown, this.map.getZoom() >= this.resting + APPROACH)
 
     for (const invite of this.invites) {
-      const share = viewportShare(invite.bbox, view)
-      // Hysteresis: a single threshold makes the offer flicker for a reader
-      // resting the map on the line. See INVITE_SHOW / INVITE_HIDE.
-      const was = this.shown.has(invite.id)
-      const now = was ? share > INVITE_HIDE : share >= INVITE_SHOW
-
       let marker = this.markers.get(invite.id)
       if (!marker) {
         marker = new Marker({ element: this.createSlot(invite), anchor: 'center' })
-          .setLngLat(captionAt(invite.bbox, view))
+          .setLngLat([invite.bbox[0], invite.bbox[3]])
           .addTo(this.map)
         this.markers.set(invite.id, marker)
       }
@@ -128,20 +138,48 @@ export class Invitations {
       const caption = marker.getElement().firstElementChild as HTMLAnchorElement
       this.writeCaption(caption, invite)
 
-      // Only while it is being offered. Left following the map it would drag
-      // a caption nobody can see across the world on every pan.
-      if (now) marker.setLngLat(captionAt(invite.bbox, view))
-
-      if (now !== was) {
-        caption.dataset.shown = String(now)
-        // Out of the tab order and out of the accessibility tree while it is
-        // not on offer: a faded-out link is still a link to a screen reader.
-        caption.setAttribute('aria-hidden', String(!now))
-        caption.tabIndex = now ? 0 : -1
-        if (now) this.shown.add(invite.id)
-        else this.shown.delete(invite.id)
-      }
+      const now = invite.id === next
+      if (now === (caption.dataset.shown === 'true')) continue
+      caption.dataset.shown = String(now)
+      // Out of the tab order and out of the accessibility tree while it is
+      // not on offer: a faded-out link is still a link to a screen reader.
+      caption.setAttribute('aria-hidden', String(!now))
+      caption.tabIndex = now ? 0 : -1
     }
+
+    const arrived = next !== null && next !== this.shown
+    this.shown = next
+    if (arrived) this.stand(true)
+  }
+
+  /** Puts the caption on offer where it can be read. */
+  private stand(afresh = false): void {
+    const invite = this.invites.find(({ id }) => id === this.shown)
+    const marker = invite && this.markers.get(invite.id)
+    if (!invite || !marker) return
+
+    const canvas = this.map.getContainer().getBoundingClientRect()
+    const { viewport, insets } = measureInsets({ half: null })
+    const [west, south, east, north] = invite.bbox
+    const nw = this.map.project([west, north])
+    const se = this.map.project([east, south])
+    // The part of the plate on screen with nothing over it, in the map's pixels.
+    const area: Rect = {
+      left: Math.max(nw.x, insets.left - canvas.left),
+      top: Math.max(nw.y, insets.top - canvas.top),
+      right: Math.min(se.x, viewport.width - insets.right - canvas.left),
+      bottom: Math.min(se.y, viewport.height - insets.bottom - canvas.top),
+    }
+    if (area.right <= area.left || area.bottom <= area.top) return
+
+    const marks = [...this.map.getContainer().querySelectorAll(MARKS)].map((mark): Rect => {
+      const { left, top, right, bottom } = mark.getBoundingClientRect()
+      return { left: left - canvas.left, top: top - canvas.top, right: right - canvas.left, bottom: bottom - canvas.top }
+    })
+    const caption = marker.getElement().firstElementChild as HTMLElement
+    const size = { width: caption.offsetWidth, height: caption.offsetHeight }
+    const at = placeCaption(area, size, marks, afresh ? undefined : this.map.project(marker.getLngLat()))
+    marker.setLngLat(this.map.unproject([at.x, at.y]))
   }
 
   /** The parts that can change without the plate moving. */
@@ -216,10 +254,12 @@ export class Invitations {
 
   destroy(): void {
     if (this.frame) cancelAnimationFrame(this.frame)
+    clearTimeout(this.timer)
     this.map.off('move', this.schedule)
+    this.map.off('moveend', this.settle)
     for (const marker of this.markers.values()) marker.remove()
     this.markers.clear()
-    this.shown.clear()
+    this.shown = null
     this.invites = []
   }
 }

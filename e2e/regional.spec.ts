@@ -159,11 +159,12 @@ test('the title is the map of the maps, and always there', async ({ page }) => {
 
   const menu = page.locator('.regions__popover')
   await expect(menu).toBeVisible()
-  await expect(menu.locator('.regions__name')).toHaveText(['World', 'India'])
+  await expect(menu.locator('.regions__name')).toHaveText(['World', 'Europe and the Mediterranean', 'India'])
   await expect(menu.locator('[data-here="true"] .regions__name')).toHaveText('World')
 
-  // India is nested under the world, not offered beside it.
-  await expect(menu.locator('li[data-depth="1"] .regions__name')).toHaveText('India')
+  // The plates are nested under the world, not offered beside it.
+  await expect(menu.locator('li[data-depth="1"] .regions__name'))
+    .toHaveText(['Europe and the Mediterranean', 'India'])
 
   await menu.locator('.regions__item[href="/india/philosophy"]').click()
   await expect(page).toHaveURL('/india/philosophy')
@@ -209,12 +210,102 @@ test('a deep link into a regional atlas resolves, and an unknown region does not
   expect(missing?.status()).toBe(404)
 })
 
-test('the landing page nests india under the world rather than beside it', async ({ page }) => {
+test('the landing page nests the plates under the world rather than beside it', async ({ page }) => {
   await page.goto('/')
   const inside = page.locator('.region__inside')
   await expect(inside).toBeVisible()
-  await expect(inside.locator('.region__title')).toHaveText('India')
+  await expect(inside.locator('.region__title')).toHaveText(['Europe and the Mediterranean', 'India'])
   // The world's own block is above it, not nested.
   const titles = await page.locator('.region .region__title').allTextContents()
   expect(titles[0]).toBe('World')
+})
+
+/** The captions on offer, by plate. */
+const offers = (page: Page) => page.locator('.invite[data-shown="true"]')
+  .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.invite))
+
+test('europe opens with its own edges, depth and centuries', async ({ page }) => {
+  await page.goto('/europe/philosophy?year=-300')
+  await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+  await opened(page)
+  await expect(page.locator('.atlas__title')).toHaveText('Europe and the Mediterranean')
+
+  const camera = await cameraState(page)
+  expect(camera!.maxZoom).toBe(7)
+  expect(camera!.minZoom).toBe(2)
+  // The whole plate, Iceland to the eastern end of the Black Sea.
+  expect(camera!.west).toBeLessThanOrEqual(-24)
+  expect(camera!.east).toBeGreaterThanOrEqual(42)
+
+  await expect(page.locator('.atlas__dock')).toContainText('Alexander\'s Heirs')
+  await expect.poll(() => parsedFeatures(page), { timeout: 30_000 }).toBeGreaterThan(0)
+})
+
+test('the plate takes in the southern shore, and stops short of Mesopotamia', async ({ page }) => {
+  // Alexandria is as much a part of this story as Athens. Baghdad is another plate's.
+  for (const [path, status] of [
+    ['/europe/philosophy/hypatia', 200], ['/europe/philosophy/augustine', 200],
+    ['/europe/philosophy/al-kindi', 404], ['/europe/mythology/marduk', 404],
+  ] as const) {
+    expect((await page.request.get(path)).status(), path).toBe(status)
+  }
+})
+
+test('two plates inside one map are offered one at a time', async ({ page }) => {
+  await page.goto('/world/mythology?year=100')
+  await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+  await opened(page)
+  expect(await offers(page)).toEqual([])
+
+  await jumpTo(page, [12, 48], 3.2)
+  await expect.poll(() => offers(page)).toEqual(['europe'])
+  // Crossing from one to the other, never both and never the wrong one.
+  for (let lng = 12; lng <= 82; lng += 7) {
+    await jumpTo(page, [lng, 34], 3.4)
+    await page.waitForTimeout(60)
+    expect((await offers(page)).length, `at ${lng}`).toBeLessThanOrEqual(1)
+  }
+  await jumpTo(page, [81.8, 21.3], 4.2)
+  await expect.poll(() => offers(page)).toEqual(['india'])
+})
+
+test('the caption stands clear of the pins and their names', async ({ page }) => {
+  await page.goto('/world/mythology?year=100')
+  await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible()
+  await opened(page)
+  await jumpTo(page, [10, 48], 3.5)
+  await expect.poll(() => offers(page)).toEqual(['europe'])
+
+  await expect.poll(() => page.evaluate(() => {
+    const a = document.querySelector('.invite[data-shown="true"]')!.getBoundingClientRect()
+    return [...document.querySelectorAll('.pin, .cluster, [data-label="show"] > .pin__label, [data-label="show"] > .cluster__label')]
+      .filter((mark) => {
+        const b = mark.getBoundingClientRect()
+        return b.left < a.right - 1 && b.right > a.left + 1 && b.top < a.bottom - 1 && b.bottom > a.top + 1
+      }).length
+  })).toBe(0)
+})
+
+test('a small screen that opens on europe is not offered it before going closer', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/world/mythology')
+  await opened(page)
+  await page.waitForTimeout(400)
+  expect(await offers(page)).toEqual([])
+
+  await jumpTo(page, [10, 45], 2.4)
+  await expect.poll(() => offers(page)).toEqual(['europe'])
+})
+
+test('europe\'s tour walks its own plate', async ({ page }) => {
+  await page.goto('/europe/tours')
+  await page.getByRole('link', { name: /On the Throne or in Chains/ }).click()
+  await opened(page)
+  await expect(page.getByRole('heading', { name: 'Only the Wise Are Free' })).toBeVisible()
+  await expect(page.locator('.pin[data-selected="true"]')).toHaveCount(1)
+
+  const last = await page.goto('/europe/tours/throne-or-chains/9')
+  expect(last?.status()).toBe(200)
+  await opened(page)
+  await expect(page.locator('.pin[data-selected="true"] .pin__label')).toHaveText('Hannah Arendt')
 })

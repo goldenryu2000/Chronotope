@@ -224,7 +224,7 @@ test('the roadmap separates what is in the works from what is planned', async ({
  * The rule the roadmap's own comment states: anything that ships leaves the
  * list in the same change and arrives somewhere clickable.
  *
- * India shipped as a regional atlas, so it may not still be promised as
+ * India and Europe shipped as regional atlases, so neither may still be promised as
  * unbuilt. This is the falsifiable half of that rule, and it is what would
  * catch the next feature being announced twice.
  */
@@ -232,13 +232,15 @@ test('a promise that has shipped is not still on the roadmap', async ({ page }) 
   await page.goto('/')
   const section = page.getByRole('region', { name: 'Coming to Chronotope' })
   await expect(section.getByText('India, up close')).toHaveCount(0)
+  await expect(section.getByText(/^Europe/)).toHaveCount(0)
 
-  const india = page.locator('.region__inside .card').first()
-  await expect(india).toBeVisible()
-  const href = await india.getAttribute('href')
-  expect(href).toMatch(/^\/india\//)
-  const response = await page.goto(href as string)
-  expect(response?.status()).toBe(200)
+  for (const region of ['europe', 'india']) {
+    await page.goto('/')
+    const card = page.locator(`.region__inside .card[href^="/${region}/"]`).first()
+    await expect(card).toBeVisible()
+    const response = await page.goto(await card.getAttribute('href') as string)
+    expect(response?.status()).toBe(200)
+  }
 })
 
 const themeOf = (page: import('@playwright/test').Page) =>

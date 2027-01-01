@@ -334,7 +334,11 @@ export default function MapCanvas({
     const instance = map.current
     if (!instance || !ready) return
 
-    const offers = new Invitations(instance, (href) => onEnterRef.current?.(href))
+    const offers = new Invitations(
+      instance,
+      (href) => onEnterRef.current?.(href),
+      plateCamera(initialCamera.current, sizeOf(container.current), measureInsets({ half: null }).insets).zoom,
+    )
     invites.current = offers
 
     return () => {
@@ -347,6 +351,11 @@ export default function MapCanvas({
     if (!ready) return
     invites.current?.update(invitations)
   }, [invitations, ready])
+
+  // Other years and other packs put other figures where the caption stands.
+  useEffect(() => {
+    invites.current?.settle()
+  }, [entities, year])
 
   /**
    * Frame two entities together when a contemporary is chosen.

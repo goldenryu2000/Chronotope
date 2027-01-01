@@ -39,7 +39,7 @@ const COMING: { title: string; hook: string; status: 'in-works' | 'planned'; ico
   { title: 'New atlases', hook: 'Explorers, empires, inventions and languages.', status: 'planned', icon: 'atlases' },
   {
     title: 'More regions',
-    hook: 'Europe, China and the Islamic world drawn as closely as India is.',
+    hook: 'China and the Islamic world drawn as closely as India and Europe are.',
     status: 'planned',
     icon: 'region',
   },

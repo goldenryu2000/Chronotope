@@ -26,6 +26,32 @@
    ],
    "children": [
     {
+     "slug": "europe",
+     "title": "Europe and the Mediterranean",
+     "subtitle": "from the North Cape to the Nile delta",
+     "packs": [
+      {
+       "slug": "creatures",
+       "title": "Creatures",
+       "subtitle": "what people said was out there",
+       "entityCount": 27
+      },
+      {
+       "slug": "mythology",
+       "title": "Mythology",
+       "subtitle": "who was worshipped, where, and when",
+       "entityCount": 64
+      },
+      {
+       "slug": "philosophy",
+       "title": "Philosophy",
+       "subtitle": "where ideas were thought, and when",
+       "entityCount": 45
+      }
+     ],
+     "children": []
+    },
+    {
      "slug": "india",
      "title": "India",
      "subtitle": "the subcontinent, kingdom by kingdom",
@@ -72,6 +98,24 @@
     "philosophy"
    ],
    "children": [
+    {
+     "slug": "europe",
+     "title": "Europe and the Mediterranean",
+     "subtitle": "from the North Cape to the Nile delta",
+     "bbox": [
+      -25,
+      29.5,
+      42.5,
+      71.5
+     ],
+     "entryPack": "creatures",
+     "packs": [
+      "creatures",
+      "mythology",
+      "philosophy"
+     ],
+     "children": []
+    },
     {
      "slug": "india",
      "title": "India",
@@ -143,6 +187,19 @@
    ]
   },
   {
+   "slug": "europe",
+   "title": "Europe and the Mediterranean",
+   "tours": [
+    {
+     "slug": "throne-or-chains",
+     "title": "On the Throne or in Chains",
+     "subtitle": "Whether you can be free when your life is not your own",
+     "stops": 9,
+     "estimatedMinutes": 7
+    }
+   ]
+  },
+  {
    "slug": "india",
    "title": "India",
    "tours": [
@@ -184,6 +241,10 @@
    "name": "Maimonides",
    "src": "/images/philosophy/maimonides.jpg",
    "position": "41% 37%"
+  },
+  "throne-or-chains": {
+   "name": "Epictetus",
+   "src": "/images/philosophy/epictetus.jpg"
   },
   "who-am-i": {
    "name": "Augustine of Hippo",
@@ -6926,6 +6987,3098 @@
     }
    ]
   },
+  "europe": {
+   "title": "Europe and the Mediterranean",
+   "artifactUrl": "{artifacts}/regions/europe/e29926f1b585c472.json",
+   "packs": [
+    {
+     "slug": "creatures",
+     "title": "Creatures",
+     "subtitle": "what people said was out there",
+     "artifactUrl": "{artifacts}/packs/creatures/db293646d140ee03.json"
+    },
+    {
+     "slug": "mythology",
+     "title": "Mythology",
+     "subtitle": "who was worshipped, where, and when",
+     "artifactUrl": "{artifacts}/packs/mythology/1e810aa2881f3148.json"
+    },
+    {
+     "slug": "philosophy",
+     "title": "Philosophy",
+     "subtitle": "where ideas were thought, and when",
+     "artifactUrl": "{artifacts}/packs/philosophy/975d191fb23d5dc7.json"
+    }
+   ],
+   "layers": [
+    {
+     "slug": "silk-road",
+     "name": "Silk Road",
+     "kind": "trade",
+     "paletteSlot": 1,
+     "valid": {
+      "start": -130,
+      "end": 1450
+     },
+     "note": "Han embassies west to the Mediterranean, until the sea routes undercut it.",
+     "artifactUrl": "{artifacts}/layers/silk-road/dcc68a0f1713c03f.json"
+    },
+    {
+     "slug": "spice-route",
+     "name": "Maritime Spice Route",
+     "kind": "trade",
+     "paletteSlot": 2,
+     "valid": {
+      "start": -300,
+      "end": 1700
+     },
+     "note": "Monsoon sailing between China, the Malabar coast and the Red Sea.",
+     "artifactUrl": "{artifacts}/layers/spice-route/433b2bcaa1bca388.json"
+    },
+    {
+     "slug": "gold-road",
+     "name": "Trans-Saharan Gold Road",
+     "kind": "trade",
+     "paletteSlot": 3,
+     "valid": {
+      "start": 700,
+      "end": 1600
+     },
+     "note": "West African gold north, Saharan salt south. Timbuktu grew rich on the exchange.",
+     "artifactUrl": "{artifacts}/layers/gold-road/c68994f4901a100e.json"
+    },
+    {
+     "slug": "incense-route",
+     "name": "Incense Route",
+     "kind": "trade",
+     "paletteSlot": 4,
+     "valid": {
+      "start": -700,
+      "end": 300
+     },
+     "note": "Frankincense and myrrh from south Arabia to the Mediterranean, by camel.",
+     "artifactUrl": "{artifacts}/layers/incense-route/34a4ab31e13e2b11.json"
+    },
+    {
+     "slug": "varangian-route",
+     "name": "Varangians to the Greeks",
+     "kind": "trade",
+     "paletteSlot": 5,
+     "valid": {
+      "start": 800,
+      "end": 1100
+     },
+     "note": "Norse traders rowing the Russian rivers to Constantinople, portaging between them.",
+     "artifactUrl": "{artifacts}/layers/varangian-route/c32194a80a5b953a.json"
+    },
+    {
+     "slug": "alphabets",
+     "name": "Spread of Alphabets",
+     "kind": "idea",
+     "paletteSlot": 6,
+     "valid": {
+      "start": -1200,
+      "end": 400
+     },
+     "note": "One Levantine writing system behind the Greek, Latin and Brahmic scripts.",
+     "artifactUrl": "{artifacts}/layers/alphabets/cf3af8377d8046a3.json"
+    },
+    {
+     "slug": "atlantic-passage",
+     "name": "The Transatlantic Slave Trade",
+     "kind": "migration",
+     "paletteSlot": 9,
+     "valid": {
+      "start": 1500,
+      "end": 1850
+     },
+     "note": "Roughly twelve million people shipped west against their will. Their gods travelled with them.",
+     "artifactUrl": "{artifacts}/layers/atlantic-passage/19d65d7d97e3f94e.json"
+    }
+   ],
+   "tours": [
+    {
+     "slug": "throne-or-chains",
+     "title": "On the Throne or in Chains",
+     "subtitle": "Whether you can be free when your life is not your own",
+     "description": "The Stoics said that freedom is a state of mind, and that nobody can take it from you. A slave taught it and an emperor wrote it down in his notebook. This follows the claim around the Mediterranean and then north, through the people who found a hole in it, to someone who had lost her country and thought it was the wrong kind of freedom altogether.",
+     "estimatedMinutes": 7,
+     "stops": 9,
+     "artifactUrl": "{artifacts}/tours/throne-or-chains/271027e9108f0d14.json"
+    }
+   ],
+   "search": {
+    "packs": [
+     {
+      "slug": "creatures",
+      "title": "Creatures",
+      "activeOffset": 0,
+      "range": {
+       "start": -3000,
+       "end": 2026
+      },
+      "traditions": [
+       {
+        "slug": "celtic-myth",
+        "label": "Celtic",
+        "area": "Europe"
+       },
+       {
+        "slug": "egyptian-myth",
+        "label": "Egyptian",
+        "area": "Africa"
+       },
+       {
+        "slug": "european-folklore",
+        "label": "European Folklore",
+        "area": "Europe"
+       },
+       {
+        "slug": "greek-myth",
+        "label": "Greek",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "jewish-folklore",
+        "label": "Jewish Folklore",
+        "area": "Europe"
+       },
+       {
+        "slug": "norse-myth",
+        "label": "Norse",
+        "area": "Europe"
+       },
+       {
+        "slug": "pan-eurasian",
+        "label": "Widespread",
+        "area": "Worldwide"
+       },
+       {
+        "slug": "slavic-myth",
+        "label": "Slavic",
+        "area": "Europe"
+       }
+      ],
+      "figures": [
+       {
+        "slug": "baba-yaga",
+        "name": "Baba Yaga",
+        "start": 1000,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 37.62,
+        "lat": 55.75,
+        "place": "Slavic lands",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "banshee",
+        "name": "Banshee",
+        "start": 1300,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -6.26,
+        "lat": 53.35,
+        "place": "Ireland",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "basilisk",
+        "name": "Basilisk",
+        "start": 77,
+        "end": 1700,
+        "fuzzy": true,
+        "lng": 21.86,
+        "lat": 32.82,
+        "place": "Roman North Africa, then Europe",
+        "traditions": [
+         2,
+         3
+        ]
+       },
+       {
+        "slug": "bennu",
+        "name": "Bennu",
+        "start": -2000,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 31.3,
+        "lat": 30.13,
+        "place": "Heliopolis, Egypt",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "centaur",
+        "name": "Centaur",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 23.03,
+        "lat": 39.42,
+        "place": "Thessaly, Greece",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "cerberus",
+        "name": "Cerberus",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.5,
+        "lat": 36.72,
+        "place": "Cape Tainaron, Greece",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "chimera",
+        "name": "Chimera",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 30.47,
+        "lat": 36.53,
+        "place": "Lycia, Anatolia",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "cyclops",
+        "name": "Cyclops",
+        "start": -800,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 15.1,
+        "lat": 37.5,
+        "place": "Sicily and the Greek world",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "dullahan",
+        "name": "Dullahan",
+        "start": 1400,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -7.5,
+        "lat": 53.5,
+        "place": "Ireland",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "fenrir",
+        "name": "Fenrir",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": -21.9,
+        "lat": 64.13,
+        "place": "Iceland and Scandinavia",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "golem",
+        "name": "Golem",
+        "start": 1200,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 14.42,
+        "lat": 50.09,
+        "place": "Prague and Ashkenazi Europe",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "harpy",
+        "name": "Harpy",
+        "start": -700,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 20.7,
+        "lat": 37.5,
+        "place": "Strophades, Greek world",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "hydra",
+        "name": "Lernaean Hydra",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.72,
+        "lat": 37.55,
+        "place": "Lerna, Argolis",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "jormungandr",
+        "name": "Jörmungandr",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 5,
+        "lat": 60,
+        "place": "Scandinavia",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "kelpie",
+        "name": "Kelpie",
+        "start": 1700,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": -4.18,
+        "lat": 56.82,
+        "place": "Scottish Highlands",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "kraken",
+        "name": "Kraken",
+        "start": 1200,
+        "end": 1900,
+        "fuzzy": true,
+        "lng": 0,
+        "lat": 64,
+        "place": "Norwegian Sea",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "medusa",
+        "name": "Medusa",
+        "start": -700,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 13.18,
+        "lat": 32.9,
+        "place": "Libya in Greek tradition",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "mermaid",
+        "name": "Mermaid",
+        "start": -1000,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 37.95,
+        "lat": 36.53,
+        "place": "Syria, then the whole seafaring world",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "minotaur",
+        "name": "Minotaur",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 25.16,
+        "lat": 35.3,
+        "place": "Knossos, Crete",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "pegasus",
+        "name": "Pegasus",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.88,
+        "lat": 37.9,
+        "place": "Corinth, Greece",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "satyr",
+        "name": "Satyr",
+        "start": -700,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.3,
+        "lat": 37.6,
+        "place": "Arcadia and the Greek world",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "scylla",
+        "name": "Scylla",
+        "start": -800,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 15.63,
+        "lat": 38.23,
+        "place": "Strait of Messina",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "sphinx",
+        "name": "Sphinx",
+        "start": -2600,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 31.14,
+        "lat": 29.98,
+        "place": "Egypt and Greece",
+        "traditions": [
+         1,
+         3
+        ]
+       },
+       {
+        "slug": "troll",
+        "name": "Troll",
+        "start": 1000,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 10,
+        "lat": 61,
+        "place": "Scandinavia",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "typhon",
+        "name": "Typhon",
+        "start": -700,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 15,
+        "lat": 37.75,
+        "place": "Cilicia and Sicily",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "vampire",
+        "name": "Vampire",
+        "start": 1000,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 26.1,
+        "lat": 44.43,
+        "place": "Southeastern Europe",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "werewolf",
+        "name": "Werewolf",
+        "start": -400,
+        "end": 2026,
+        "fuzzy": true,
+        "lng": 10,
+        "lat": 48,
+        "place": "Europe",
+        "traditions": [
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "mythology",
+      "title": "Mythology",
+      "activeOffset": 0,
+      "range": {
+       "start": -3000,
+       "end": 2026
+      },
+      "traditions": [
+       {
+        "slug": "armenian-myth",
+        "label": "Armenian",
+        "area": "West Asia"
+       },
+       {
+        "slug": "baltic-myth",
+        "label": "Baltic",
+        "area": "Europe"
+       },
+       {
+        "slug": "canaanite-myth",
+        "label": "Canaanite",
+        "area": "West Asia"
+       },
+       {
+        "slug": "celtic-myth",
+        "label": "Celtic",
+        "area": "Europe"
+       },
+       {
+        "slug": "egyptian-myth",
+        "label": "Egyptian",
+        "area": "Africa"
+       },
+       {
+        "slug": "etruscan-myth",
+        "label": "Etruscan",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "finnic-myth",
+        "label": "Finnic",
+        "area": "Europe"
+       },
+       {
+        "slug": "greek-myth",
+        "label": "Greek",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "hittite-myth",
+        "label": "Hittite",
+        "area": "Anatolia"
+       },
+       {
+        "slug": "norse-myth",
+        "label": "Norse",
+        "area": "Europe"
+       },
+       {
+        "slug": "roman-myth",
+        "label": "Roman",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "slavic-myth",
+        "label": "Slavic",
+        "area": "Europe"
+       }
+      ],
+      "figures": [
+       {
+        "slug": "anahit",
+        "name": "Anahit",
+        "start": -300,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 41.35,
+        "lat": 39.15,
+        "place": "Armenia",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "anat",
+        "name": "Anat",
+        "start": -1400,
+        "end": 100,
+        "fuzzy": true,
+        "lng": 35.78,
+        "lat": 35.6,
+        "place": "Ugarit",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "aphrodite",
+        "name": "Aphrodite",
+        "start": -1200,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 32.49,
+        "lat": 34.71,
+        "place": "Cyprus and the Greek world",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "apollo",
+        "name": "Apollo",
+        "start": -800,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.5,
+        "lat": 38.48,
+        "place": "Delos and Delphi",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "ares",
+        "name": "Ares",
+        "start": -800,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 24.89,
+        "lat": 41.11,
+        "place": "Thrace and the Greek world",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "arinniti",
+        "name": "Sun Goddess of Arinna",
+        "start": -1650,
+        "end": -1180,
+        "fuzzy": true,
+        "lng": 34.45,
+        "lat": 40.05,
+        "place": "Arinna, Anatolia",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "artemis",
+        "name": "Artemis",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 27.36,
+        "lat": 37.95,
+        "place": "Ephesus",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "asherah",
+        "name": "Asherah",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 35.3,
+        "lat": 32.5,
+        "place": "the Levant",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "athena",
+        "name": "Athena",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 23.73,
+        "lat": 37.97,
+        "place": "Athens",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "baal",
+        "name": "Baal",
+        "start": -1800,
+        "end": -200,
+        "fuzzy": true,
+        "lng": 35.78,
+        "lat": 35.6,
+        "place": "Ugarit, Canaan",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "baldr",
+        "name": "Baldr",
+        "start": 500,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 17.64,
+        "lat": 59.86,
+        "place": "Scandinavia",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "bastet",
+        "name": "Bastet",
+        "start": -2900,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 31.51,
+        "lat": 30.57,
+        "place": "Bubastis",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "brigid",
+        "name": "Brigid",
+        "start": 400,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": -6.91,
+        "lat": 53.16,
+        "place": "Ireland",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "cernunnos",
+        "name": "Cernunnos",
+        "start": -400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 2.35,
+        "lat": 48.86,
+        "place": "Gaul",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "danu",
+        "name": "Danu",
+        "start": 700,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": -8,
+        "lat": 53.35,
+        "place": "Ireland",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "dazhbog",
+        "name": "Dazhbog",
+        "start": 1000,
+        "end": 1500,
+        "fuzzy": true,
+        "lng": 30.52,
+        "lat": 50.45,
+        "place": "Kyiv",
+        "traditions": [
+         11
+        ]
+       },
+       {
+        "slug": "demeter",
+        "name": "Demeter",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 23.54,
+        "lat": 38.04,
+        "place": "Eleusis",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "dionysus",
+        "name": "Dionysus",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 23.32,
+        "lat": 38.32,
+        "place": "Thebes and the Greek world",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "el",
+        "name": "El",
+        "start": -1400,
+        "end": 100,
+        "fuzzy": true,
+        "lng": 35.78,
+        "lat": 35.6,
+        "place": "Ugarit",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "epona",
+        "name": "Epona",
+        "start": -100,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 4.5,
+        "lat": 47,
+        "place": "Gaul",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "freyja",
+        "name": "Freyja",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 17.64,
+        "lat": 59.86,
+        "place": "Uppsala, Sweden",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "frigg",
+        "name": "Frigg",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 17.64,
+        "lat": 59.86,
+        "place": "Uppsala",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "hades",
+        "name": "Hades",
+        "start": -800,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 23.54,
+        "lat": 38.04,
+        "place": "Eleusis and the Greek world",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "heimdall",
+        "name": "Heimdall",
+        "start": 800,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 17.64,
+        "lat": 59.86,
+        "place": "Scandinavia",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "hephaestus",
+        "name": "Hephaestus",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 25.25,
+        "lat": 39.9,
+        "place": "Lemnos",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "hera",
+        "name": "Hera",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.72,
+        "lat": 37.63,
+        "place": "Argos",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "hermes",
+        "name": "Hermes",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.72,
+        "lat": 37.64,
+        "place": "Arcadia and the Greek world",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "janus",
+        "name": "Janus",
+        "start": -600,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 12.48,
+        "lat": 41.89,
+        "place": "Rome",
+        "traditions": [
+         10
+        ]
+       },
+       {
+        "slug": "jupiter",
+        "name": "Jupiter",
+        "start": -500,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 12.48,
+        "lat": 41.89,
+        "place": "Rome",
+        "traditions": [
+         10
+        ]
+       },
+       {
+        "slug": "loki",
+        "name": "Loki",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": -21.9,
+        "lat": 64.13,
+        "place": "Scandinavia and Iceland",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "louhi",
+        "name": "Louhi",
+        "start": 1,
+        "end": 1849,
+        "fuzzy": true,
+        "lng": 29,
+        "lat": 66.5,
+        "place": "Pohjola, the far north",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "lugh",
+        "name": "Lugh",
+        "start": -400,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": -6.26,
+        "lat": 53.35,
+        "place": "Ireland and Gaul",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "mars-roman",
+        "name": "Mars",
+        "start": -700,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 12.48,
+        "lat": 41.91,
+        "place": "Rome",
+        "traditions": [
+         10
+        ]
+       },
+       {
+        "slug": "minerva",
+        "name": "Minerva",
+        "start": -500,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 12.48,
+        "lat": 41.89,
+        "place": "Rome",
+        "traditions": [
+         10
+        ]
+       },
+       {
+        "slug": "mokosh",
+        "name": "Mokosh",
+        "start": 900,
+        "end": 1500,
+        "fuzzy": true,
+        "lng": 30.52,
+        "lat": 50.45,
+        "place": "Kyiv",
+        "traditions": [
+         11
+        ]
+       },
+       {
+        "slug": "morrigan",
+        "name": "The Morrígan",
+        "start": 400,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": -8,
+        "lat": 53.75,
+        "place": "Ireland",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "mot",
+        "name": "Mot",
+        "start": -1400,
+        "end": 100,
+        "fuzzy": true,
+        "lng": 35.78,
+        "lat": 35.6,
+        "place": "Ugarit",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "njord",
+        "name": "Njörðr",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 5.7,
+        "lat": 58.9,
+        "place": "the Norwegian coast",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "nuada",
+        "name": "Nuada",
+        "aka": "Nuada Airgetlám",
+        "start": 700,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": -6.61,
+        "lat": 53.58,
+        "place": "Tara, Ireland",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "nut",
+        "name": "Nut",
+        "start": -2400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 31.29,
+        "lat": 30.13,
+        "place": "Heliopolis",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "odin",
+        "name": "Odin",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 15,
+        "lat": 60,
+        "place": "Scandinavia",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "perkunas",
+        "name": "Perkūnas",
+        "start": -500,
+        "end": 1400,
+        "fuzzy": true,
+        "lng": 25.28,
+        "lat": 54.69,
+        "place": "Lithuania",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "persephone",
+        "name": "Persephone",
+        "start": -1300,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 23.54,
+        "lat": 38.04,
+        "place": "Eleusis",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "perun",
+        "name": "Perun",
+        "start": 600,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": 30.52,
+        "lat": 50.45,
+        "place": "Kiev and the Slavic lands",
+        "traditions": [
+         11
+        ]
+       },
+       {
+        "slug": "poseidon",
+        "name": "Poseidon",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 21.7,
+        "lat": 37.04,
+        "place": "Pylos and the Greek world",
+        "traditions": [
+         7
+        ]
+       },
+       {
+        "slug": "ptah",
+        "name": "Ptah",
+        "start": -2900,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 31.25,
+        "lat": 29.85,
+        "place": "Memphis",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "saule",
+        "name": "Saulė",
+        "start": -500,
+        "end": 1400,
+        "fuzzy": true,
+        "lng": 24.11,
+        "lat": 56.95,
+        "place": "the eastern Baltic",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "sekhmet",
+        "name": "Sekhmet",
+        "start": -2000,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 31.25,
+        "lat": 29.85,
+        "place": "Memphis, Egypt",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "skadi",
+        "name": "Skaði",
+        "start": 800,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 9,
+        "lat": 62.5,
+        "place": "the Norwegian mountains",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "svarog",
+        "name": "Svarog",
+        "start": 1000,
+        "end": 1500,
+        "fuzzy": true,
+        "lng": 30.52,
+        "lat": 50.45,
+        "place": "the Slavic lands",
+        "traditions": [
+         11
+        ]
+       },
+       {
+        "slug": "tarhunna",
+        "name": "Tarḫunna",
+        "start": -1650,
+        "end": -1180,
+        "fuzzy": true,
+        "lng": 34.62,
+        "lat": 40.02,
+        "place": "Ḫattuša, Anatolia",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "the-dagda",
+        "name": "The Dagda",
+        "start": 700,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": -6.47,
+        "lat": 53.7,
+        "place": "Brú na Bóinne, Ireland",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "thor",
+        "name": "Thor",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 18.06,
+        "lat": 59.33,
+        "place": "Scandinavia",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "tinia",
+        "name": "Tinia",
+        "start": -700,
+        "end": -100,
+        "fuzzy": true,
+        "lng": 11.76,
+        "lat": 42.25,
+        "place": "Etruria",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "turan",
+        "name": "Turan",
+        "start": -700,
+        "end": -100,
+        "fuzzy": true,
+        "lng": 11.76,
+        "lat": 42.25,
+        "place": "Etruria",
+        "traditions": [
+         5
+        ]
+       },
+       {
+        "slug": "tyr",
+        "name": "Týr",
+        "start": 100,
+        "end": 1300,
+        "fuzzy": true,
+        "lng": 17.64,
+        "lat": 59.86,
+        "place": "Scandinavia",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "ukko",
+        "name": "Ukko",
+        "start": -1000,
+        "end": 1600,
+        "fuzzy": true,
+        "lng": 27,
+        "lat": 62,
+        "place": "Finland and Karelia",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "vahagn",
+        "name": "Vahagn",
+        "start": -300,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 41.35,
+        "lat": 39.15,
+        "place": "Taron, Armenia",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "vainamoinen",
+        "name": "Väinämöinen",
+        "start": 1,
+        "end": 1849,
+        "fuzzy": true,
+        "lng": 30.7,
+        "lat": 62.6,
+        "place": "Karelia",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "veles",
+        "name": "Veles",
+        "start": 600,
+        "end": 1200,
+        "fuzzy": true,
+        "lng": 30.52,
+        "lat": 50.45,
+        "place": "Slavic lands",
+        "traditions": [
+         11
+        ]
+       },
+       {
+        "slug": "venus-roman",
+        "name": "Venus",
+        "start": -300,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 12.49,
+        "lat": 41.89,
+        "place": "Rome",
+        "traditions": [
+         10
+        ]
+       },
+       {
+        "slug": "vesta",
+        "name": "Vesta",
+        "start": -700,
+        "end": 394,
+        "fuzzy": true,
+        "lng": 12.49,
+        "lat": 41.89,
+        "place": "Rome",
+        "traditions": [
+         10
+        ]
+       },
+       {
+        "slug": "yam",
+        "name": "Yam",
+        "start": -1400,
+        "end": 100,
+        "fuzzy": true,
+        "lng": 35.78,
+        "lat": 35.6,
+        "place": "Ugarit",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "zeus",
+        "name": "Zeus",
+        "start": -1400,
+        "end": 400,
+        "fuzzy": true,
+        "lng": 22.36,
+        "lat": 40.09,
+        "place": "Mount Olympus and the Greek world",
+        "traditions": [
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "philosophy",
+      "title": "Philosophy",
+      "activeOffset": 20,
+      "range": {
+       "start": -800,
+       "end": 2026
+      },
+      "traditions": [
+       {
+        "slug": "analytic",
+        "label": "Analytic Philosophy",
+        "area": "Europe"
+       },
+       {
+        "slug": "cynicism",
+        "label": "Cynicism",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "empiricism",
+        "label": "Empiricism",
+        "area": "Europe"
+       },
+       {
+        "slug": "epicureanism",
+        "label": "Epicureanism",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "existentialism",
+        "label": "Existentialism",
+        "area": "Europe"
+       },
+       {
+        "slug": "falsafa",
+        "label": "Falsafa",
+        "area": "Islamic world"
+       },
+       {
+        "slug": "german-idealism",
+        "label": "German Idealism",
+        "area": "Europe"
+       },
+       {
+        "slug": "jewish-philosophy",
+        "label": "Jewish Philosophy",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "marxism",
+        "label": "Marxism",
+        "area": "Europe"
+       },
+       {
+        "slug": "neoplatonism",
+        "label": "Neoplatonism",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "patristics",
+        "label": "Patristics",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "peripatetic",
+        "label": "Peripatetic",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "phenomenology",
+        "label": "Phenomenology",
+        "area": "Europe"
+       },
+       {
+        "slug": "platonism",
+        "label": "Platonism",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "political-theory",
+        "label": "Political Theory",
+        "area": "Europe"
+       },
+       {
+        "slug": "presocratic",
+        "label": "Presocratic",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "rationalism",
+        "label": "Rationalism",
+        "area": "Europe"
+       },
+       {
+        "slug": "scepticism",
+        "label": "Scepticism",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "scholasticism",
+        "label": "Scholasticism",
+        "area": "Latin Europe"
+       },
+       {
+        "slug": "stoicism",
+        "label": "Stoicism",
+        "area": "Mediterranean"
+       },
+       {
+        "slug": "sufism",
+        "label": "Sufism",
+        "area": "Islamic world"
+       },
+       {
+        "slug": "utilitarianism",
+        "label": "Utilitarianism",
+        "area": "Europe"
+       }
+      ],
+      "figures": [
+       {
+        "slug": "anselm",
+        "name": "Anselm of Canterbury",
+        "start": 1033,
+        "end": 1109,
+        "lng": 7.32,
+        "lat": 45.74,
+        "place": "Aosta, Kingdom of Burgundy",
+        "traditions": [
+         18
+        ]
+       },
+       {
+        "slug": "arendt",
+        "name": "Hannah Arendt",
+        "start": 1906,
+        "end": 1975,
+        "lng": 9.71,
+        "lat": 52.37,
+        "place": "Hanover, German Empire",
+        "traditions": [
+         12,
+         14
+        ]
+       },
+       {
+        "slug": "aristotle",
+        "name": "Aristotle",
+        "start": -384,
+        "end": -322,
+        "lng": 23.79,
+        "lat": 40.52,
+        "place": "Stagira, Kingdom of Macedon",
+        "traditions": [
+         11
+        ]
+       },
+       {
+        "slug": "augustine",
+        "name": "Augustine of Hippo",
+        "start": 354,
+        "end": 430,
+        "lng": 7.95,
+        "lat": 36.29,
+        "place": "Thagaste, Roman Africa",
+        "traditions": [
+         9,
+         10
+        ]
+       },
+       {
+        "slug": "beauvoir",
+        "name": "Simone de Beauvoir",
+        "start": 1908,
+        "end": 1986,
+        "lng": 2.35,
+        "lat": 48.86,
+        "place": "Paris, France",
+        "traditions": [
+         4,
+         12
+        ]
+       },
+       {
+        "slug": "boethius",
+        "name": "Boethius",
+        "start": 480,
+        "end": 525,
+        "lng": 12.48,
+        "lat": 41.89,
+        "place": "Rome, Ostrogothic Kingdom",
+        "traditions": [
+         10,
+         13
+        ]
+       },
+       {
+        "slug": "cicero",
+        "name": "Cicero",
+        "start": -106,
+        "end": -43,
+        "lng": 13.61,
+        "lat": 41.65,
+        "place": "Arpinum, Roman Republic",
+        "traditions": [
+         17,
+         19
+        ]
+       },
+       {
+        "slug": "democritus",
+        "name": "Democritus",
+        "start": -460,
+        "end": -360,
+        "fuzzy": true,
+        "lng": 24.97,
+        "lat": 40.93,
+        "place": "Abdera, Thrace",
+        "traditions": [
+         15
+        ]
+       },
+       {
+        "slug": "diogenes",
+        "name": "Diogenes of Sinope",
+        "start": -412,
+        "end": -323,
+        "fuzzy": true,
+        "lng": 35.14,
+        "lat": 42.02,
+        "place": "Sinope, Pontus",
+        "traditions": [
+         1
+        ]
+       },
+       {
+        "slug": "epictetus",
+        "name": "Epictetus",
+        "start": 50,
+        "end": 138,
+        "lng": 29.13,
+        "lat": 37.92,
+        "place": "Hierapolis, Roman Phrygia",
+        "traditions": [
+         19
+        ]
+       },
+       {
+        "slug": "epicurus",
+        "name": "Epicurus",
+        "start": -342,
+        "end": -270,
+        "lng": 26.94,
+        "lat": 37.69,
+        "place": "Samos, Ionia",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "hegel",
+        "name": "G. W. F. Hegel",
+        "aka": "Georg Wilhelm Friedrich Hegel",
+        "start": 1770,
+        "end": 1831,
+        "lng": 9.18,
+        "lat": 48.78,
+        "place": "Stuttgart, Duchy of Württemberg",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "heidegger",
+        "name": "Martin Heidegger",
+        "start": 1889,
+        "end": 1976,
+        "lng": 9.11,
+        "lat": 47.99,
+        "place": "Messkirch, German Empire",
+        "traditions": [
+         4,
+         12
+        ]
+       },
+       {
+        "slug": "heraclitus",
+        "name": "Heraclitus",
+        "start": -535,
+        "end": -470,
+        "fuzzy": true,
+        "lng": 27.35,
+        "lat": 37.94,
+        "place": "Ephesus, Ionia",
+        "traditions": [
+         15
+        ]
+       },
+       {
+        "slug": "hobbes",
+        "name": "Thomas Hobbes",
+        "start": 1588,
+        "end": 1679,
+        "lng": -2.1,
+        "lat": 51.59,
+        "place": "Westport, Kingdom of England",
+        "traditions": [
+         2,
+         14
+        ]
+       },
+       {
+        "slug": "hume",
+        "name": "David Hume",
+        "start": 1711,
+        "end": 1776,
+        "lng": -3.19,
+        "lat": 55.95,
+        "place": "Edinburgh, Kingdom of Scotland",
+        "traditions": [
+         2
+        ]
+       },
+       {
+        "slug": "hypatia",
+        "name": "Hypatia",
+        "start": 360,
+        "end": 415,
+        "lng": 29.89,
+        "lat": 31.2,
+        "place": "Alexandria, Eastern Roman Empire",
+        "traditions": [
+         9
+        ]
+       },
+       {
+        "slug": "ibn-arabi",
+        "name": "Ibn ʿArabī",
+        "start": 1165,
+        "end": 1240,
+        "lng": -1.13,
+        "lat": 37.98,
+        "place": "Murcia, al-Andalus",
+        "traditions": [
+         20
+        ]
+       },
+       {
+        "slug": "ibn-khaldun",
+        "name": "Ibn Khaldūn",
+        "start": 1332,
+        "end": 1406,
+        "lng": 10.18,
+        "lat": 36.8,
+        "place": "Tunis, Hafsid dynasty",
+        "traditions": [
+         14
+        ]
+       },
+       {
+        "slug": "ibn-rushd",
+        "name": "Ibn Rushd",
+        "aka": "Averroes",
+        "start": 1126,
+        "end": 1198,
+        "lng": -4.78,
+        "lat": 37.88,
+        "place": "Córdoba, Almohad caliphate",
+        "traditions": [
+         5,
+         11
+        ]
+       },
+       {
+        "slug": "immanuel-kant",
+        "name": "Immanuel Kant",
+        "start": 1724,
+        "end": 1804,
+        "lng": 20.51,
+        "lat": 54.71,
+        "place": "Königsberg, Prussia",
+        "traditions": [
+         6
+        ]
+       },
+       {
+        "slug": "kierkegaard",
+        "name": "Søren Kierkegaard",
+        "start": 1813,
+        "end": 1855,
+        "lng": 12.57,
+        "lat": 55.68,
+        "place": "Copenhagen, Denmark",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "leibniz",
+        "name": "Gottfried Wilhelm Leibniz",
+        "start": 1646,
+        "end": 1716,
+        "lng": 12.38,
+        "lat": 51.34,
+        "place": "Leipzig, Electorate of Saxony",
+        "traditions": [
+         16
+        ]
+       },
+       {
+        "slug": "locke",
+        "name": "John Locke",
+        "start": 1632,
+        "end": 1704,
+        "lng": -2.76,
+        "lat": 51.36,
+        "place": "Wrington, Kingdom of England",
+        "traditions": [
+         2,
+         14
+        ]
+       },
+       {
+        "slug": "lucretius",
+        "name": "Lucretius",
+        "start": -94,
+        "end": -55,
+        "fuzzy": true,
+        "lng": 14.49,
+        "lat": 40.75,
+        "place": "Roman Republic",
+        "traditions": [
+         3
+        ]
+       },
+       {
+        "slug": "maimonides",
+        "name": "Maimonides",
+        "start": 1138,
+        "end": 1204,
+        "lng": -4.78,
+        "lat": 37.89,
+        "place": "Córdoba, Almoravid al-Andalus",
+        "traditions": [
+         7,
+         11
+        ]
+       },
+       {
+        "slug": "marcus-aurelius",
+        "name": "Marcus Aurelius",
+        "start": 121,
+        "end": 180,
+        "lng": 12.48,
+        "lat": 41.89,
+        "place": "Rome, Roman Empire",
+        "traditions": [
+         19
+        ]
+       },
+       {
+        "slug": "marx",
+        "name": "Karl Marx",
+        "start": 1818,
+        "end": 1883,
+        "lng": 6.64,
+        "lat": 49.76,
+        "place": "Trier, Kingdom of Prussia",
+        "traditions": [
+         8
+        ]
+       },
+       {
+        "slug": "mill",
+        "name": "John Stuart Mill",
+        "start": 1806,
+        "end": 1873,
+        "lng": -0.1,
+        "lat": 51.54,
+        "place": "London, United Kingdom",
+        "traditions": [
+         21
+        ]
+       },
+       {
+        "slug": "nietzsche",
+        "name": "Friedrich Nietzsche",
+        "start": 1844,
+        "end": 1900,
+        "lng": 12.12,
+        "lat": 51.24,
+        "place": "Röcken, Kingdom of Prussia",
+        "traditions": [
+         4
+        ]
+       },
+       {
+        "slug": "ockham",
+        "name": "William of Ockham",
+        "start": 1285,
+        "end": 1349,
+        "lng": -0.46,
+        "lat": 51.3,
+        "place": "Ockham, Kingdom of England",
+        "traditions": [
+         18
+        ]
+       },
+       {
+        "slug": "parmenides",
+        "name": "Parmenides",
+        "start": -515,
+        "end": -470,
+        "fuzzy": true,
+        "lng": 15.15,
+        "lat": 40.16,
+        "place": "Elea, Magna Graecia",
+        "traditions": [
+         15
+        ]
+       },
+       {
+        "slug": "philo-of-alexandria",
+        "name": "Philo of Alexandria",
+        "start": -15,
+        "end": 45,
+        "lng": 29.89,
+        "lat": 31.2,
+        "place": "Alexandria, Roman Egypt",
+        "traditions": [
+         7,
+         13
+        ]
+       },
+       {
+        "slug": "plato",
+        "name": "Plato",
+        "start": -428,
+        "end": -348,
+        "lng": 23.73,
+        "lat": 37.98,
+        "place": "Athens",
+        "traditions": [
+         13
+        ]
+       },
+       {
+        "slug": "plotinus",
+        "name": "Plotinus",
+        "start": 205,
+        "end": 270,
+        "lng": 31.05,
+        "lat": 30.91,
+        "place": "Lycopolis, Roman Egypt",
+        "traditions": [
+         9,
+         13
+        ]
+       },
+       {
+        "slug": "pythagoras",
+        "name": "Pythagoras",
+        "start": -550,
+        "end": -490,
+        "fuzzy": true,
+        "lng": 26.94,
+        "lat": 37.69,
+        "place": "Samos, Ionia",
+        "traditions": [
+         15
+        ]
+       },
+       {
+        "slug": "rene-descartes",
+        "name": "René Descartes",
+        "start": 1596,
+        "end": 1650,
+        "lng": 0.71,
+        "lat": 46.97,
+        "place": "La Haye en Touraine, France",
+        "traditions": [
+         16
+        ]
+       },
+       {
+        "slug": "rousseau",
+        "name": "Jean-Jacques Rousseau",
+        "start": 1712,
+        "end": 1778,
+        "lng": 6.15,
+        "lat": 46.2,
+        "place": "Geneva, Swiss Confederacy",
+        "traditions": [
+         14
+        ]
+       },
+       {
+        "slug": "seneca",
+        "name": "Seneca the Younger",
+        "start": -4,
+        "end": 65,
+        "lng": -4.78,
+        "lat": 37.88,
+        "place": "Corduba, Hispania Baetica",
+        "traditions": [
+         19
+        ]
+       },
+       {
+        "slug": "sextus-empiricus",
+        "name": "Sextus Empiricus",
+        "start": 200,
+        "end": 300,
+        "fuzzy": true,
+        "lng": 29.89,
+        "lat": 31.2,
+        "place": "Roman Empire",
+        "traditions": [
+         17
+        ]
+       },
+       {
+        "slug": "socrates",
+        "name": "Socrates",
+        "start": -470,
+        "end": -399,
+        "lng": 23.73,
+        "lat": 37.98,
+        "place": "Athens",
+        "traditions": [
+         13
+        ]
+       },
+       {
+        "slug": "spinoza",
+        "name": "Baruch Spinoza",
+        "start": 1632,
+        "end": 1677,
+        "lng": 4.88,
+        "lat": 52.37,
+        "place": "Amsterdam, Dutch Republic",
+        "traditions": [
+         7,
+         16
+        ]
+       },
+       {
+        "slug": "thomas-aquinas",
+        "name": "Thomas Aquinas",
+        "start": 1225,
+        "end": 1274,
+        "lng": 13.67,
+        "lat": 41.55,
+        "place": "Roccasecca, Kingdom of Sicily",
+        "traditions": [
+         11,
+         18
+        ]
+       },
+       {
+        "slug": "wittgenstein",
+        "name": "Ludwig Wittgenstein",
+        "start": 1889,
+        "end": 1951,
+        "lng": 16.29,
+        "lat": 48.24,
+        "place": "Vienna, Austria-Hungary",
+        "traditions": [
+         0
+        ]
+       },
+       {
+        "slug": "zeno-of-citium",
+        "name": "Zeno of Citium",
+        "start": -334,
+        "end": -263,
+        "lng": 33.63,
+        "lat": 34.92,
+        "place": "Citium, Cyprus",
+        "traditions": [
+         19
+        ]
+       }
+      ]
+     }
+    ],
+    "tours": [
+     {
+      "slug": "throne-or-chains",
+      "title": "On the Throne or in Chains",
+      "subtitle": "Whether you can be free when your life is not your own",
+      "stops": 9
+     }
+    ],
+    "layers": [
+     {
+      "slug": "alphabets",
+      "extent": [
+       12.4,
+       29.5,
+       42.5,
+       41.9
+      ]
+     },
+     {
+      "slug": "atlantic-passage",
+      "extent": [
+       -25,
+       29.5,
+       -17.4,
+       32.78
+      ]
+     },
+     {
+      "slug": "gold-road",
+      "extent": [
+       -5,
+       29.5,
+       13.19,
+       34.03
+      ]
+     },
+     {
+      "slug": "incense-route",
+      "extent": [
+       34.47,
+       29.5,
+       42.5,
+       31.5
+      ]
+     },
+     {
+      "slug": "silk-road",
+      "extent": [
+       28.9,
+       33.3,
+       42.5,
+       42.9
+      ]
+     },
+     {
+      "slug": "spice-route",
+      "extent": [
+       32.5,
+       29.5,
+       42.5,
+       29.9
+      ]
+     },
+     {
+      "slug": "varangian-route",
+      "extent": [
+       17.54,
+       41.01,
+       32.3,
+       59.99
+      ]
+     }
+    ]
+   },
+   "portraits": [
+    {
+     "pack": "creatures",
+     "slug": "bennu",
+     "name": "Bennu",
+     "start": -2000,
+     "end": 400,
+     "lng": 31.3,
+     "lat": 30.13,
+     "src": "/images/creatures/bennu.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "centaur",
+     "name": "Centaur",
+     "start": -1400,
+     "end": 400,
+     "lng": 23.03,
+     "lat": 39.42,
+     "src": "/images/creatures/centaur.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "cerberus",
+     "name": "Cerberus",
+     "start": -1400,
+     "end": 400,
+     "lng": 22.5,
+     "lat": 36.72,
+     "src": "/images/creatures/cerberus.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "chimera",
+     "name": "Chimera",
+     "start": -1400,
+     "end": 400,
+     "lng": 30.47,
+     "lat": 36.53,
+     "src": "/images/creatures/chimera.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "hydra",
+     "name": "Lernaean Hydra",
+     "start": -1400,
+     "end": 400,
+     "lng": 22.72,
+     "lat": 37.55,
+     "src": "/images/creatures/hydra.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "pegasus",
+     "name": "Pegasus",
+     "start": -1400,
+     "end": 400,
+     "lng": 22.88,
+     "lat": 37.9,
+     "src": "/images/creatures/pegasus.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "mermaid",
+     "name": "Mermaid",
+     "start": -1000,
+     "end": 2026,
+     "lng": 37.95,
+     "lat": 36.53,
+     "src": "/images/creatures/mermaid.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "scylla",
+     "name": "Scylla",
+     "start": -800,
+     "end": 400,
+     "lng": 15.63,
+     "lat": 38.23,
+     "src": "/images/creatures/scylla.jpg",
+     "position": "62% 25%"
+    },
+    {
+     "pack": "creatures",
+     "slug": "harpy",
+     "name": "Harpy",
+     "start": -700,
+     "end": 400,
+     "lng": 20.7,
+     "lat": 37.5,
+     "src": "/images/creatures/harpy.jpg",
+     "position": "79% 19%"
+    },
+    {
+     "pack": "creatures",
+     "slug": "satyr",
+     "name": "Satyr",
+     "start": -700,
+     "end": 400,
+     "lng": 22.3,
+     "lat": 37.6,
+     "src": "/images/creatures/satyr.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "typhon",
+     "name": "Typhon",
+     "start": -700,
+     "end": 400,
+     "lng": 15,
+     "lat": 37.75,
+     "src": "/images/creatures/typhon.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "werewolf",
+     "name": "Werewolf",
+     "start": -400,
+     "end": 2026,
+     "lng": 10,
+     "lat": 48,
+     "src": "/images/creatures/werewolf.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "basilisk",
+     "name": "Basilisk",
+     "start": 77,
+     "end": 1700,
+     "lng": 21.86,
+     "lat": 32.82,
+     "src": "/images/creatures/basilisk.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "jormungandr",
+     "name": "Jörmungandr",
+     "start": 100,
+     "end": 1300,
+     "lng": 5,
+     "lat": 60,
+     "src": "/images/creatures/jormungandr.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "baba-yaga",
+     "name": "Baba Yaga",
+     "start": 1000,
+     "end": 2026,
+     "lng": 37.62,
+     "lat": 55.75,
+     "src": "/images/creatures/baba-yaga.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "troll",
+     "name": "Troll",
+     "start": 1000,
+     "end": 2026,
+     "lng": 10,
+     "lat": 61,
+     "src": "/images/creatures/troll.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "vampire",
+     "name": "Vampire",
+     "start": 1000,
+     "end": 2026,
+     "lng": 26.1,
+     "lat": 44.43,
+     "src": "/images/creatures/vampire.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "golem",
+     "name": "Golem",
+     "start": 1200,
+     "end": 2026,
+     "lng": 14.42,
+     "lat": 50.09,
+     "src": "/images/creatures/golem.jpg",
+     "position": "50% 29%"
+    },
+    {
+     "pack": "creatures",
+     "slug": "kraken",
+     "name": "Kraken",
+     "start": 1200,
+     "end": 1900,
+     "lng": 0,
+     "lat": 64,
+     "src": "/images/creatures/kraken.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "banshee",
+     "name": "Banshee",
+     "start": 1300,
+     "end": 2026,
+     "lng": -6.26,
+     "lat": 53.35,
+     "src": "/images/creatures/banshee.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "dullahan",
+     "name": "Dullahan",
+     "start": 1400,
+     "end": 2026,
+     "lng": -7.5,
+     "lat": 53.5,
+     "src": "/images/creatures/dullahan.jpg"
+    },
+    {
+     "pack": "creatures",
+     "slug": "kelpie",
+     "name": "Kelpie",
+     "start": 1700,
+     "end": 2026,
+     "lng": -4.18,
+     "lat": 56.82,
+     "src": "/images/creatures/kelpie.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "ptah",
+     "name": "Ptah",
+     "start": -2900,
+     "end": 400,
+     "lng": 31.25,
+     "lat": 29.85,
+     "src": "/images/mythology/ptah.jpg",
+     "position": "50% 15%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "baal",
+     "name": "Baal",
+     "start": -1800,
+     "end": -200,
+     "lng": 35.78,
+     "lat": 35.6,
+     "src": "/images/mythology/baal.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "anat",
+     "name": "Anat",
+     "start": -1400,
+     "end": 100,
+     "lng": 35.782,
+     "lat": 35.602,
+     "src": "/images/mythology/anat.jpg",
+     "position": "72% 24%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "artemis",
+     "name": "Artemis",
+     "start": -1400,
+     "end": 400,
+     "lng": 27.364,
+     "lat": 37.949,
+     "src": "/images/mythology/artemis.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "athena",
+     "name": "Athena",
+     "start": -1400,
+     "end": 400,
+     "lng": 23.73,
+     "lat": 37.97,
+     "src": "/images/mythology/athena.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "demeter",
+     "name": "Demeter",
+     "start": -1400,
+     "end": 400,
+     "lng": 23.538,
+     "lat": 38.043,
+     "src": "/images/mythology/demeter.jpg",
+     "position": "52% 34%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "el",
+     "name": "El",
+     "start": -1400,
+     "end": 100,
+     "lng": 35.782,
+     "lat": 35.602,
+     "src": "/images/mythology/el.jpg",
+     "position": "50% 20%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "hephaestus",
+     "name": "Hephaestus",
+     "start": -1400,
+     "end": 400,
+     "lng": 25.25,
+     "lat": 39.9,
+     "src": "/images/mythology/hephaestus.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "hera",
+     "name": "Hera",
+     "start": -1400,
+     "end": 400,
+     "lng": 22.72,
+     "lat": 37.63,
+     "src": "/images/mythology/hera.jpg",
+     "position": "54% 38%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "persephone",
+     "name": "Persephone",
+     "start": -1300,
+     "end": 400,
+     "lng": 23.538,
+     "lat": 38.043,
+     "src": "/images/mythology/persephone.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "ukko",
+     "name": "Ukko",
+     "start": -1000,
+     "end": 1600,
+     "lng": 27,
+     "lat": 62,
+     "src": "/images/mythology/ukko.jpg",
+     "position": "50% 10%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "ares",
+     "name": "Ares",
+     "start": -800,
+     "end": 400,
+     "lng": 24.89,
+     "lat": 41.11,
+     "src": "/images/mythology/ares.jpg",
+     "position": "56% 12%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "hades",
+     "name": "Hades",
+     "start": -800,
+     "end": 400,
+     "lng": 23.54,
+     "lat": 38.04,
+     "src": "/images/mythology/hades.jpg",
+     "position": "49% 10%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "turan",
+     "name": "Turan",
+     "start": -700,
+     "end": -100,
+     "lng": 11.757,
+     "lat": 42.253,
+     "src": "/images/mythology/turan.jpg",
+     "position": "57% 49%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "vesta",
+     "name": "Vesta",
+     "start": -700,
+     "end": 394,
+     "lng": 12.486,
+     "lat": 41.891,
+     "src": "/images/mythology/vesta.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "janus",
+     "name": "Janus",
+     "start": -600,
+     "end": 400,
+     "lng": 12.485,
+     "lat": 41.893,
+     "src": "/images/mythology/janus.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "perkunas",
+     "name": "Perkūnas",
+     "start": -500,
+     "end": 1400,
+     "lng": 25.28,
+     "lat": 54.687,
+     "src": "/images/mythology/perkunas.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "saule",
+     "name": "Saulė",
+     "start": -500,
+     "end": 1400,
+     "lng": 24.11,
+     "lat": 56.95,
+     "src": "/images/mythology/saule.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "cernunnos",
+     "name": "Cernunnos",
+     "start": -400,
+     "end": 400,
+     "lng": 2.35,
+     "lat": 48.86,
+     "src": "/images/mythology/cernunnos.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "lugh",
+     "name": "Lugh",
+     "start": -400,
+     "end": 1200,
+     "lng": -6.26,
+     "lat": 53.35,
+     "src": "/images/mythology/lugh.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "venus-roman",
+     "name": "Venus",
+     "start": -300,
+     "end": 400,
+     "lng": 12.487,
+     "lat": 41.892,
+     "src": "/images/mythology/venus-roman.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "epona",
+     "name": "Epona",
+     "start": -100,
+     "end": 400,
+     "lng": 4.5,
+     "lat": 47,
+     "src": "/images/mythology/epona.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "louhi",
+     "name": "Louhi",
+     "start": 1,
+     "end": 1849,
+     "lng": 29,
+     "lat": 66.5,
+     "src": "/images/mythology/louhi.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "vainamoinen",
+     "name": "Väinämöinen",
+     "start": 1,
+     "end": 1849,
+     "lng": 30.7,
+     "lat": 62.6,
+     "src": "/images/mythology/vainamoinen.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "freyja",
+     "name": "Freyja",
+     "start": 100,
+     "end": 1300,
+     "lng": 17.64,
+     "lat": 59.86,
+     "src": "/images/mythology/freyja.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "frigg",
+     "name": "Frigg",
+     "start": 100,
+     "end": 1300,
+     "lng": 17.638,
+     "lat": 59.858,
+     "src": "/images/mythology/frigg.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "loki",
+     "name": "Loki",
+     "start": 100,
+     "end": 1300,
+     "lng": -21.9,
+     "lat": 64.13,
+     "src": "/images/mythology/loki.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "njord",
+     "name": "Njörðr",
+     "start": 100,
+     "end": 1300,
+     "lng": 5.7,
+     "lat": 58.9,
+     "src": "/images/mythology/njord.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "odin",
+     "name": "Odin",
+     "start": 100,
+     "end": 1300,
+     "lng": 15,
+     "lat": 60,
+     "src": "/images/mythology/odin.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "thor",
+     "name": "Thor",
+     "start": 100,
+     "end": 1300,
+     "lng": 18.06,
+     "lat": 59.33,
+     "src": "/images/mythology/thor.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "tyr",
+     "name": "Týr",
+     "start": 100,
+     "end": 1300,
+     "lng": 17.638,
+     "lat": 59.858,
+     "src": "/images/mythology/tyr.jpg",
+     "position": "53% 12%"
+    },
+    {
+     "pack": "mythology",
+     "slug": "morrigan",
+     "name": "The Morrígan",
+     "start": 400,
+     "end": 1200,
+     "lng": -8,
+     "lat": 53.75,
+     "src": "/images/mythology/morrigan.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "baldr",
+     "name": "Baldr",
+     "start": 500,
+     "end": 1300,
+     "lng": 17.638,
+     "lat": 59.858,
+     "src": "/images/mythology/baldr.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "heimdall",
+     "name": "Heimdall",
+     "start": 800,
+     "end": 1300,
+     "lng": 17.638,
+     "lat": 59.858,
+     "src": "/images/mythology/heimdall.jpg"
+    },
+    {
+     "pack": "mythology",
+     "slug": "skadi",
+     "name": "Skaði",
+     "start": 800,
+     "end": 1300,
+     "lng": 9,
+     "lat": 62.5,
+     "src": "/images/mythology/skadi.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "socrates",
+     "name": "Socrates",
+     "start": -470,
+     "end": -399,
+     "lng": 23.73,
+     "lat": 37.98,
+     "src": "/images/philosophy/socrates.jpg",
+     "position": "43% 38%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "aristotle",
+     "name": "Aristotle",
+     "start": -384,
+     "end": -322,
+     "lng": 23.79,
+     "lat": 40.52,
+     "src": "/images/philosophy/aristotle.jpg",
+     "position": "53% 37%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "epicurus",
+     "name": "Epicurus",
+     "start": -342,
+     "end": -270,
+     "lng": 26.938,
+     "lat": 37.691,
+     "src": "/images/philosophy/epicurus.jpg",
+     "position": "50% 45%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "lucretius",
+     "name": "Lucretius",
+     "start": -94,
+     "end": -55,
+     "lng": 14.49,
+     "lat": 40.751,
+     "src": "/images/philosophy/lucretius.jpg",
+     "position": "56% 35%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "philo-of-alexandria",
+     "name": "Philo of Alexandria",
+     "start": -15,
+     "end": 45,
+     "lng": 29.892,
+     "lat": 31.198,
+     "src": "/images/philosophy/philo-of-alexandria.jpg",
+     "position": "49% 25%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "epictetus",
+     "name": "Epictetus",
+     "start": 50,
+     "end": 138,
+     "lng": 29.126,
+     "lat": 37.925,
+     "src": "/images/philosophy/epictetus.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "sextus-empiricus",
+     "name": "Sextus Empiricus",
+     "start": 200,
+     "end": 300,
+     "lng": 29.892,
+     "lat": 31.198,
+     "src": "/images/philosophy/sextus-empiricus.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "augustine",
+     "name": "Augustine of Hippo",
+     "start": 354,
+     "end": 430,
+     "lng": 7.951,
+     "lat": 36.286,
+     "src": "/images/philosophy/augustine.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "hypatia",
+     "name": "Hypatia",
+     "start": 360,
+     "end": 415,
+     "lng": 29.892,
+     "lat": 31.198,
+     "src": "/images/philosophy/hypatia.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "boethius",
+     "name": "Boethius",
+     "start": 480,
+     "end": 525,
+     "lng": 12.483,
+     "lat": 41.893,
+     "src": "/images/philosophy/boethius.jpg",
+     "position": "70% 36%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "anselm",
+     "name": "Anselm of Canterbury",
+     "start": 1033,
+     "end": 1109,
+     "lng": 7.321,
+     "lat": 45.737,
+     "src": "/images/philosophy/anselm.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "maimonides",
+     "name": "Maimonides",
+     "start": 1138,
+     "end": 1204,
+     "lng": -4.78,
+     "lat": 37.89,
+     "src": "/images/philosophy/maimonides.jpg",
+     "position": "41% 37%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "ibn-arabi",
+     "name": "Ibn ʿArabī",
+     "start": 1165,
+     "end": 1240,
+     "lng": -1.13,
+     "lat": 37.983,
+     "src": "/images/philosophy/ibn-arabi.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "thomas-aquinas",
+     "name": "Thomas Aquinas",
+     "start": 1225,
+     "end": 1274,
+     "lng": 13.67,
+     "lat": 41.55,
+     "src": "/images/philosophy/thomas-aquinas.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "hobbes",
+     "name": "Thomas Hobbes",
+     "start": 1588,
+     "end": 1679,
+     "lng": -2.101,
+     "lat": 51.585,
+     "src": "/images/philosophy/hobbes.jpg",
+     "position": "57% 46%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "rene-descartes",
+     "name": "René Descartes",
+     "start": 1596,
+     "end": 1650,
+     "lng": 0.71,
+     "lat": 46.97,
+     "src": "/images/philosophy/rene-descartes.jpg",
+     "position": "53% 29%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "locke",
+     "name": "John Locke",
+     "start": 1632,
+     "end": 1704,
+     "lng": -2.761,
+     "lat": 51.362,
+     "src": "/images/philosophy/locke.jpg",
+     "position": "52% 30%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "spinoza",
+     "name": "Baruch Spinoza",
+     "start": 1632,
+     "end": 1677,
+     "lng": 4.883,
+     "lat": 52.367,
+     "src": "/images/philosophy/spinoza.jpg",
+     "position": "46% 27%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "leibniz",
+     "name": "Gottfried Wilhelm Leibniz",
+     "start": 1646,
+     "end": 1716,
+     "lng": 12.375,
+     "lat": 51.341,
+     "src": "/images/philosophy/leibniz.jpg",
+     "position": "53% 30%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "hume",
+     "name": "David Hume",
+     "start": 1711,
+     "end": 1776,
+     "lng": -3.189,
+     "lat": 55.953,
+     "src": "/images/philosophy/hume.jpg",
+     "position": "50% 32%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "rousseau",
+     "name": "Jean-Jacques Rousseau",
+     "start": 1712,
+     "end": 1778,
+     "lng": 6.15,
+     "lat": 46.2,
+     "src": "/images/philosophy/rousseau.jpg",
+     "position": "53% 35%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "immanuel-kant",
+     "name": "Immanuel Kant",
+     "start": 1724,
+     "end": 1804,
+     "lng": 20.51,
+     "lat": 54.71,
+     "src": "/images/philosophy/immanuel-kant.jpg",
+     "position": "43% 25%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "hegel",
+     "name": "G. W. F. Hegel",
+     "start": 1770,
+     "end": 1831,
+     "lng": 9.18,
+     "lat": 48.778,
+     "src": "/images/philosophy/hegel.jpg",
+     "position": "48% 49%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "mill",
+     "name": "John Stuart Mill",
+     "start": 1806,
+     "end": 1873,
+     "lng": -0.102,
+     "lat": 51.542,
+     "src": "/images/philosophy/mill.jpg",
+     "position": "44% 28%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "kierkegaard",
+     "name": "Søren Kierkegaard",
+     "start": 1813,
+     "end": 1855,
+     "lng": 12.569,
+     "lat": 55.676,
+     "src": "/images/philosophy/kierkegaard.jpg",
+     "position": "54% 44%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "marx",
+     "name": "Karl Marx",
+     "start": 1818,
+     "end": 1883,
+     "lng": 6.639,
+     "lat": 49.756,
+     "src": "/images/philosophy/marx.jpg",
+     "position": "57% 29%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "nietzsche",
+     "name": "Friedrich Nietzsche",
+     "start": 1844,
+     "end": 1900,
+     "lng": 12.116,
+     "lat": 51.241,
+     "src": "/images/philosophy/nietzsche.jpg",
+     "position": "58% 41%"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "wittgenstein",
+     "name": "Ludwig Wittgenstein",
+     "start": 1889,
+     "end": 1951,
+     "lng": 16.286,
+     "lat": 48.238,
+     "src": "/images/philosophy/wittgenstein.jpg"
+    },
+    {
+     "pack": "philosophy",
+     "slug": "arendt",
+     "name": "Hannah Arendt",
+     "start": 1906,
+     "end": 1975,
+     "lng": 9.715,
+     "lat": 52.367,
+     "src": "/images/philosophy/arendt.jpg",
+     "position": "62% 44%"
+    }
+   ]
+  },
   "india": {
    "title": "India",
    "artifactUrl": "{artifacts}/regions/india/c87438c642444afb.json",
@@ -8693,6 +11846,141 @@
      "entityId": "nishida-kitaro",
      "layers": [],
      "stops": 8
+    }
+   ]
+  },
+  "throne-or-chains": {
+   "region": "europe",
+   "title": "On the Throne or in Chains",
+   "subtitle": "Whether you can be free when your life is not your own",
+   "description": "The Stoics said that freedom is a state of mind, and that nobody can take it from you. A slave taught it and an emperor wrote it down in his notebook. This follows the claim around the Mediterranean and then north, through the people who found a hole in it, to someone who had lost her country and thought it was the wrong kind of freedom altogether.",
+   "artifactUrl": "{artifacts}/tours/throne-or-chains/271027e9108f0d14.json",
+   "stops": [
+    {
+     "pack": "philosophy",
+     "year": -300,
+     "camera": {
+      "zoom": 5,
+      "center": [
+       30.5,
+       36
+      ]
+     },
+     "entityId": "zeno-of-citium",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 110,
+     "camera": {
+      "zoom": 5.2,
+      "center": [
+       28.6,
+       38.2
+      ]
+     },
+     "entityId": "epictetus",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 170,
+     "camera": {
+      "zoom": 5,
+      "center": [
+       12.5,
+       42.4
+      ]
+     },
+     "entityId": "marcus-aurelius",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 400,
+     "camera": {
+      "zoom": 5.2,
+      "center": [
+       8.6,
+       37.2
+      ]
+     },
+     "entityId": "augustine",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 524,
+     "camera": {
+      "zoom": 5,
+      "center": [
+       12,
+       43
+      ]
+     },
+     "entityId": "boethius",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 1651,
+     "camera": {
+      "zoom": 5.2,
+      "center": [
+       -1.4,
+       51.9
+      ]
+     },
+     "entityId": "hobbes",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 1674,
+     "camera": {
+      "zoom": 5.2,
+      "center": [
+       5.4,
+       52
+      ]
+     },
+     "entityId": "spinoza",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 1807,
+     "camera": {
+      "zoom": 5.2,
+      "center": [
+       9.8,
+       49.6
+      ]
+     },
+     "entityId": "hegel",
+     "layers": [],
+     "stops": 9
+    },
+    {
+     "pack": "philosophy",
+     "year": 1961,
+     "camera": {
+      "zoom": 5.2,
+      "center": [
+       10.2,
+       51.8
+      ]
+     },
+     "entityId": "arendt",
+     "layers": [],
+     "stops": 9
     }
    ]
   },
@@ -17177,6 +20465,150 @@
     "zera-yacob",
     "zhu-xi",
     "zhuangzi"
+   ]
+  },
+  "europe": {
+   "creatures": [
+    "baba-yaga",
+    "banshee",
+    "basilisk",
+    "bennu",
+    "centaur",
+    "cerberus",
+    "chimera",
+    "cyclops",
+    "dullahan",
+    "fenrir",
+    "golem",
+    "harpy",
+    "hydra",
+    "jormungandr",
+    "kelpie",
+    "kraken",
+    "medusa",
+    "mermaid",
+    "minotaur",
+    "pegasus",
+    "satyr",
+    "scylla",
+    "sphinx",
+    "troll",
+    "typhon",
+    "vampire",
+    "werewolf"
+   ],
+   "mythology": [
+    "anahit",
+    "anat",
+    "aphrodite",
+    "apollo",
+    "ares",
+    "arinniti",
+    "artemis",
+    "asherah",
+    "athena",
+    "baal",
+    "baldr",
+    "bastet",
+    "brigid",
+    "cernunnos",
+    "danu",
+    "dazhbog",
+    "demeter",
+    "dionysus",
+    "el",
+    "epona",
+    "freyja",
+    "frigg",
+    "hades",
+    "heimdall",
+    "hephaestus",
+    "hera",
+    "hermes",
+    "janus",
+    "jupiter",
+    "loki",
+    "louhi",
+    "lugh",
+    "mars-roman",
+    "minerva",
+    "mokosh",
+    "morrigan",
+    "mot",
+    "njord",
+    "nuada",
+    "nut",
+    "odin",
+    "perkunas",
+    "persephone",
+    "perun",
+    "poseidon",
+    "ptah",
+    "saule",
+    "sekhmet",
+    "skadi",
+    "svarog",
+    "tarhunna",
+    "the-dagda",
+    "thor",
+    "tinia",
+    "turan",
+    "tyr",
+    "ukko",
+    "vahagn",
+    "vainamoinen",
+    "veles",
+    "venus-roman",
+    "vesta",
+    "yam",
+    "zeus"
+   ],
+   "philosophy": [
+    "anselm",
+    "arendt",
+    "aristotle",
+    "augustine",
+    "beauvoir",
+    "boethius",
+    "cicero",
+    "democritus",
+    "diogenes",
+    "epictetus",
+    "epicurus",
+    "hegel",
+    "heidegger",
+    "heraclitus",
+    "hobbes",
+    "hume",
+    "hypatia",
+    "ibn-arabi",
+    "ibn-khaldun",
+    "ibn-rushd",
+    "immanuel-kant",
+    "kierkegaard",
+    "leibniz",
+    "locke",
+    "lucretius",
+    "maimonides",
+    "marcus-aurelius",
+    "marx",
+    "mill",
+    "nietzsche",
+    "ockham",
+    "parmenides",
+    "philo-of-alexandria",
+    "plato",
+    "plotinus",
+    "pythagoras",
+    "rene-descartes",
+    "rousseau",
+    "seneca",
+    "sextus-empiricus",
+    "socrates",
+    "spinoza",
+    "thomas-aquinas",
+    "wittgenstein",
+    "zeno-of-citium"
    ]
   },
   "india": {

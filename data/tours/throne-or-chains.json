@@ -1,0 +1,154 @@
+{
+  "id": "throne-or-chains",
+  "regionSlug": "europe",
+  "title": "On the Throne or in Chains",
+  "subtitle": "Whether you can be free when your life is not your own",
+  "description": "The Stoics said that freedom is a state of mind, and that nobody can take it from you. A slave taught it and an emperor wrote it down in his notebook. This follows the claim around the Mediterranean and then north, through the people who found a hole in it, to someone who had lost her country and thought it was the wrong kind of freedom altogether.",
+  "estimatedMinutes": 7,
+  "stops": [
+    {
+      "pack": "philosophy",
+      "year": -300,
+      "entityId": "zeno-of-citium",
+      "camera": {
+        "center": [
+          30.5,
+          36.0
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Only the Wise Are Free",
+      "locationLabel": "Citium, Cyprus",
+      "narration": "The story goes that Zeno was shipping purple dye from Phoenicia when he was wrecked near Athens, and that he took up philosophy at a bookseller's stall. He taught in a painted colonnade, a stoa, which is how the school got its name. Its claim sounds like a riddle: only the wise are free, and everyone else is a slave. Freedom, in other words, has nothing to do with who owns you. It is a condition of the mind, and most citizens do not have it."
+    },
+    {
+      "pack": "philosophy",
+      "year": 110,
+      "entityId": "epictetus",
+      "camera": {
+        "center": [
+          28.6,
+          38.2
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "Said by Someone Who Had Been Owned",
+      "locationLabel": "Hierapolis, Roman Phrygia",
+      "narration": "Epictetus was born here and belonged, in Rome, to one of Nero's officials. He walked with a limp that some blamed on his master. Once freed he was banished along with the other philosophers, and he opened a school on the far side of Greece. You may chain my leg, he has a man tell a tyrant, but my will not even Zeus can overpower. From a senator that might be a pose. He is describing the one thing nobody had managed to take from him."
+    },
+    {
+      "pack": "philosophy",
+      "year": 170,
+      "entityId": "marcus-aurelius",
+      "camera": {
+        "center": [
+          12.5,
+          42.4
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "The Same Book, Read by an Emperor",
+      "locationLabel": "Rome",
+      "narration": "As a young man Marcus Aurelius is lent a copy of Epictetus by his teacher Rusticus, and he is still grateful decades later. By now there is plague in the empire and war on the Danube, and he writes notes to himself in Greek. A mind free from passion is a citadel, he says, and nobody has a safer place to retreat to. So the slave's advice suits the emperor as well. It does not lead him to ask why there should be slaves."
+    },
+    {
+      "pack": "philosophy",
+      "year": 400,
+      "entityId": "augustine",
+      "camera": {
+        "center": [
+          8.6,
+          37.2
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "The Traitor Inside the Walls",
+      "locationLabel": "Thagaste, Roman Africa",
+      "narration": "A citadel is only safe if the garrison obeys. Augustine, a bishop on the African coast, looks back on the years he spent wanting to change his life and not changing it. The mind orders the hand to move, and it moves. The mind orders itself to will something, and it is refused, by itself. If the will can be split like that, going inward is no escape, because the trouble comes in with you. Nobody gets free alone, he concludes. It takes the grace of God."
+    },
+    {
+      "pack": "philosophy",
+      "year": 524,
+      "entityId": "boethius",
+      "camera": {
+        "center": [
+          12.0,
+          43.0
+        ],
+        "zoom": 5
+      },
+      "layers": [],
+      "title": "Written Under Sentence",
+      "locationLabel": "Rome, Ostrogothic Kingdom",
+      "narration": "Boethius has held one of the highest offices under a Gothic king. Now he is accused of treason and waiting to die, and he writes a book in which Philosophy comes to visit him and argues that nothing he has lost was ever really his. Then he asks her something harder. If God already knows what I will do, was I ever free to do otherwise? God does not look ahead, she says. He sees all of time at once, and being seen does not force your hand. He is put to death all the same."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1651,
+      "entityId": "hobbes",
+      "camera": {
+        "center": [
+          -1.4,
+          51.9
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "Water Between Its Banks",
+      "locationLabel": "Westport, Wiltshire",
+      "narration": "Hobbes writes Leviathan in Paris, having left England before its civil war, and he has no patience with any of this. Liberty is the absence of outside obstacles to motion, he says, and the word fits a river as well as a person. Water is free where nothing dams it. So a man in chains is not free, whatever he tells himself. But a man who obeys because he is afraid is free, since nothing physically stopped him. That second half is very convenient for whoever is giving the orders."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1674,
+      "entityId": "spinoza",
+      "camera": {
+        "center": [
+          5.4,
+          52.0
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "The Stone That Thinks It Chose to Fly",
+      "locationLabel": "Amsterdam, Dutch Republic",
+      "narration": "Imagine a stone that became conscious after it was thrown, Spinoza writes in a letter of 1674. It would believe it was moving because it wanted to. People are like that: they know what they want, and not what made them want it. The Stoics were wrong, he says, to think the will has absolute command of the emotions. But he keeps some of their hope. Understand what is moving you, and it has less of a hold. For Spinoza that is what being free amounts to."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1807,
+      "entityId": "hegel",
+      "camera": {
+        "center": [
+          9.8,
+          49.6
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "On the Throne or in Chains",
+      "locationLabel": "Stuttgart, Kingdom of Württemberg",
+      "narration": "Hegel is finishing his first great book in Jena when Napoleon's army takes the town. A few pages of it are about the Stoics. Their aim, he says, is to be free on the throne or in chains, and it is hard not to think of Marcus Aurelius and Epictetus, though he names neither. That is his objection, too. A freedom that is the same in both places has nothing to say about the difference. It is the idea of freedom and not the living thing, and he thinks it suited an age of general fear and bondage."
+    },
+    {
+      "pack": "philosophy",
+      "year": 1961,
+      "entityId": "arendt",
+      "camera": {
+        "center": [
+          10.2,
+          51.8
+        ],
+        "zoom": 5.2
+      },
+      "layers": [],
+      "title": "Out of the Citadel",
+      "locationLabel": "Hanover, where she was born",
+      "narration": "Arendt fled Germany in 1933, was interned in France, and spent years as a citizen of nowhere. In an essay she publishes in 1961 she goes back to Epictetus and turns his story around. He looked for freedom inside himself, she argues, because the world had given him nowhere to use it. The inner kind is borrowed from the other kind, which exists only out in the open, among people who can speak and act together. On her account the citadel was never freedom. It was a place to go when there was none."
+    }
+  ]
+}

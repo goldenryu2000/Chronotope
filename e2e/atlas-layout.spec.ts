@@ -401,7 +401,7 @@ test('a cluster click parts figures a little apart, and each one shows its name'
   await expect(satyr.locator('.pin__label')).toHaveCSS('opacity', '1')
 
   // Every name on screen is shown, and no two lie over each other.
-  const names = await page.locator('.pin__label, .cluster__label').evaluateAll((labels) =>
+  const shown = () => page.locator('.pin__label, .cluster__label').evaluateAll((labels) =>
     labels
       .filter((label) => getComputedStyle(label).opacity === '1')
       .map((label) => {
@@ -410,7 +410,10 @@ test('a cluster click parts figures a little apart, and each one shows its name'
       })
       .filter((r) => r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight),
   )
-  expect(names.map((n) => n.text)).toEqual(expect.arrayContaining(['Satyr', 'Lernaean Hydra', 'Pegasus']))
+  // Names fade when the map redraws, so wait for them to be fully shown.
+  await expect.poll(async () => (await shown()).map((n) => n.text))
+    .toEqual(expect.arrayContaining(['Satyr', 'Lernaean Hydra', 'Pegasus']))
+  const names = await shown()
   for (let i = 0; i < names.length; i += 1) {
     for (let j = i + 1; j < names.length; j += 1) {
       expect(overlaps(names[i], names[j]), `${names[i].text} over ${names[j].text}`).toBe(false)
