@@ -48,10 +48,10 @@
     },
     {
       "id": "after-alexander",
-      "label": "After Alexander",
+      "label": "Caravan Cities",
       "start": -330,
       "end": 224,
-      "weight": 52,
+      "weight": 62,
       "blurb": "Alexander’s army burns Persepolis in 330 BCE, and for centuries Greek is spoken in cities as far off as Afghanistan. The Parthians win Iran and Iraq and bring Rome to a halt near the Euphrates. Rome destroys Carthage in 146 BCE and the Temple in Jerusalem in 70 CE. Between the two powers the caravan cities grow rich: Petra, Palmyra, Hatra."
     },
     {
@@ -91,7 +91,7 @@
       "label": "The Crusades",
       "start": 1095,
       "end": 1219,
-      "weight": 52,
+      "weight": 74,
       "blurb": "Crusaders take Jerusalem in 1099 and kill most of the Muslims and Jews inside. Saladin takes it back in 1187; people who can pay a ransom leave, and thousands who cannot are enslaved. In the west the Almohads make many Jews and Christians convert or go. Trade carries on through all of it, and in Toledo Arabic books are being put into Latin."
     },
     {
@@ -107,7 +107,7 @@
       "label": "Age of Timur",
       "start": 1370,
       "end": 1501,
-      "weight": 50,
+      "weight": 57,
       "blurb": "Timur wrecks Delhi, Damascus and Baghdad, and brings their craftsmen home to rebuild Samarkand. His grandson Ulugh Beg rules there and prefers stars, of which he catalogues about a thousand. The Ottomans take Constantinople in 1453. Granada surrenders in 1492, Spain expels its Jews, and many of them settle in Ottoman towns. Timbuktu fills up with scholars and books."
     },
     {

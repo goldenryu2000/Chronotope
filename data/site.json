@@ -428,7 +428,7 @@
   "inventions": {
    "title": "Inventions",
    "subtitle": "what people made, and who had it first",
-   "artifactUrl": "{artifacts}/packs/inventions/e3e6259ae63f05d7.json"
+   "artifactUrl": "{artifacts}/packs/inventions/6302b93680f138f4.json"
   },
   "mythology": {
    "title": "Mythology",
@@ -438,7 +438,7 @@
   "philosophy": {
    "title": "Philosophy",
    "subtitle": "where ideas were thought, and when",
-   "artifactUrl": "{artifacts}/packs/philosophy/3b8aa87dd52fb614.json"
+   "artifactUrl": "{artifacts}/packs/philosophy/2eb5dde119e1aefe.json"
   }
  },
  "regions": {
@@ -456,7 +456,7 @@
      "slug": "inventions",
      "title": "Inventions",
      "subtitle": "what people made, and who had it first",
-     "artifactUrl": "{artifacts}/packs/inventions/e3e6259ae63f05d7.json"
+     "artifactUrl": "{artifacts}/packs/inventions/6302b93680f138f4.json"
     },
     {
      "slug": "mythology",
@@ -468,7 +468,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/3b8aa87dd52fb614.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/2eb5dde119e1aefe.json"
     }
    ],
    "layers": [
@@ -9960,7 +9960,7 @@
   },
   "cordoba-to-samarkand": {
    "title": "Córdoba to Samarkand",
-   "artifactUrl": "{artifacts}/regions/cordoba-to-samarkand/6be2a2c209297d5c.json",
+   "artifactUrl": "{artifacts}/regions/cordoba-to-samarkand/248964d0f397e827.json",
    "packs": [
     {
      "slug": "creatures",
@@ -9972,7 +9972,7 @@
      "slug": "inventions",
      "title": "Inventions",
      "subtitle": "what people made, and who had it first",
-     "artifactUrl": "{artifacts}/packs/inventions/e3e6259ae63f05d7.json"
+     "artifactUrl": "{artifacts}/packs/inventions/6302b93680f138f4.json"
     },
     {
      "slug": "mythology",
@@ -9984,7 +9984,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/3b8aa87dd52fb614.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/2eb5dde119e1aefe.json"
     }
    ],
    "layers": [
@@ -14069,7 +14069,7 @@
      "slug": "inventions",
      "title": "Inventions",
      "subtitle": "what people made, and who had it first",
-     "artifactUrl": "{artifacts}/packs/inventions/e3e6259ae63f05d7.json"
+     "artifactUrl": "{artifacts}/packs/inventions/6302b93680f138f4.json"
     },
     {
      "slug": "mythology",
@@ -14081,7 +14081,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/3b8aa87dd52fb614.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/2eb5dde119e1aefe.json"
     }
    ],
    "layers": [
@@ -16134,7 +16134,7 @@
      "slug": "inventions",
      "title": "Inventions",
      "subtitle": "what people made, and who had it first",
-     "artifactUrl": "{artifacts}/packs/inventions/e3e6259ae63f05d7.json"
+     "artifactUrl": "{artifacts}/packs/inventions/6302b93680f138f4.json"
     },
     {
      "slug": "mythology",
@@ -16146,7 +16146,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/3b8aa87dd52fb614.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/2eb5dde119e1aefe.json"
     }
    ],
    "layers": [
@@ -19981,7 +19981,7 @@
      "slug": "inventions",
      "title": "Inventions",
      "subtitle": "what people made, and who had it first",
-     "artifactUrl": "{artifacts}/packs/inventions/e3e6259ae63f05d7.json"
+     "artifactUrl": "{artifacts}/packs/inventions/6302b93680f138f4.json"
     },
     {
      "slug": "mythology",
@@ -19993,7 +19993,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/3b8aa87dd52fb614.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/2eb5dde119e1aefe.json"
     }
    ],
    "layers": [
@@ -25255,7 +25255,7 @@
     "start": 830,
     "end": 2026,
     "fuzzy": true,
-    "blurb": "Potters in Iraq found that silver and copper painted on a finished glaze, and fired again with little air, leave a skin of metal perhaps ten or twenty atoms thick. A clay bowl then shines like gold. When patrons moved, the potters took the secret to Egypt, Syria, Iran and Spain.",
+    "blurb": "Potters in Iraq found that silver and copper painted on a finished glaze, and fired again with little air, leave a skin of metal far too thin to feel. A clay bowl then shines like gold. When patrons moved, the potters took the secret to Egypt, Syria, Iran and Spain.",
     "ideas": [
      "a second firing",
      "metal thinner than paint",
@@ -31079,7 +31079,7 @@
     "start": 858,
     "end": 922,
     "fuzzy": true,
-    "blurb": "A cotton carder’s son who preached in markets and travelled as far as India. He is remembered for three words, I am the Truth, which is one of the names of God. Some heard blasphemy and some heard a man with no self left. He was executed in Baghdad after years in prison.",
+    "blurb": "A cotton carder’s son who preached in markets and travelled as far as India. He is remembered for saying “I am the Truth”, and the Truth is one of the names of God. Some heard blasphemy and some heard a man with no self left. He was executed in Baghdad after years in prison.",
     "ideas": [
      "the self that disappears in God",
      "the pilgrimage of the heart",
@@ -49449,7 +49449,7 @@
      },
      {
       "label": "In short",
-      "text": "A cotton carder’s son who preached in markets and travelled as far as India. He is remembered for three words, I am the Truth, which is one of the names of God. Some heard blasphemy and some heard a man with no self left. He was executed in Baghdad after years in prison."
+      "text": "A cotton carder’s son who preached in markets and travelled as far as India. He is remembered for saying “I am the Truth”, and the Truth is one of the names of God. Some heard blasphemy and some heard a man with no self left. He was executed in Baghdad after years in prison."
      },
      {
       "label": "Place and time",
@@ -49466,7 +49466,7 @@
      "lng": 44.42,
      "lat": 33.33,
      "place": "Baghdad, Abbasid caliphate",
-     "blurb": "A cotton carder’s son who preached in markets and travelled as far as India. He is remembered for three words, I am the Truth, which is one of the names of God. Some heard blasphemy and some heard a man with no self left. He was executed in Baghdad after years in prison.",
+     "blurb": "A cotton carder’s son who preached in markets and travelled as far as India. He is remembered for saying “I am the Truth”, and the Truth is one of the names of God. Some heard blasphemy and some heard a man with no self left. He was executed in Baghdad after years in prison.",
      "ideas": [
       "the self that disappears in God",
       "the pilgrimage of the heart",
