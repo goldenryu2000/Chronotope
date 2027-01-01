@@ -231,6 +231,10 @@ test('another link pasted into the same tab opens the other tour, and Back retur
   await opened(page, linkTo([row(), second]))
   await page.evaluate(() => { (window as unknown as { same: boolean }).same = true })
   await page.getByRole('button', { name: 'Next stop' }).click()
+  // The router writes the address again a moment after we do, and nobody can
+  // paste a link in less time than that.
+  await expect(page).toHaveURL(/\.2$/)
+  await page.waitForTimeout(1500)
   await page.evaluate((hash) => { window.location.hash = hash }, linkTo([second, row()], 'The other one').split('#')[1])
   await expect(page.locator('.tour')).toContainText('The other one')
   await expect(page.locator('.tour')).toContainText('Stop 1 of 2')

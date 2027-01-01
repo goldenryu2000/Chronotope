@@ -64,6 +64,8 @@ export default async function Page(props: PageProps<'/[region]/[pack]/[entity]'>
   const followable = life !== null
     && (await livesOnRegion(region)).some((offer) => offer.pack === pack && offer.entity === entity)
 
+  const onMap = `/${region}/${pack}?year=${record.start}&entity=${entity}`
+
   return (
     <main className="entity">
       {/*
@@ -74,7 +76,7 @@ export default async function Page(props: PageProps<'/[region]/[pack]/[entity]'>
         * rather than saying "back", because someone who arrived from a search
         * result never saw the map and "back" would not tell them where to.
         */}
-      <Link className="entity__back" href={`/${region}/${pack}?year=${record.start}&entity=${entity}`}>
+      <Link className="entity__back" href={onMap}>
         <span className="entity__back-arrow" aria-hidden="true" />
         {record.packTitle}
       </Link>
@@ -131,14 +133,19 @@ export default async function Page(props: PageProps<'/[region]/[pack]/[entity]'>
         </>
       )}
 
-      <a
-        className="entity__link"
-        href={record.wikipedia}
-        target="_blank"
-        rel="noreferrer noopener"
-      >
-        Read on Wikipedia
-      </a>
+      <p className="entity__links">
+        <Link className="entity__link" href={onMap}>
+          See {record.name} on the map
+        </Link>
+        <a
+          className="entity__link"
+          href={record.wikipedia}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          Read on Wikipedia
+        </a>
+      </p>
 
       {life && <LifeStages life={life} region={region} offered={followable} />}
 

@@ -270,6 +270,18 @@ test('a bad second year is ignored and a distant one is clamped', async ({ page 
   await expect(yearOf(page, 'right')).toHaveText('2026 CE')
 })
 
+// East Asia lies near the end of the world, where MapLibre has views of its own.
+test('the halves stay in register on a wide, short screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 620 })
+  await split(page, '/east-asia/philosophy?year=1760&beside=1850')
+  const apart = () => page.evaluate(() => {
+    const { __map, __beside } = window as unknown as Handles
+    const [a, b] = [__map.project([120, 30]), __beside!.project([120, 30])]
+    return Math.hypot(a.x - b.x, a.y - b.y)
+  })
+  await expect.poll(apart).toBeLessThan(1)
+})
+
 test('a tour offers no split', async ({ page }) => {
   await opened(page, '/world/tours/gods-grew-quiet/1?beside=1920')
   await expect(page.locator('.compare-toggle, .compare-plate')).toHaveCount(0)

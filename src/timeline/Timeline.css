@@ -259,7 +259,6 @@
 }
 
 .timeline__band {
-  container-type: inline-size;
   display: flex;
   min-width: 0;
   padding: 0.2rem 0.1rem;
@@ -268,7 +267,7 @@
   background: none;
   color: var(--ink-faint);
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: left;
   cursor: pointer;
@@ -292,23 +291,49 @@
   outline-offset: -2px;
 }
 
+/*
+ * Two lines, and a name is either all there or not at all: "HUNDRE…" says
+ * nothing, and the era the year is in is written out above the track.
+ *
+ * Two boxes that wrap, each opening with a strut that fills its first line. In
+ * the outer, a name whose longest word is too wide goes down to a second row;
+ * in the inner, one that needs a third line goes across to a second column.
+ * Neither is ever shown.
+ */
+.timeline__band-label,
+.timeline__band-label > span {
+  display: flex;
+  flex-wrap: wrap;
+  height: 2.3em;
+  line-height: 1.15;
+}
+
 .timeline__band-label {
-  display: block;
+  flex: 1;
   min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   padding-left: 0.3rem;
 }
 
-/*
- * A name with room for only a letter or two says nothing, so it is left out:
- * "C…" read as a fault. The era the year is in is written out above the track.
- */
-@container (width < 3.5rem) {
-  .timeline__band-label {
-    visibility: hidden;
-  }
+.timeline__band-label::before {
+  content: '';
+  height: 100%;
+}
+
+.timeline__band-label > span {
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min-content;
+}
+
+.timeline__band-label > span::before {
+  content: '';
+  width: 100%;
+}
+
+.timeline__band-label b {
+  font-weight: inherit;
 }
 
 .timeline__band:hover,
@@ -325,11 +350,18 @@
 .timeline__band:focus-visible .timeline__band-label {
   position: relative;
   z-index: 1;
-  flex-shrink: 0;
+  flex: none;
   overflow: visible;
-  visibility: visible;
+  white-space: nowrap;
   padding-right: 0.3rem;
   background: var(--surface-raised);
+}
+
+.timeline__band:hover .timeline__band-label,
+.timeline__band:hover .timeline__band-label > span,
+.timeline__band:focus-visible .timeline__band-label,
+.timeline__band:focus-visible .timeline__band-label > span {
+  flex-wrap: nowrap;
 }
 
 .timeline__band:last-child:hover,

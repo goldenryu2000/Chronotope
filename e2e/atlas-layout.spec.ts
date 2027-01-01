@@ -437,3 +437,23 @@ for (const width of [560, 660, 768, 880, 1024]) {
     expect(meets).toEqual([])
   })
 }
+
+test('an era name on the timeline is whole or not there', async ({ page }) => {
+  for (const [width, plate] of [[1280, 'world'], [1280, 'east-asia'], [768, 'india']] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(`/${plate}/philosophy?year=1400`)
+    await expect(page.locator('.timeline__band').first()).toBeVisible()
+    const names = await page.locator('.timeline__band-label').evaluateAll(async (labels) => {
+      await document.fonts.ready
+      return labels.map((label) => {
+        const box = label.getBoundingClientRect()
+        const name = label.querySelector('b')!.getBoundingClientRect()
+        if (name.top >= box.bottom - 1 || name.left >= box.right - 1) return 'absent'
+        const inside = name.top >= box.top - 1 && name.bottom <= box.bottom + 1 && name.right <= box.right + 1
+        return inside ? 'whole' : `cut: ${label.textContent}`
+      })
+    })
+    expect(names.filter((name) => name.startsWith('cut'))).toEqual([])
+    expect(names).toContain('whole')
+  }
+})

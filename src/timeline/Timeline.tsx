@@ -353,7 +353,7 @@ export default function Timeline({ scale, entities, spans, borderChanges = [], b
                 title={`${band.label}. ${band.blurb}`}
                 onClick={() => goTo(midpoint(band))}
               >
-                <span className="timeline__band-label">{band.label}</span>
+                <span className="timeline__band-label"><span><b>{band.label}</b></span></span>
               </button>
             ))}
           </div>

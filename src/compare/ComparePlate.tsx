@@ -80,8 +80,10 @@ export default function ComparePlate({
         zoom: host.getZoom(),
         minZoom: host.getMinZoom(),
         maxZoom: host.getMaxZoom(),
-        // No `maxBounds`: the camera it copies is already inside them, and a
-        // second opinion about where the edge is could only disagree.
+        // No `maxBounds`, and none of MapLibre's own either: the camera it copies
+        // is already where it belongs, and a second opinion about where the edge
+        // is pushed this half off East Asia, which lies near the end of the world.
+        transformConstrain: (center, zoom) => ({ center, zoom }),
         renderWorldCopies: false,
         interactive: false,
         attributionControl: false,

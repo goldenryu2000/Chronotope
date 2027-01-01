@@ -15,7 +15,7 @@
 .life-stages__gap,
 .life-stages .life-sources {
   margin: 0.25rem 0 0;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   color: var(--ink-soft);
 }
@@ -28,7 +28,7 @@
 .life-stages__follow {
   display: inline-block;
   margin-top: 0.75rem;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
