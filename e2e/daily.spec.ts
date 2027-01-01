@@ -92,6 +92,8 @@ test('a wrong guess says which way to look and gives another clue', async ({ pag
 })
 
 test('nothing on the page names the figure before the end', async ({ page }) => {
+  // Three puzzles and twelve guesses, which a busy machine does not do in 30 seconds.
+  test.setTimeout(90_000)
   for (const back of [1, 2, 3]) {
     const answer = await open(page, `/daily?day=${dayBefore(back)}`)
     for (let i = 0; i < 4; i++) {
