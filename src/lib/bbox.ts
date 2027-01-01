@@ -106,14 +106,30 @@ export function hasEdges(bbox: BBox): boolean {
   return bbox[2] - bbox[0] < 360
 }
 
+/** The widest box MapLibre will take, in degrees: it throws on all 360. */
+const WIDEST = 359
+
+/** How far west a box may reach, just short of the seam. */
+const SEAM = 179.9
+
 /**
- * How far east or west the camera's bounds may reach, just short of the seam.
+ * A stretch of longitude as MapLibre will read it.
  *
- * MapLibre reads a bound at exactly 180 as the other side of the world. Given
- * `[-180, 122]` for a wide, short screen it held the camera over the Pacific,
- * and every stop of a tour of Europe opened on empty sea.
+ * It takes a western bound at -180 or past it for the other side of the world.
+ * Given `[-180, 122]` for a wide, short screen it held the camera over the
+ * Pacific, and every stop of a tour of Europe opened on empty sea. So a box
+ * that reaches the seam is moved east until it clears it.
+ *
+ * East is not stopped. MapLibre takes a box that runs past 180 on that side,
+ * and stopping it there, or leaving the map to stop itself at the edge of the
+ * world, pushed a plate in the far east off centre on any wide screen. No
+ * second world is drawn, so what shows past the line is `.map`'s own sea.
  */
-export const SEAM = 179.9
+export function holdLongitude(west: number, east: number): [number, number] {
+  const width = Math.min(east - west, WIDEST)
+  const low = Math.max(-SEAM, (west + east - width) / 2)
+  return [low, low + width]
+}
 
 /**
  * What the camera may travel over, or nothing when there is nothing to hold it
@@ -158,17 +174,19 @@ export function cameraBounds(
   // World pixels at the zoom that just fits the plate on this screen, and the
   // slice of world the viewport covers there.
   const fit = Math.min(viewport.width / plateX, viewport.height / plateY)
+  if (plateX * (1 + 2 * CAMERA_PAD) >= 1) return undefined
+
   const boxX = Math.max(plateX, viewport.width / fit) * (1 + 2 * CAMERA_PAD)
   const boxY = Math.max(plateY, viewport.height / fit) * (1 + 2 * CAMERA_PAD)
-
-  if (boxX >= 1) return undefined
 
   const midX = (west + east) / 2
   const midY = (mercatorY(south) + mercatorY(north)) / 2
 
+  const [low, high] = holdLongitude(midX - (boxX * 360) / 2, midX + (boxX * 360) / 2)
+
   return [
-    [Math.max(-SEAM, midX - (boxX * 360) / 2), latFromY(Math.min(1, midY + boxY / 2))],
-    [Math.min(SEAM, midX + (boxX * 360) / 2), latFromY(Math.max(0, midY - boxY / 2))],
+    [low, latFromY(Math.min(1, midY + boxY / 2))],
+    [high, latFromY(Math.max(0, midY - boxY / 2))],
   ]
 }
 

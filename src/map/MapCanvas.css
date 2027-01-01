@@ -6,6 +6,11 @@
 .map {
   position: absolute;
   inset: 0;
+  /*
+   * MapLibre paints no sea past the antimeridian, and a wide screen on a plate
+   * near it can see that far.
+   */
+  background: var(--map-sea);
 }
 
 .map__canvas {

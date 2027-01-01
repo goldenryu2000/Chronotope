@@ -57,6 +57,16 @@ describe('cameraBounds', () => {
     expect(east).toBeLessThan(180)
   })
 
+  it('stays centred on a plate near the antimeridian, by running past it to the east', () => {
+    const plate = [93.5, 16, 147, 54] as const
+    for (const viewport of [{ width: 1920, height: 700 }, { width: 2560, height: 600 }, { width: 844, height: 390 }]) {
+      const [[west], [east]] = cameraBounds(plate, viewport) as [[number, number], [number, number]]
+      expect(east).toBeGreaterThan(180)
+      expect(west).toBeGreaterThan(-180)
+      expect((west + east) / 2).toBeCloseTo((plate[0] + plate[2]) / 2, 5)
+    }
+  })
+
   /** A wide screen, which is where the aspect problem shows up. */
   const WIDE = { width: 1600, height: 950 }
 

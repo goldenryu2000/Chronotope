@@ -10,7 +10,7 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useEffect, useRef, useState } from 'react'
 import type { ActiveEntity } from '../data/entitySpan'
-import { CAMERA_PAD, cameraBounds, hasEdges, SEAM, type BBox, type Viewport } from '../lib/bbox'
+import { CAMERA_PAD, cameraBounds, hasEdges, holdLongitude, type BBox, type Viewport } from '../lib/bbox'
 import { configureMaplibreWorker } from '../lib/maplibre-worker'
 import { cameraDuration } from '../lib/motion'
 import { measureInsets } from '../layout/measure'
@@ -85,16 +85,16 @@ function plateCamera(
   // be nudged a little in every direction.
   const padX = (east - west) * CAMERA_PAD
   const padY = (north - south) * CAMERA_PAD
-  const low: [number, number] = [
-    Math.max(-SEAM, Math.min(bounds[0][0], west - padX)),
-    Math.max(-85.051129, Math.min(bounds[0][1], south - padY)),
-  ]
-  const high: [number, number] = [
-    Math.min(SEAM, Math.max(bounds[1][0], east + padX)),
-    Math.min(85.051129, Math.max(bounds[1][1], north + padY)),
-  ]
-  // MapLibre refuses a box the whole way round; see `cameraBounds`.
-  return { ...fit, maxBounds: high[0] - low[0] >= 2 * SEAM ? undefined : [low, high] }
+  const [low, high] = holdLongitude(
+    Math.min(bounds[0][0], west - padX), Math.max(bounds[1][0], east + padX),
+  )
+  return {
+    ...fit,
+    maxBounds: [
+      [low, Math.max(-85.051129, Math.min(bounds[0][1], south - padY))],
+      [high, Math.min(85.051129, Math.max(bounds[1][1], north + padY))],
+    ],
+  }
 }
 
 /**
