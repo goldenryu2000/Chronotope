@@ -394,3 +394,14 @@ test('a name with no room at the edge comes back when its pin is dragged in', as
   await expect(name).toHaveAttribute('data-label', 'show')
   await expect(name.locator('.pin__label')).toBeVisible()
 })
+
+test('every pack is whole on the narrowest phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  for (const theme of ['rustic', 'slate']) {
+    await page.addInitScript((name) => localStorage.setItem('chronotope:theme', name), theme)
+    await opened(page, '/world/philosophy?year=-380')
+    const spare = await page.locator('.pack-switcher__row').evaluate((row) =>
+      row.getBoundingClientRect().right - row.lastElementChild!.getBoundingClientRect().right)
+    expect(spare, theme).toBeGreaterThanOrEqual(0)
+  }
+})

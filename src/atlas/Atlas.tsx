@@ -692,19 +692,21 @@ export function Atlas({
    * than a link to a 404.
    */
   const isFollowing = following !== null
+  const building = useDraft((state) => state.open) && !children
   const invitations = useMemo<Invite[]>(
     // Nothing is offered during a tour. A way *out* is never an interruption,
     // which is why the title and the trail stay, but an offer to leave in the
     // middle of somebody's narration is exactly one. The same goes for a life.
-    // Nor on a split map, where the caption would hang across two centuries.
-    () => (children || isFollowing || comparison ? [] : childrenOfPlate(plates, regionSlug)).map((child) => ({
+    // Nor while a tour is being written, when leaving would take the reader to
+    // another atlas's draft. Nor on a split map, where the caption would hang across two centuries.
+    () => (children || building || isFollowing || comparison ? [] : childrenOfPlate(plates, regionSlug)).map((child) => ({
       id: child.slug,
       title: child.title,
       subtitle: child.subtitle,
       bbox: child.bbox,
       href: plateHref(child, active),
     })),
-    [plates, regionSlug, active, children, isFollowing, comparison],
+    [plates, regionSlug, active, children, building, isFollowing, comparison],
   )
 
   const up = useMemo(() => {
@@ -720,7 +722,6 @@ export function Atlas({
 
   // A tour of the reader's own. Search borrows its column and gives it back,
   // since looking somebody up is how most stops are found.
-  const building = useDraft((state) => state.open) && !children
   const aimAt = useCallback((x: number, y: number) => {
     if (!map) return null
     const { lng, lat } = map.unproject([x, y])

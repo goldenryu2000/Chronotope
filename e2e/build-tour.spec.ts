@@ -419,3 +419,15 @@ for (const [width, height] of [[360, 640], [390, 844], [844, 390], [667, 375]]) 
     })
   })
 }
+
+test('nothing offers another atlas while a tour is being written', async ({ page }) => {
+  await opened(page, '/world/philosophy?year=-380&entity=plato#build')
+  await addStop(page).click()
+  const zoomIn = () => page.evaluate(() => {
+    (window as unknown as { __map: { jumpTo(o: object): void } }).__map.jumpTo({ center: [12, 45], zoom: 3.6 })
+  })
+  await zoomIn()
+  await expect(page.locator('.invite')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Close your tour' }).click()
+  await expect(page.locator('.invite')).not.toHaveCount(0)
+})

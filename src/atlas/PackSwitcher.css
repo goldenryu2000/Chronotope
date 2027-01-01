@@ -130,3 +130,11 @@
     display: none;
   }
 }
+
+/* The narrowest phones: the letterspacing goes before the end of a name does. */
+@media (width <= 24rem) {
+  .pack-switcher__option {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+}
