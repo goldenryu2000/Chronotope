@@ -365,10 +365,17 @@ html:has(.home) {
 
 .packs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1.1rem;
   margin: 1.1rem 0 0;
   list-style: none;
+}
+
+/* Two and two, where four will not go: three and one leaves one on its own. */
+@media (width < 76rem) {
+  .packs {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
 }
 
 .pack {

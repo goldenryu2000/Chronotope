@@ -108,12 +108,28 @@
   }
 }
 
+/*
+ * Between the two corners and the columns under them there is not room for four
+ * names as widely set as on a big screen.
+ */
+@media (width <= 88rem) {
+  .pack-switcher__option {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.06em;
+    text-indent: 0;
+  }
+}
+
 @media (width <= 34rem), (height <= 30rem) {
-  /* Asks for all of its width, so it takes a row of its own before it is cut. */
+  /*
+   * Takes a row of its own sooner than lose an option off its end: a choice
+   * that has to be scrolled to is one nobody knows is there. Past a full row
+   * it does scroll.
+   */
   .pack-switcher {
     flex: 0 1 auto;
     min-width: 0;
-    max-width: max-content;
+    max-width: 100%;
   }
 
   .pack-switcher__row {
@@ -121,20 +137,12 @@
   }
 
   .pack-switcher__option {
-    padding-inline: 0.6rem;
-    letter-spacing: 0.08em;
+    padding-inline: 0.3rem;
+    letter-spacing: 0.02em;
     text-indent: 0;
   }
 
   .pack-switcher__caption {
     display: none;
-  }
-}
-
-/* Narrow phones: the letterspacing goes before the end of a name does. */
-@media (width <= 26rem) {
-  .pack-switcher__option {
-    padding-inline: 0.5rem;
-    letter-spacing: 0.02em;
   }
 }

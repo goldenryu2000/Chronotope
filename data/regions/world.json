@@ -176,7 +176,7 @@
         },
         {
           "id": "coal",
-          "label": "Coal & Wire",
+          "label": "Steam",
           "start": 1700,
           "end": 1900,
           "weight": 10,
@@ -184,7 +184,7 @@
         },
         {
           "id": "electronics",
-          "label": "Electric Age",
+          "label": "Electric",
           "start": 1900,
           "end": 2026,
           "weight": 10,

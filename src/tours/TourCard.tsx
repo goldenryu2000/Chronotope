@@ -232,7 +232,7 @@ export default function TourCard({ tour, regionSlug, address, stop, stops, label
           <button
             type="button"
             className="tour__button tour__button--figure"
-            aria-label="Figure: read about who this stop is about"
+            aria-label="Figure: read about the subject of this stop"
             onClick={() => {
               setYear(current.year)
               select(current.entityId)

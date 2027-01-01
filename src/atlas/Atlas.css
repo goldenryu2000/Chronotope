@@ -526,6 +526,14 @@
     min-height: 2.75rem;
   }
 
+  /* As tall as its target, which sits a little low in it, so that the packs
+     underneath do not lie over the end. */
+  .atlas__header .regions {
+    justify-content: center;
+    min-height: 3.1rem;
+    margin-bottom: 0;
+  }
+
   /*
    * Sheets. Never so tall that the map above them is too short to hold the
    * place they are about.
@@ -560,24 +568,40 @@
 }
 
 /*
- * The smallest phones, sideways. The way up to the parent's map goes from the
- * row, where it pushed the last pack off the end; the title's menu still has it.
+ * Sideways, the way up to the parent's map goes from the row, where it left the
+ * title no room to be read; the title's menu still has it.
  */
-@media (34rem < width <= 44rem) and (height <= 30rem) {
+@media (34rem < width <= 58rem) and (height <= 30rem) {
   .atlas__home--up {
     display: none;
   }
+}
 
-  /* One row for all of it, so the letterspacing goes before the title does. */
+/* The smallest phones, sideways. */
+@media (34rem < width <= 44rem) and (height <= 30rem) {
+  /*
+   * One row for all of it, since a second would take a quarter of the map. So
+   * every part gives up a little before the title is down to its first letter.
+   */
   .atlas :is(.atlas__tours, .layers__toggle) {
-    padding-inline: 0.5rem;
-    letter-spacing: 0.02em;
+    padding-inline: 0.3rem;
+    letter-spacing: 0;
+  }
+
+  .atlas__header {
+    right: calc(var(--chrome-start) + 0.3rem);
+    left: calc(var(--trail-end) + 0.3rem);
+    gap: 0.3rem;
+  }
+
+  .atlas__title {
+    font-size: 1rem;
+    letter-spacing: 0;
   }
 
   .atlas .pack-switcher__option {
-    padding-inline: 0.5rem;
-    letter-spacing: 0.02em;
-    text-indent: 0;
+    padding-inline: 0.2rem;
+    letter-spacing: 0;
   }
 }
 

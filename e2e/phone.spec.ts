@@ -118,6 +118,10 @@ for (const { name, ...viewport } of SCREENS) {
       // The title and the packs share a row, and neither's word is 44px wide.
       await expectPressable(page.locator('.regions__toggle'))
       for (const control of await page.locator('.pack-switcher__option').all()) await expectPressable(control)
+      // All of them in sight, and the title still a word: one is not paid for with the other.
+      for (const whole of ['.pack-switcher__row', '.regions__name']) {
+        expect(await page.locator(whole).first().evaluate((el) => el.scrollWidth - el.clientWidth), whole).toBeLessThanOrEqual(1)
+      }
       for (const selector of [
         '.atlas__home', '.search-button', '.layers__toggle', '.atlas__tours', '.theme-toggle',
         '.timeline__pin', '.timeline__play', '.timeline__track', '.compare-toggle',
