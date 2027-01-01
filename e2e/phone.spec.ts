@@ -395,13 +395,23 @@ test('a name with no room at the edge comes back when its pin is dragged in', as
   await expect(name.locator('.pin__label')).toBeVisible()
 })
 
-test('every pack is whole on the narrowest phone', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 640 })
-  for (const theme of ['rustic', 'slate']) {
-    await page.addInitScript((name) => localStorage.setItem('chronotope:theme', name), theme)
+for (const width of [360, 390]) {
+  test(`every pack is whole in every atlas on a phone ${width} wide`, async ({ page }) => {
+    test.setTimeout(90_000)
+    await page.setViewportSize({ width, height: 800 })
     await opened(page, '/world/philosophy?year=-380')
-    const spare = await page.locator('.pack-switcher__row').evaluate((row) =>
-      row.getBoundingClientRect().right - row.lastElementChild!.getBoundingClientRect().right)
-    expect(spare, theme).toBeGreaterThanOrEqual(0)
-  }
-})
+    for (const region of ['world', 'india', 'europe', 'east-asia']) {
+      await page.goto(`/${region}/philosophy?year=-380`)
+      const row = page.locator('.pack-switcher__row')
+      await expect(row).toBeVisible()
+      for (const theme of ['rustic', 'slate']) {
+        await page.evaluate((name) => { document.documentElement.dataset.theme = name }, theme)
+        const spare = await row.evaluate(async (el) => {
+          await document.fonts.ready
+          return el.getBoundingClientRect().right - el.lastElementChild!.getBoundingClientRect().right
+        })
+        expect(spare, `${region} in ${theme}`).toBeGreaterThanOrEqual(0)
+      }
+    }
+  })
+}

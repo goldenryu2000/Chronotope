@@ -326,7 +326,7 @@
   "philosophy": {
    "title": "Philosophy",
    "subtitle": "where ideas were thought, and when",
-   "artifactUrl": "{artifacts}/packs/philosophy/86ba2c3d9c2bd47b.json"
+   "artifactUrl": "{artifacts}/packs/philosophy/f253f1121f4055f7.json"
   }
  },
  "regions": {
@@ -350,7 +350,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/86ba2c3d9c2bd47b.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/f253f1121f4055f7.json"
     }
    ],
    "layers": [
@@ -7586,7 +7586,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/86ba2c3d9c2bd47b.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/f253f1121f4055f7.json"
     }
    ],
    "layers": [
@@ -9275,7 +9275,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/86ba2c3d9c2bd47b.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/f253f1121f4055f7.json"
     }
    ],
    "layers": [
@@ -12367,7 +12367,7 @@
      "slug": "philosophy",
      "title": "Philosophy",
      "subtitle": "where ideas were thought, and when",
-     "artifactUrl": "{artifacts}/packs/philosophy/86ba2c3d9c2bd47b.json"
+     "artifactUrl": "{artifacts}/packs/philosophy/f253f1121f4055f7.json"
     }
    ],
    "layers": [
@@ -22597,7 +22597,7 @@
       50,
       0
      ],
-     "credit": "The Anjō portrait, uploaded by Kosigrim",
+     "credit": "The Anjō portrait, 13th century",
      "source": "https://commons.wikimedia.org/wiki/File:ShinranShonin.png",
      "licence": "Public domain"
     },
@@ -40922,7 +40922,7 @@
      "title": "Philosophy"
     },
     "image": "/images/philosophy/shinran.jpg",
-    "creditWhilePlaying": "The Anjō portrait, uploaded by Kosigrim",
+    "creditWhilePlaying": "The Anjō portrait, 13th century",
     "span": "Lived for 90 years",
     "clues": [
      {
@@ -40963,7 +40963,7 @@
       "neither monk nor layman"
      ],
      "credit": {
-      "credit": "The Anjō portrait, uploaded by Kosigrim",
+      "credit": "The Anjō portrait, 13th century",
       "licence": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:ShinranShonin.png"
      },

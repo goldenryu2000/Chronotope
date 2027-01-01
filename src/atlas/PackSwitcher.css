@@ -109,9 +109,9 @@
 }
 
 @media (width <= 34rem), (height <= 30rem) {
-  /* May give up a little of its width before it takes a row of its own. */
+  /* Asks for all of its width, so it takes a row of its own before it is cut. */
   .pack-switcher {
-    flex: 1 1 15rem;
+    flex: 0 1 auto;
     min-width: 0;
     max-width: max-content;
   }
@@ -131,8 +131,8 @@
   }
 }
 
-/* The narrowest phones: the letterspacing goes before the end of a name does. */
-@media (width <= 24rem) {
+/* Narrow phones: the letterspacing goes before the end of a name does. */
+@media (width <= 26rem) {
   .pack-switcher__option {
     padding-inline: 0.5rem;
     letter-spacing: 0.02em;
